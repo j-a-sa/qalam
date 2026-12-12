@@ -1,0 +1,357 @@
+{
+    "name": {
+        "ar": "متجر إلكتروني",
+        "en": "Online store"
+    },
+    "description": {
+        "ar": "متجر بمنتجات وخيارات وسلة وطلبات، مع بيانات المنشأة وآراء العملاء والأسئلة الشائعة والنشرة البريدية وزر واتساب.",
+        "en": "A shop with products, options, cart and orders, plus business details, reviews, FAQ, newsletter and a WhatsApp button."
+    },
+    "theme": "qalam-souq",
+    "plugins": [
+        "qalam-sections",
+        "qalam-saudi-business",
+        "qalam-store",
+        "qalam-invoice",
+        "qalam-testimonials",
+        "qalam-chat",
+        "qalam-popups",
+        "qalam-newsletter"
+    ],
+    "settings": {
+        "general.site_title": "متجر قلم",
+        "general.tagline": "منتجات مختارة بعناية وتوصيل لكل المدن"
+    },
+    "content": {
+        "qalam-store": [
+            {
+                "name": "قهوة عربية مختصة",
+                "category": "القهوة",
+                "price": "65",
+                "compare_price": "79",
+                "stock": 40,
+                "featured": true,
+                "summary": "محمّصة طازجة بنكهة الهيل والزعفران.",
+                "description": "بن عربي مختار من مزارع اليمن والحبشة، يُحمّص أسبوعياً ويُطحن عند الطلب.",
+                "options": [
+                    {
+                        "name": "250 غرام"
+                    },
+                    {
+                        "name": "500 غرام",
+                        "price": "120"
+                    },
+                    {
+                        "name": "1 كيلو",
+                        "price": "220"
+                    }
+                ],
+                "image": "store-coffee.jpg"
+            },
+            {
+                "name": "تمر سكري فاخر",
+                "category": "التمور",
+                "price": "85",
+                "stock": 25,
+                "featured": true,
+                "summary": "سكري مفتّل من القصيم، علبة 1 كيلو.",
+                "description": "تمر سكري طري ومنتقى بعناية، مناسب للضيافة والهدايا.",
+                "image": "store-dates.jpg"
+            },
+            {
+                "name": "دلة قهوة نحاسية",
+                "category": "أدوات القهوة",
+                "price": "149",
+                "compare_price": "189",
+                "stock": 12,
+                "summary": "دلة نحاسية مطلية من الداخل، سعة لتر.",
+                "description": "صناعة يدوية بتصميم تقليدي، تحافظ على حرارة القهوة.",
+                "image": "store-dallah.jpg"
+            },
+            {
+                "name": "فناجين بورسلين (6 قطع)",
+                "category": "أدوات القهوة",
+                "price": "95",
+                "stock": 30,
+                "summary": "طقم فناجين بنقوش ذهبية.",
+                "description": "بورسلين فاخر يتحمل الحرارة، في علبة هدية.",
+                "image": "store-cups.jpg"
+            },
+            {
+                "name": "دهن عود ملكي",
+                "category": "العطور والبخور",
+                "price": "320",
+                "compare_price": "390",
+                "stock": 8,
+                "summary": "دهن عود كمبودي معتّق.",
+                "description": "رائحة ثابتة تدوم طويلاً، في قارورة كريستال.",
+                "options": [
+                    {
+                        "name": "3 مل"
+                    },
+                    {
+                        "name": "6 مل",
+                        "price": "590"
+                    },
+                    {
+                        "name": "12 مل",
+                        "price": "1100"
+                    }
+                ],
+                "image": "store-oud-oil.jpg"
+            },
+            {
+                "name": "بخور عود كمبودي",
+                "category": "العطور والبخور",
+                "price": "180",
+                "stock": 15,
+                "summary": "قطع بخور طبيعية، 50 غرام.",
+                "description": "بخور طبيعي بدخان هادئ ورائحة عميقة.",
+                "image": "store-incense.jpg"
+            },
+            {
+                "name": "مبخرة خشبية",
+                "category": "العطور والبخور",
+                "price": "75",
+                "stock": 20,
+                "summary": "مبخرة من خشب الجوز بلمسات نحاسية.",
+                "description": "تصميم عصري يناسب المجالس والمكاتب.",
+                "image": "store-burner.jpg"
+            },
+            {
+                "name": "سجادة صلاة مطرزة",
+                "category": "منوعات",
+                "price": "120",
+                "stock": 18,
+                "summary": "سجادة مبطنة بتطريز يدوي.",
+                "description": "خامة ناعمة ومبطنة، مع حقيبة للسفر.",
+                "options": [
+                    {
+                        "name": "كحلي"
+                    },
+                    {
+                        "name": "أخضر"
+                    },
+                    {
+                        "name": "عنابي"
+                    }
+                ],
+                "image": "store-prayer-rug.jpg"
+            }
+        ],
+        "qalam-testimonials": [
+            {
+                "locale": "ar",
+                "name": "نورة العتيبي",
+                "role": "الرياض",
+                "quote": "القهوة وصلت طازجة والتغليف أنيق، صار طلبي الشهري من هنا.",
+                "rating": 5
+            },
+            {
+                "locale": "ar",
+                "name": "فهد القحطاني",
+                "role": "جدة",
+                "quote": "التوصيل خلال يومين والتواصل عبر واتساب سريع جداً.",
+                "rating": 5
+            },
+            {
+                "locale": "ar",
+                "name": "سارة الدوسري",
+                "role": "الدمام",
+                "quote": "دهن العود ثابت ورائحته فخمة، أنصح به للهدايا.",
+                "rating": 4
+            },
+            {
+                "locale": "en",
+                "name": "Noura A.",
+                "role": "Riyadh",
+                "quote": "The coffee arrived fresh and beautifully packed. My monthly order now comes from here.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Fahad Q.",
+                "role": "Jeddah",
+                "quote": "Delivered in two days, and they answer on WhatsApp right away.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Sara D.",
+                "role": "Dammam",
+                "quote": "The oud oil lasts all day. A lovely gift.",
+                "rating": 4
+            }
+        ],
+        "qalam-sections": [
+            {
+                "locale": "ar",
+                "question": "كم يستغرق التوصيل؟",
+                "answer": "من يومين إلى خمسة أيام عمل حسب المدينة، ويصلك رقم التتبع عند الشحن."
+            },
+            {
+                "locale": "ar",
+                "question": "ما طرق الدفع المتاحة؟",
+                "answer": "التحويل البنكي والدفع عند الاستلام، ونرسل فاتورة ضريبية مع كل طلب."
+            },
+            {
+                "locale": "ar",
+                "question": "هل يمكنني استبدال المنتج؟",
+                "answer": "نعم، خلال سبعة أيام من الاستلام إذا كان المنتج بحالته الأصلية."
+            },
+            {
+                "locale": "en",
+                "question": "How long does delivery take?",
+                "answer": "Two to five working days depending on your city. You get a tracking number when it ships."
+            },
+            {
+                "locale": "en",
+                "question": "How can I pay?",
+                "answer": "Bank transfer or cash on delivery. Every order comes with a tax invoice."
+            },
+            {
+                "locale": "en",
+                "question": "Can I exchange a product?",
+                "answer": "Yes, within seven days of delivery if it is unused and in its original packaging."
+            }
+        ]
+    },
+    "pages": [
+        {
+            "slug": "home",
+            "front": true,
+            "title": {
+                "ar": "الرئيسية",
+                "en": "Home"
+            },
+            "blocks": {
+                "ar": [
+                    {
+                        "id": "qalam-section-hero",
+                        "config": {
+                            "eyebrow": "وصل حديثاً",
+                            "heading": "تسوّق ما تحب بسهولة",
+                            "text": "منتجات مختارة، ودفع آمن، وتوصيل سريع لكل مدن المملكة.",
+                            "primary_label": "تسوّق الآن",
+                            "primary_url": "/store",
+                            "layout": "center"
+                        }
+                    },
+                    {
+                        "id": "qalam-store-products",
+                        "config": {
+                            "limit": 8,
+                            "category": ""
+                        }
+                    },
+                    {
+                        "id": "qalam-section-features",
+                        "config": {
+                            "heading": "لماذا تتسوق معنا؟",
+                            "columns": 3,
+                            "items": [
+                                {
+                                    "icon": "🚚",
+                                    "title": "توصيل سريع",
+                                    "text": "خلال يومين إلى خمسة أيام عمل حسب مدينتك."
+                                },
+                                {
+                                    "icon": "🔒",
+                                    "title": "دفع آمن",
+                                    "text": "تحويل بنكي أو دفع عند الاستلام، وفاتورة ضريبية مع كل طلب."
+                                },
+                                {
+                                    "icon": "↩️",
+                                    "title": "استبدال سهل",
+                                    "text": "استبدال أو استرجاع خلال سبعة أيام من الاستلام."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-testimonials-reviews",
+                        "config": {
+                            "limit": 3,
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "id": "qalam-faq",
+                        "config": {
+                            "group": "general"
+                        }
+                    },
+                    {
+                        "id": "qalam-newsletter",
+                        "config": {
+                            "title": "اشترك ليصلك جديد المنتجات والعروض"
+                        }
+                    }
+                ],
+                "en": [
+                    {
+                        "id": "qalam-section-hero",
+                        "config": {
+                            "eyebrow": "New arrivals",
+                            "heading": "Shop what you love, easily",
+                            "text": "Hand-picked products, safe payment and fast delivery to every city.",
+                            "primary_label": "Shop now",
+                            "primary_url": "/store",
+                            "layout": "center"
+                        }
+                    },
+                    {
+                        "id": "qalam-store-products",
+                        "config": {
+                            "limit": 8,
+                            "category": ""
+                        }
+                    },
+                    {
+                        "id": "qalam-section-features",
+                        "config": {
+                            "heading": "Why shop with us?",
+                            "columns": 3,
+                            "items": [
+                                {
+                                    "icon": "🚚",
+                                    "title": "Fast delivery",
+                                    "text": "Two to five working days, depending on your city."
+                                },
+                                {
+                                    "icon": "🔒",
+                                    "title": "Safe payment",
+                                    "text": "Bank transfer or cash on delivery, with a tax invoice for every order."
+                                },
+                                {
+                                    "icon": "↩️",
+                                    "title": "Easy returns",
+                                    "text": "Exchange or return within seven days of delivery."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-testimonials-reviews",
+                        "config": {
+                            "limit": 3,
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "id": "qalam-faq",
+                        "config": {
+                            "group": "general"
+                        }
+                    },
+                    {
+                        "id": "qalam-newsletter",
+                        "config": {
+                            "title": "Get new products and offers by email"
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

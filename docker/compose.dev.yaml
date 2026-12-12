@@ -1,0 +1,93 @@
+name: qalam-dev
+
+x-app: &app
+  build:
+    context: ..
+    dockerfile: docker/Dockerfile.dev
+    args:
+      XDEBUG: ${QALAM_XDEBUG:-off}
+  volumes:
+    - ..:/var/www/qalam
+  environment:
+    DB_CONNECTION: mysql
+    DB_HOST: db
+    DB_PORT: "3306"
+    DB_DATABASE: qalam
+    DB_USERNAME: qalam
+    DB_PASSWORD: ${QALAM_DEV_DB_PASSWORD:-qalam-dev}
+    MAIL_MAILER: ${QALAM_DEV_MAILER:-log}
+    MAIL_HOST: mailpit
+    MAIL_PORT: "1025"
+    QALAM_HOOK_DEBUG: ${QALAM_HOOK_DEBUG:-false}
+    MEILISEARCH_HOST: ${QALAM_DEV_MEILISEARCH_HOST:-}
+    REDIS_HOST: ${QALAM_DEV_REDIS_HOST:-}
+    QALAM_OBJECT_CACHE: ${QALAM_OBJECT_CACHE:-auto}
+    MEILISEARCH_KEY: ${QALAM_DEV_MEILISEARCH_KEY:-qalam-dev-meilisearch-key}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  qalam:
+    <<: *app
+    ports:
+      - "${QALAM_PORT:-8080}:80"
+
+  scheduler:
+    <<: *app
+    command: ["sh", "-c", "while true; do [ -f .env ] && php artisan schedule:run; sleep 60; done"]
+    user: www-data
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: qalam
+      MARIADB_USER: qalam
+      MARIADB_PASSWORD: ${QALAM_DEV_DB_PASSWORD:-qalam-dev}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    ports:
+      - "127.0.0.1:${QALAM_DB_PORT:-3307}:3306"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:latest
+    profiles: ["mail"]
+    ports:
+      - "127.0.0.1:${QALAM_MAILPIT_PORT:-8025}:8025"
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.16
+    profiles: ["search"]
+    environment:
+      MEILI_MASTER_KEY: ${QALAM_DEV_MEILISEARCH_KEY:-qalam-dev-meilisearch-key}
+      MEILI_NO_ANALYTICS: "true"
+    ports:
+      - "127.0.0.1:${QALAM_MEILISEARCH_PORT:-7700}:7700"
+
+  redis:
+    image: redis:7.4-alpine
+    profiles: ["cache"]
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:${QALAM_REDIS_PORT:-6379}:6379"
+
+  vite:
+    image: node:22-bookworm-slim
+    profiles: ["vite"]
+    working_dir: /var/www/qalam
+    volumes:
+      - ..:/var/www/qalam
+    command: ["sh", "-c", "npm ci && npm run dev -- --host 0.0.0.0"]
+    ports:
+      - "127.0.0.1:${QALAM_VITE_PORT:-5173}:5173"
+
+volumes:
+  db:

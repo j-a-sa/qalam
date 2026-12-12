@@ -1,0 +1,6 @@
+{% if post.tags %}
+    <footer class="q-wrap q-article__tags">
+        <span>{{ __('theme.tags') }}:</span>
+        {% for tag in post.tags %}<a href="{{ tag.url }}">#{{ tag.name }}</a>{% endfor %}
+    </footer>
+{% endif %}

@@ -1,0 +1,37 @@
+{
+    "fields": [
+        {
+            "key": "greeting",
+            "type": "text",
+            "label": {"ar": "نص التحية", "en": "Greeting text"},
+            "default": "أهلاً بك في موقعنا 👋",
+            "required": true
+        },
+        {
+            "key": "show_banner",
+            "type": "toggle",
+            "label": {"ar": "إظهار شريط التحية في التذييل", "en": "Show greeting banner in the footer"},
+            "default": true
+        },
+        {
+            "key": "banner_color",
+            "type": "color",
+            "label": {"ar": "لون الشريط", "en": "Banner colour"},
+            "default": "#F3A73A"
+        },
+        {
+            "key": "signature",
+            "type": "textarea",
+            "label": {"ar": "توقيع يضاف أسفل كل مقالة", "en": "Signature appended to every post"},
+            "help": {"ar": "اتركه فارغاً لإيقافه.", "en": "Leave empty to disable."},
+            "default": ""
+        },
+        {
+            "key": "keep_days",
+            "type": "select",
+            "label": {"ar": "مدة الاحتفاظ بسجل النشر", "en": "Keep the publish log for"},
+            "options": {"7": {"ar": "أسبوع", "en": "1 week"}, "30": {"ar": "شهر", "en": "1 month"}, "365": {"ar": "سنة", "en": "1 year"}},
+            "default": "30"
+        }
+    ]
+}

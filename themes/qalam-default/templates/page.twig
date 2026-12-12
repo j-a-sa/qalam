@@ -1,0 +1,18 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-page{% endblock %}
+
+{% block content %}
+    <article class="q-article" lang="{{ page.locale }}" dir="{{ page.dir }}">
+        {{ partial('page-header') }}
+
+        {{ partial('featured-image', {image: page.featured_image, sizes: '(max-width: 900px) 100vw, 900px'}) }}
+
+        {{ hook('before_content', {post: page}) }}
+        {{ partial('post-content', {entry: page}) }}
+
+        {{ partial('child-pages') }}
+
+        {{ hook('after_content', {post: page}) }}
+    </article>
+{% endblock %}

@@ -1,0 +1,36 @@
+{
+    "name": "Qalam Default",
+    "slug": "qalam-default",
+    "version": "1.0.0",
+    "requires": {"qalam": ">=1.0.0"},
+    "author": "Jumaat Alamal",
+    "description": "Clean bilingual blog and pages theme for Qalam.",
+    "parent": null,
+    "supports": ["rtl", "ltr", "menus", "featured-image", "search", "pagination"],
+    "credit_badge": "auto",
+    "tokens": {
+        "colors": {
+            "primary": "#0f3d3e",
+            "accent": "#F3A73A",
+            "background": "#fbfaf7",
+            "surface": "#ffffff",
+            "text": "#1d1d1f",
+            "muted": "#6b6b73",
+            "border": "#e8e5de",
+            "footer_bg": "#0f1f20",
+            "footer_text": "#d9e0df"
+        },
+        "fonts": {
+            "body": "IBM Plex Sans Arabic",
+            "heading": "IBM Plex Sans Arabic"
+        },
+        "layout": {
+            "content_width": "720px",
+            "wide_width": "1120px"
+        }
+    },
+    "customizer": {
+        "colors": ["primary", "accent", "background", "surface", "text", "footer_bg", "footer_text"],
+        "fonts": ["body", "heading"]
+    }
+}

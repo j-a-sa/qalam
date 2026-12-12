@@ -1,0 +1,32 @@
+<?php
+
+namespace {{ namespace }};
+
+use App\Models\Post;
+use App\Plugins\Hooks;
+use App\Plugins\Plugin as BasePlugin;
+use Illuminate\Console\Scheduling\Schedule;
+
+class Plugin extends BasePlugin
+{
+    public function register(): void
+    {
+        Hooks::filter('post.content', function (string $html, Post $post) {
+            $notice = trim((string) $this->setting('notice'));
+
+            return $notice === '' ? $html : $html.'<p class="{{ slug }}-notice">'.e($notice).'</p>';
+        });
+
+        Hooks::action('post.published', fn (Post $post) => Visit::query()->create(['post_id' => $post->id]));
+
+        Hooks::filter('sitemap.urls', fn (array $urls) => [...$urls, ['loc' => url('/{{ slug }}'), 'lastmod' => null]]);
+    }
+
+    public function schedule(Schedule $schedule): void
+    {
+        $schedule->call(fn () => Visit::query()->where('created_at', '<', now()->subDays(90))->delete())
+            ->daily()
+            ->name('{{ slug }}:prune')
+            ->withoutOverlapping();
+    }
+}

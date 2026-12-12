@@ -1,0 +1,352 @@
+{
+    "name": {
+        "ar": "جمعية خيرية",
+        "en": "Charity"
+    },
+    "description": {
+        "ar": "موقع جمعية بفرص تبرع إلكترونية وأرقام الأثر وفعاليات تطوع وتسجيل متطوعين، مع النشرة البريدية ومواقيت الصلاة.",
+        "en": "A charity site with online donation shares, impact numbers, volunteer events and sign-ups, plus a newsletter and prayer times."
+    },
+    "theme": "qalam-ataa",
+    "plugins": [
+        "qalam-sections",
+        "qalam-saudi-business",
+        "qalam-store",
+        "qalam-bookings",
+        "qalam-forms",
+        "qalam-newsletter",
+        "qalam-testimonials",
+        "qalam-prayer-times"
+    ],
+    "settings": {
+        "general.site_title": "جمعية قلم الخيرية",
+        "general.tagline": "معاً نصنع أثراً يدوم"
+    },
+    "content": {
+        "qalam-store": [
+            {
+                "name": "سلة غذائية لأسرة",
+                "category": "فرص التبرع",
+                "price": "150",
+                "featured": true,
+                "summary": "تكفي أسرة من خمسة أفراد لمدة شهر.",
+                "description": "أرز وطحين وزيت وتمر ومواد أساسية تُوزَّع على الأسر المسجلة لدى الجمعية.",
+                "options": [
+                    {
+                        "name": "سلة واحدة"
+                    },
+                    {
+                        "name": "ثلاث سلال",
+                        "price": "450"
+                    },
+                    {
+                        "name": "عشر سلال",
+                        "price": "1500"
+                    }
+                ],
+                "image": "charity-food.jpg"
+            },
+            {
+                "name": "سقيا ماء",
+                "category": "فرص التبرع",
+                "price": "50",
+                "featured": true,
+                "summary": "كرتون مياه يصل إلى العمال والمساجد.",
+                "description": "نوزّع المياه في أوقات الحر على العمال في مواقع العمل وفي المساجد.",
+                "image": "charity-water.jpg"
+            },
+            {
+                "name": "كسوة العيد",
+                "category": "فرص التبرع",
+                "price": "200",
+                "summary": "ملابس العيد لطفل يتيم.",
+                "description": "نختار الملابس مع الأسر لتناسب كل طفل ونوصلها قبل العيد.",
+                "image": "charity-clothes.jpg"
+            },
+            {
+                "name": "حقيبة مدرسية",
+                "category": "فرص التبرع",
+                "price": "120",
+                "summary": "حقيبة وأدوات مدرسية كاملة لطالب.",
+                "description": "حقيبة وكتب ودفاتر وأدوات مدرسية تُسلّم قبل بداية العام الدراسي.",
+                "image": "charity-backpack.jpg"
+            }
+        ],
+        "qalam-bookings": [
+            {
+                "event": true,
+                "name": "يوم التطوع لتوزيع السلال",
+                "slug": "food-basket-day",
+                "description": "نجهّز ونوزّع السلال الغذائية على الأسر معاً. مناسب للشباب والعائلات.",
+                "in_days": 7,
+                "time": "08:00",
+                "hours": 4,
+                "capacity": 60,
+                "location": "مستودع الجمعية"
+            },
+            {
+                "event": true,
+                "name": "حملة سقيا الصيف",
+                "slug": "summer-water-campaign",
+                "description": "توزيع المياه على العمال في مواقع العمل وقت الظهيرة.",
+                "in_days": 14,
+                "time": "11:00",
+                "hours": 3,
+                "capacity": 40,
+                "location": "نقطة الانطلاق: مقر الجمعية"
+            }
+        ],
+        "qalam-testimonials": [
+            {
+                "locale": "ar",
+                "name": "أم محمد",
+                "role": "مستفيدة",
+                "quote": "وصلتنا السلة في وقتها، وجزاكم الله خيراً على حسن التعامل.",
+                "rating": 5
+            },
+            {
+                "locale": "ar",
+                "name": "فيصل القرني",
+                "role": "متطوع",
+                "quote": "تجربة تطوع منظمة، وتعرفت على شباب رائعين.",
+                "rating": 5
+            },
+            {
+                "locale": "ar",
+                "name": "نورة السبيعي",
+                "role": "متبرعة",
+                "quote": "التبرع سهل وتصلني رسالة بأثر تبرعي.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Umm Mohammed",
+                "role": "Beneficiary",
+                "quote": "Our basket arrived on time, and we were treated with real kindness.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Faisal Q.",
+                "role": "Volunteer",
+                "quote": "A well-run volunteer day, and I met wonderful people.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Noura S.",
+                "role": "Donor",
+                "quote": "Giving is easy, and I get a message about the impact.",
+                "rating": 5
+            }
+        ],
+        "qalam-sections": [
+            {
+                "locale": "ar",
+                "question": "هل تبرعي موثّق؟",
+                "answer": "نعم، تصلك فاتورة برقم الطلب، والجمعية مسجلة رسمياً وبياناتها في تذييل الموقع."
+            },
+            {
+                "locale": "ar",
+                "question": "كيف أتطوع معكم؟",
+                "answer": "سجّل في إحدى فعاليات التطوع، أو أرسل بياناتك من صفحة التواصل."
+            },
+            {
+                "locale": "ar",
+                "question": "هل يمكنني التبرع باسم شخص آخر؟",
+                "answer": "نعم، اكتب اسمه في ملاحظات الطلب وسنرسل له رسالة بالتبرع."
+            },
+            {
+                "locale": "en",
+                "question": "Is my donation documented?",
+                "answer": "Yes. You get an invoice with your order number, and our registration details are in the footer."
+            },
+            {
+                "locale": "en",
+                "question": "How can I volunteer?",
+                "answer": "Sign up for one of the volunteer events, or send your details from the contact page."
+            },
+            {
+                "locale": "en",
+                "question": "Can I donate on someone else's behalf?",
+                "answer": "Yes. Write their name in the order notes and we will let them know."
+            }
+        ]
+    },
+    "pages": [
+        {
+            "slug": "home",
+            "front": true,
+            "title": {
+                "ar": "الرئيسية",
+                "en": "Home"
+            },
+            "blocks": {
+                "ar": [
+                    {
+                        "id": "qalam-section-hero",
+                        "config": {
+                            "eyebrow": "رمضان قريب",
+                            "heading": "تبرعك يصل، وأثرك يبقى",
+                            "text": "سلال غذائية وسقيا وكسوة وتعليم: اختر فرصة التبرع وتابع أثرها.",
+                            "primary_label": "تبرّع الآن",
+                            "primary_url": "/store",
+                            "layout": "center"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-stats",
+                        "config": {
+                            "heading": "أثركم هذا العام",
+                            "items": [
+                                {
+                                    "value": "+12,000",
+                                    "label": "سلة غذائية"
+                                },
+                                {
+                                    "value": "+3,500",
+                                    "label": "أسرة مستفيدة"
+                                },
+                                {
+                                    "value": "+850",
+                                    "label": "متطوع"
+                                },
+                                {
+                                    "value": "28",
+                                    "label": "حياً"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-store-products",
+                        "config": {
+                            "limit": 4,
+                            "category": ""
+                        }
+                    },
+                    {
+                        "id": "qalam-testimonials-reviews",
+                        "config": {
+                            "limit": 3,
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "id": "qalam-prayer-times",
+                        "config": {
+                            "city": "riyadh"
+                        }
+                    },
+                    {
+                        "id": "qalam-faq",
+                        "config": {
+                            "group": "general"
+                        }
+                    },
+                    {
+                        "id": "qalam-newsletter",
+                        "config": {
+                            "title": "اشترك لتصلك أخبار الجمعية وفرص التبرع"
+                        }
+                    }
+                ],
+                "en": [
+                    {
+                        "id": "qalam-section-hero",
+                        "config": {
+                            "eyebrow": "Ramadan is near",
+                            "heading": "Your gift arrives, your impact lasts",
+                            "text": "Food baskets, water, clothing and education: pick a cause and follow its impact.",
+                            "primary_label": "Donate now",
+                            "primary_url": "/store",
+                            "layout": "center"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-stats",
+                        "config": {
+                            "heading": "Your impact this year",
+                            "items": [
+                                {
+                                    "value": "12,000+",
+                                    "label": "Food baskets"
+                                },
+                                {
+                                    "value": "3,500+",
+                                    "label": "Families helped"
+                                },
+                                {
+                                    "value": "850+",
+                                    "label": "Volunteers"
+                                },
+                                {
+                                    "value": "28",
+                                    "label": "Neighbourhoods"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-store-products",
+                        "config": {
+                            "limit": 4,
+                            "category": ""
+                        }
+                    },
+                    {
+                        "id": "qalam-testimonials-reviews",
+                        "config": {
+                            "limit": 3,
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "id": "qalam-prayer-times",
+                        "config": {
+                            "city": "riyadh"
+                        }
+                    },
+                    {
+                        "id": "qalam-faq",
+                        "config": {
+                            "group": "general"
+                        }
+                    },
+                    {
+                        "id": "qalam-newsletter",
+                        "config": {
+                            "title": "Get our news and new causes by email"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "slug": "contact",
+            "menu": true,
+            "title": {
+                "ar": "تواصل وتطوّع",
+                "en": "Contact & volunteer"
+            },
+            "blocks": {
+                "ar": [
+                    {
+                        "id": "qalam-forms-form",
+                        "config": {
+                            "form": "contact"
+                        }
+                    }
+                ],
+                "en": [
+                    {
+                        "id": "qalam-forms-form",
+                        "config": {
+                            "form": "contact"
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

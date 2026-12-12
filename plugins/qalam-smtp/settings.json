@@ -1,0 +1,6 @@
+{
+    "fields": [
+        {"key": "log_enabled", "type": "toggle", "label": {"ar": "تسجيل الرسائل المرسلة", "en": "Log sent emails"}, "default": true},
+        {"key": "keep_days", "type": "number", "label": {"ar": "الاحتفاظ بالسجل (أيام)", "en": "Keep the log for (days)"}, "default": 30}
+    ]
+}

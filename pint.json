@@ -1,0 +1,18 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "fully_qualified_strict_types": false
+    },
+    "exclude": [
+        "app/Licensing",
+        "plugins",
+        "themes",
+        "build",
+        "docker",
+        "node_modules",
+        "public",
+        "resources",
+        "storage",
+        "bootstrap/cache"
+    ]
+}

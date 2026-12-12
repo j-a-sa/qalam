@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "الحماية", "en": "Qalam Security"},
+    "slug": "qalam-security",
+    "version": "1.0.0",
+    "description": {
+        "ar": "جدار ناري، وحظر عناوين IP والدول، وعنوان دخول مخفي، وحركة الزوار الحية، وفحص البرمجيات الخبيثة، وفحص ملفات الإضافات والقوالب.",
+        "en": "A firewall, IP and country blocking, a hidden sign-in address, live traffic, a malware scan and a plugin and theme file check."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamSecurity\\Plugin",
+    "namespace": "QalamSecurity\\",
+    "permissions": ["db", "filesystem", "mail", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

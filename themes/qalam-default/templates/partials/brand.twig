@@ -1,0 +1,8 @@
+<a class="q-brand" href="{{ site.url }}">
+    {% if site.logo %}
+        <img class="q-brand__logo" src="{{ site.logo }}" alt="{{ site.title }}">
+    {% else %}
+        <span class="q-brand__name">{{ site.title }}</span>
+    {% endif %}
+    {% if site.tagline %}<span class="q-brand__tagline">{{ site.tagline }}</span>{% endif %}
+</a>

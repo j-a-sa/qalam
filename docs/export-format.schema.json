@@ -1,0 +1,239 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://qalamcms.com/schemas/qalam-export-1.json",
+    "title": "Qalam export, version 1",
+    "description": "A Qalam export is a ZIP file. manifest.json is described by the top-level schema. Each collection is a JSON Lines file (<collection>.jsonl, UTF-8, one JSON object per line) whose records follow $defs/<collection>. Media files are stored under media/ with the same relative path as the media record's path, variants and formats. Ids are the exporting site's ids; every reference (author_id, parent_id, categories, featured_media_id...) points to a record in the same export. Passwords, two-factor secrets, tokens and keys are never included.",
+    "type": "object",
+    "required": ["format", "version", "qalam", "exported_at", "site", "collections"],
+    "properties": {
+        "format": {"const": "qalam-export"},
+        "version": {"const": 1},
+        "qalam": {"type": "string", "description": "The Qalam version that wrote the export."},
+        "exported_at": {"type": "string", "format": "date-time"},
+        "site": {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+                "name": {"type": "string"},
+                "url": {"type": "string", "format": "uri", "description": "The exporting site's address. Links that start with it are rewritten to the importing site's address."},
+                "default_locale": {"type": "string"},
+                "locales": {"type": "array", "items": {"type": "string"}}
+            }
+        },
+        "collections": {
+            "type": "array",
+            "description": "In the order they must be imported: users, categories, tags, content_types, field_groups, taxonomies, terms, media, posts, menus, settings.",
+            "items": {
+                "type": "object",
+                "required": ["name", "file", "count"],
+                "properties": {
+                    "name": {"enum": ["users", "categories", "tags", "content_types", "field_groups", "taxonomies", "terms", "media", "posts", "menus", "settings"]},
+                    "file": {"type": "string", "pattern": "^[a-z_]+\\.jsonl$"},
+                    "count": {"type": "integer", "minimum": 0}
+                }
+            }
+        },
+        "media_files": {"type": "integer", "minimum": 0}
+    },
+    "$defs": {
+        "id": {"type": "integer", "minimum": 1},
+        "ref": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+        "date": {"oneOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]},
+        "localized": {"oneOf": [{"type": "object", "additionalProperties": {"type": ["string", "null"]}}, {"type": "null"}]},
+        "users": {
+            "type": "object",
+            "required": ["id", "email"],
+            "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "name": {"type": "string"},
+                "email": {"type": "string", "format": "email", "description": "Users are matched by email: an existing user is linked to, not changed."},
+                "slug": {"type": ["string", "null"]},
+                "bio": {"type": ["string", "null"]},
+                "locale": {"type": ["string", "null"]},
+                "roles": {"type": "array", "items": {"type": "string"}},
+                "created_at": {"$ref": "#/$defs/date"}
+            }
+        },
+        "categories": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "locale": {"type": ["string", "null"]},
+                "name": {"type": "string"},
+                "slug": {"type": ["string", "null"], "description": "Matched with locale against existing categories."},
+                "description": {"type": ["string", "null"]},
+                "parent_id": {"$ref": "#/$defs/ref"},
+                "created_at": {"$ref": "#/$defs/date"}
+            }
+        },
+        "tags": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "locale": {"type": ["string", "null"]},
+                "name": {"type": "string"},
+                "slug": {"type": ["string", "null"]},
+                "created_at": {"$ref": "#/$defs/date"}
+            }
+        },
+        "content_types": {
+            "type": "object",
+            "required": ["id", "slug", "name", "plural"],
+            "description": "A custom content type. Its posts use the slug as their type.",
+            "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "name": {"type": "string"},
+                "plural": {"type": "string"},
+                "slug": {"type": "string"},
+                "description": {"type": ["string", "null"]},
+                "icon": {"type": ["string", "null"]},
+                "supports": {"type": ["array", "null"], "items": {"type": "string"}},
+                "has_archive": {"type": ["boolean", "integer"]},
+                "per_page": {"type": "integer"},
+                "sort": {"type": "integer"},
+                "is_active": {"type": ["boolean", "integer"]},
+                "created_at": {"$ref": "#/$defs/date"},
+                "updated_at": {"$ref": "#/$defs/date"}
+            }
+        },
+        "field_groups": {
+            "type": "object",
+            "required": ["id", "title", "locations", "fields"],
+            "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "title": {"type": "string", "description": "Matched against existing field groups."},
+                "locations": {"type": "array", "items": {"type": "string"}, "description": "Content type slugs (post, page or a custom type)."},
+                "position": {"type": "string"},
+                "fields": {"type": "array", "items": {"type": "object", "required": ["name", "type"], "properties": {"name": {"type": "string"}, "type": {"type": "string"}}}},
+                "show_on_frontend": {"type": ["boolean", "integer"]},
+                "sort": {"type": "integer"},
+                "is_active": {"type": ["boolean", "integer"]},
+                "created_at": {"$ref": "#/$defs/date"},
+                "updated_at": {"$ref": "#/$defs/date"}
+            }
+        },
+        "taxonomies": {
+            "type": "object",
+            "required": ["id", "slug", "name", "plural", "types"],
+            "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "name": {"type": "string"},
+                "plural": {"type": "string"},
+                "slug": {"type": "string"},
+                "types": {"type": "array", "items": {"type": "string"}},
+                "sort": {"type": "integer"},
+                "is_active": {"type": ["boolean", "integer"]},
+                "created_at": {"$ref": "#/$defs/date"},
+                "updated_at": {"$ref": "#/$defs/date"}
+            }
+        },
+        "terms": {
+            "type": "object",
+            "required": ["id", "taxonomy_id", "name", "slug"],
+            "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "taxonomy_id": {"$ref": "#/$defs/id"},
+                "name": {"type": "string"},
+                "slug": {"type": "string"},
+                "description": {"type": ["string", "null"]},
+                "sort": {"type": "integer"},
+                "created_at": {"$ref": "#/$defs/date"},
+                "updated_at": {"$ref": "#/$defs/date"}
+            }
+        },
+        "media": {
+            "type": "object",
+            "required": ["id", "path", "mime"],
+            "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "path": {"type": "string", "description": "Relative path of the original file, also its place under media/ in the ZIP."},
+                "filename": {"type": "string"},
+                "original_name": {"type": "string"},
+                "mime": {"type": "string"},
+                "size": {"type": "integer"},
+                "width": {"type": ["integer", "null"]},
+                "height": {"type": ["integer", "null"]},
+                "alt": {"$ref": "#/$defs/localized"},
+                "caption": {"$ref": "#/$defs/localized"},
+                "variants": {"type": ["object", "null"], "additionalProperties": {"type": "object", "properties": {"path": {"type": "string"}, "width": {"type": "integer"}, "height": {"type": "integer"}}}},
+                "formats": {"type": ["object", "null"], "description": "Modern copies by MIME type, then by size (original, thumbnail...): relative paths.", "additionalProperties": {"type": "object", "additionalProperties": {"type": "string"}}},
+                "folder": {"type": ["string", "null"]},
+                "uploaded_by": {"$ref": "#/$defs/ref"},
+                "created_at": {"$ref": "#/$defs/date"}
+            }
+        },
+        "posts": {
+            "type": "object",
+            "required": ["id", "type", "locale", "title", "status"],
+            "description": "Posts, pages and custom content. Matched by type, locale and slug.",
+            "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "type": {"type": "string", "description": "post, page or a content type slug."},
+                "locale": {"type": "string"},
+                "direction": {"enum": ["rtl", "ltr", null]},
+                "translation_group": {"type": ["string", "null"], "description": "Posts that are translations of each other share this value."},
+                "title": {"type": "string"},
+                "slug": {"type": ["string", "null"]},
+                "excerpt": {"type": ["string", "null"]},
+                "content": {"description": "The editor document (TipTap/ProseMirror JSON: {\"type\": \"doc\", \"content\": [...]}) or HTML.", "type": ["object", "string", "null"]},
+                "status": {"enum": ["draft", "published", "scheduled"]},
+                "published_at": {"$ref": "#/$defs/date"},
+                "author_id": {"$ref": "#/$defs/ref"},
+                "parent_id": {"$ref": "#/$defs/ref"},
+                "template": {"type": ["string", "null"]},
+                "menu_order": {"type": ["integer", "null"]},
+                "featured_media_id": {"$ref": "#/$defs/ref"},
+                "meta_title": {"type": ["string", "null"]},
+                "meta_description": {"type": ["string", "null"]},
+                "og_image_id": {"$ref": "#/$defs/ref"},
+                "noindex": {"type": ["boolean", "null"]},
+                "custom_code": {"type": ["object", "null"], "properties": {"head": {"type": "string"}, "body_start": {"type": "string"}, "body_end": {"type": "string"}}},
+                "categories": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+                "tags": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+                "terms": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+                "fields": {"type": "object", "description": "Custom field values by field name. image and file hold a media id, gallery a list of media ids, relationship a post id or a list of post ids; repeater and flexible rows hold the same kinds of values."},
+                "created_at": {"$ref": "#/$defs/date"},
+                "updated_at": {"$ref": "#/$defs/date"}
+            }
+        },
+        "menus": {
+            "type": "object",
+            "required": ["id", "name", "items"],
+            "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "name": {"type": "string", "description": "Matched with locale against existing menus."},
+                "location": {"type": ["string", "null"]},
+                "locale": {"type": ["string", "null"]},
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": ["id", "type"],
+                        "properties": {
+                            "id": {"$ref": "#/$defs/id"},
+                            "parent_id": {"$ref": "#/$defs/ref"},
+                            "sort": {"type": "integer"},
+                            "type": {"enum": ["custom", "post", "page", "category", "tag"]},
+                            "target_id": {"$ref": "#/$defs/ref", "description": "A post (post, page) or a category or tag in this export."},
+                            "label": {"type": ["string", "null"]},
+                            "url": {"type": ["string", "null"]},
+                            "open_new_tab": {"type": ["boolean", "integer", "null"]}
+                        }
+                    }
+                }
+            }
+        },
+        "settings": {
+            "type": "object",
+            "required": ["group", "key"],
+            "description": "Site settings, without the installation's own state (updates, market, search index...) and without any key that holds a password, token or key.",
+            "properties": {
+                "group": {"type": "string"},
+                "key": {"type": "string"},
+                "value": {}
+            }
+        }
+    }
+}

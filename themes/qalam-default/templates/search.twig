@@ -1,0 +1,10 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-search-page{% endblock %}
+
+{% block content %}
+    <section class="q-wrap q-wrap--wide">
+        {{ partial('search-header') }}
+        {{ partial('post-list', {empty_message: __('theme.no_results')}) }}
+    </section>
+{% endblock %}

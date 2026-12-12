@@ -1,0 +1,338 @@
+{
+    "name": {
+        "ar": "عيادة أو مركز طبي",
+        "en": "Clinic"
+    },
+    "description": {
+        "ar": "موقع عيادة بخدمات وحجز مواعيد أونلاين وتذكير، مع آراء المراجعين والأسئلة الشائعة ونموذج تواصل وزر واتساب.",
+        "en": "A clinic site with services, online appointments and reminders, plus patient reviews, FAQ, a contact form and a WhatsApp button."
+    },
+    "theme": "qalam-shifa",
+    "plugins": [
+        "qalam-sections",
+        "qalam-saudi-business",
+        "qalam-bookings",
+        "qalam-invoice",
+        "qalam-notify",
+        "qalam-testimonials",
+        "qalam-chat",
+        "qalam-forms"
+    ],
+    "settings": {
+        "general.site_title": "عيادات قلم",
+        "general.tagline": "رعاية طبية قريبة منك، احجز موعدك في دقيقة"
+    },
+    "content": {
+        "qalam-bookings": [
+            {
+                "name": "الكشف العام",
+                "slug": "general-checkup",
+                "description": "فحص شامل وتشخيص ومتابعة الحالات المزمنة مع طبيب الأسرة.",
+                "duration": 20,
+                "buffer": 5,
+                "price": "150"
+            },
+            {
+                "name": "تنظيف الأسنان",
+                "slug": "dental-cleaning",
+                "description": "تنظيف وتلميع وإزالة الجير مع فحص اللثة.",
+                "duration": 45,
+                "buffer": 15,
+                "price": "250"
+            },
+            {
+                "name": "استشارة عن بُعد",
+                "slug": "online-consultation",
+                "description": "مكالمة فيديو مع الطبيب لمناقشة الأعراض والتحاليل ووصف العلاج.",
+                "duration": 15,
+                "price": "100",
+                "location": "مكالمة فيديو"
+            },
+            {
+                "name": "فحص النظر",
+                "slug": "eye-test",
+                "description": "قياس حدة النظر وفحص قاع العين ووصفة النظارة.",
+                "duration": 30,
+                "price": "180"
+            }
+        ],
+        "qalam-testimonials": [
+            {
+                "locale": "ar",
+                "name": "عبدالله الشهري",
+                "role": "مراجع",
+                "quote": "حجزت من الجوال في دقيقة، ووصلني تذكير قبل الموعد بيوم.",
+                "rating": 5
+            },
+            {
+                "locale": "ar",
+                "name": "منيرة الحربي",
+                "role": "مراجعة",
+                "quote": "الدكتورة شرحت كل شيء بهدوء، والانتظار لم يتجاوز خمس دقائق.",
+                "rating": 5
+            },
+            {
+                "locale": "ar",
+                "name": "خالد المطيري",
+                "role": "مراجع",
+                "quote": "الاستشارة عن بعد وفّرت علي مشوار، وأرسلوا الوصفة مباشرة.",
+                "rating": 4
+            },
+            {
+                "locale": "en",
+                "name": "Abdullah S.",
+                "role": "Patient",
+                "quote": "Booked from my phone in a minute and got a reminder the day before.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Munira H.",
+                "role": "Patient",
+                "quote": "The doctor explained everything calmly, and I waited less than five minutes.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Khalid M.",
+                "role": "Patient",
+                "quote": "The online consultation saved me a trip, and the prescription came right away.",
+                "rating": 4
+            }
+        ],
+        "qalam-sections": [
+            {
+                "locale": "ar",
+                "question": "هل أحتاج إلى حجز مسبق؟",
+                "answer": "نستقبل الحالات العاجلة دون موعد، لكن الحجز المسبق يضمن لك وقتاً دون انتظار."
+            },
+            {
+                "locale": "ar",
+                "question": "كيف ألغي موعدي أو أغيّره؟",
+                "answer": "من الرابط في رسالة التأكيد، أو تواصل معنا عبر واتساب قبل الموعد بثلاث ساعات على الأقل."
+            },
+            {
+                "locale": "ar",
+                "question": "هل تقبلون التأمين الطبي؟",
+                "answer": "نعم، نتعامل مع أغلب شركات التأمين. أحضر بطاقة التأمين والهوية في يوم الموعد."
+            },
+            {
+                "locale": "en",
+                "question": "Do I need an appointment?",
+                "answer": "We see urgent cases without one, but booking ahead means no waiting."
+            },
+            {
+                "locale": "en",
+                "question": "How do I cancel or change my appointment?",
+                "answer": "Use the link in your confirmation, or message us on WhatsApp at least three hours before."
+            },
+            {
+                "locale": "en",
+                "question": "Do you accept medical insurance?",
+                "answer": "Yes, most insurers. Bring your insurance card and ID on the day."
+            }
+        ]
+    },
+    "pages": [
+        {
+            "slug": "home",
+            "front": true,
+            "title": {
+                "ar": "الرئيسية",
+                "en": "Home"
+            },
+            "blocks": {
+                "ar": [
+                    {
+                        "id": "qalam-section-hero",
+                        "config": {
+                            "eyebrow": "مواعيد متاحة هذا الأسبوع",
+                            "heading": "صحتك أولاً، احجز موعدك أونلاين",
+                            "text": "أطباء متخصصون، ومواعيد مرنة، وتذكير قبل موعدك بيوم.",
+                            "primary_label": "احجز موعداً",
+                            "primary_url": "/book",
+                            "layout": "center"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-features",
+                        "config": {
+                            "heading": "خدماتنا",
+                            "columns": 3,
+                            "items": [
+                                {
+                                    "icon": "🩺",
+                                    "title": "الكشف العام",
+                                    "text": "فحص شامل وتشخيص ومتابعة الحالات المزمنة.",
+                                    "url": "/book"
+                                },
+                                {
+                                    "icon": "🦷",
+                                    "title": "طب الأسنان",
+                                    "text": "تنظيف وحشوات وتجميل الأسنان للكبار والصغار.",
+                                    "url": "/book"
+                                },
+                                {
+                                    "icon": "💬",
+                                    "title": "استشارة عن بُعد",
+                                    "text": "مكالمة فيديو مع الطبيب دون الحاجة إلى الحضور.",
+                                    "url": "/book"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-section-steps",
+                        "config": {
+                            "heading": "كيف تحجز؟",
+                            "items": [
+                                {
+                                    "title": "اختر الخدمة",
+                                    "text": "من قائمة الخدمات وأوقاتها المتاحة."
+                                },
+                                {
+                                    "title": "اختر الوقت",
+                                    "text": "يظهر لك الوقت المتاح فقط."
+                                },
+                                {
+                                    "title": "احضر في موعدك",
+                                    "text": "يصلك تأكيد وتذكير قبل الموعد."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-testimonials-reviews",
+                        "config": {
+                            "limit": 3,
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "id": "qalam-faq",
+                        "config": {
+                            "group": "general"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-cta",
+                        "config": {
+                            "heading": "جاهز لزيارتنا؟",
+                            "text": "احجز موعدك الآن واختر الوقت المناسب لك.",
+                            "primary_label": "احجز موعداً",
+                            "primary_url": "/book"
+                        }
+                    }
+                ],
+                "en": [
+                    {
+                        "id": "qalam-section-hero",
+                        "config": {
+                            "eyebrow": "Appointments open this week",
+                            "heading": "Your health first. Book online",
+                            "text": "Specialist doctors, flexible times and a reminder the day before your visit.",
+                            "primary_label": "Book an appointment",
+                            "primary_url": "/book",
+                            "layout": "center"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-features",
+                        "config": {
+                            "heading": "Our services",
+                            "columns": 3,
+                            "items": [
+                                {
+                                    "icon": "🩺",
+                                    "title": "General check-up",
+                                    "text": "Full examination, diagnosis and follow-up of long-term conditions.",
+                                    "url": "/book"
+                                },
+                                {
+                                    "icon": "🦷",
+                                    "title": "Dental care",
+                                    "text": "Cleaning, fillings and cosmetic dentistry for adults and children.",
+                                    "url": "/book"
+                                },
+                                {
+                                    "icon": "💬",
+                                    "title": "Online consultation",
+                                    "text": "A video call with the doctor, no visit needed.",
+                                    "url": "/book"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-section-steps",
+                        "config": {
+                            "heading": "How to book",
+                            "items": [
+                                {
+                                    "title": "Pick a service",
+                                    "text": "From the list of services and their open times."
+                                },
+                                {
+                                    "title": "Pick a time",
+                                    "text": "Only free times are shown."
+                                },
+                                {
+                                    "title": "Come in",
+                                    "text": "You get a confirmation and a reminder before your visit."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-testimonials-reviews",
+                        "config": {
+                            "limit": 3,
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "id": "qalam-faq",
+                        "config": {
+                            "group": "general"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-cta",
+                        "config": {
+                            "heading": "Ready to visit?",
+                            "text": "Book now and pick the time that suits you.",
+                            "primary_label": "Book an appointment",
+                            "primary_url": "/book"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "slug": "contact",
+            "menu": true,
+            "title": {
+                "ar": "تواصل معنا",
+                "en": "Contact us"
+            },
+            "blocks": {
+                "ar": [
+                    {
+                        "id": "qalam-forms-form",
+                        "config": {
+                            "form": "contact"
+                        }
+                    }
+                ],
+                "en": [
+                    {
+                        "id": "qalam-forms-form",
+                        "config": {
+                            "form": "contact"
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

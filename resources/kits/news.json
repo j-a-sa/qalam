@@ -1,0 +1,22 @@
+{
+    "name": {
+        "ar": "صحيفة أو مجلة",
+        "en": "News & magazine"
+    },
+    "description": {
+        "ar": "موقع أخبار بواجهة أبرز الأخبار وشريط عاجل وتعليقات القراء والنشرة البريدية ونوافذ الاشتراك، جاهز لملفات الذكاء الاصطناعي.",
+        "en": "A news site with a headline front page, breaking-news bar, reader comments, newsletter and signup popups, ready for AI assistants."
+    },
+    "theme": "qalam-sahifa",
+    "plugins": [
+        "qalam-comments",
+        "qalam-newsletter",
+        "qalam-popups"
+    ],
+    "settings": {
+        "general.site_title": "صحيفة قلم",
+        "general.tagline": "أخبار موثوقة، كل يوم"
+    },
+    "content": {},
+    "pages": []
+}

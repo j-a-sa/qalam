@@ -1,0 +1,32 @@
+<?php
+
+use App\Core\Settings\Settings;
+use App\Models\Post;
+use App\Plugins\Hooks;
+use App\Plugins\PluginManager;
+use {{ namespace }}\Visit;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+pest()->extend(TestCase::class)->use(RefreshDatabase::class);
+
+beforeEach(function () {
+    expect(app(PluginManager::class)->activate('{{ slug }}'))->toBe([]);
+});
+
+it('adds the notice under posts', function () {
+    app(Settings::class)->set('plugin.{{ slug }}', ['notice' => 'Hello']);
+    $post = Post::factory()->create();
+
+    expect(Hooks::applyFilters('post.content', '<p>Body</p>', $post))->toContain('{{ slug }}-notice');
+});
+
+it('records published posts', function () {
+    Hooks::doAction('post.published', Post::factory()->create());
+
+    expect(Visit::query()->count())->toBe(1);
+});
+
+it('answers on its route', function () {
+    $this->getJson('/{{ slug }}')->assertOk()->assertJsonPath('plugin', '{{ slug }}');
+});

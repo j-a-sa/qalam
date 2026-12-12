@@ -1,0 +1,57 @@
+name: qalam
+
+services:
+  qalam:
+    image: ${QALAM_IMAGE:-ghcr.io/imodyhk/qalam}:${QALAM_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "${QALAM_PORT:-8080}:80"
+    volumes:
+      - qalam:/var/www/qalam
+    environment:
+      MEILISEARCH_HOST: ${QALAM_MEILISEARCH_HOST:-}
+      MEILISEARCH_KEY: ${QALAM_MEILISEARCH_KEY:-}
+      REDIS_HOST: ${QALAM_REDIS_HOST:-}
+      QALAM_OBJECT_CACHE: ${QALAM_OBJECT_CACHE:-auto}
+      QALAM_OPCACHE_PRELOAD: ${QALAM_OPCACHE_PRELOAD:-off}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: qalam
+      MARIADB_USER: qalam
+      MARIADB_PASSWORD: ${QALAM_DB_PASSWORD:?Set QALAM_DB_PASSWORD in docker/.env}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  meilisearch:
+    image: getmeili/meilisearch:${QALAM_MEILISEARCH_TAG:-v1.16}
+    profiles: [search]
+    restart: unless-stopped
+    environment:
+      MEILI_ENV: production
+      MEILI_MASTER_KEY: ${QALAM_MEILISEARCH_KEY:-}
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - meilisearch:/meili_data
+
+  redis:
+    image: redis:${QALAM_REDIS_TAG:-7.4-alpine}
+    profiles: [cache]
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "${QALAM_REDIS_MEMORY:-128mb}", "--maxmemory-policy", "allkeys-lru"]
+
+volumes:
+  qalam:
+  db:
+  meilisearch:

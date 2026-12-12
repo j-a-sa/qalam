@@ -1,0 +1,17 @@
+{
+    "name": {"ar": "مرحباً قلم", "en": "Hello Qalam"},
+    "slug": "hello-qalam",
+    "version": "1.0.0",
+    "description": {
+        "ar": "إضافة تعليمية توضّح كل أنواع الخطافات في قلم.",
+        "en": "Example plugin demonstrating every Qalam hook type."
+    },
+    "author": "Jumaat Alamal",
+    "class": "HelloQalam\\Plugin",
+    "namespace": "HelloQalam\\",
+    "permissions": ["db", "admin-pages", "cron"],
+    "requires": {
+        "php": ">=8.3",
+        "qalam": ">=1.0.0"
+    }
+}

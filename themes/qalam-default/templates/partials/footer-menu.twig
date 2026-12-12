@@ -1,0 +1,8 @@
+{% set items = menu('footer') %}
+{% if items %}
+    <ul class="q-footer__menu">
+        {% for item in items %}
+            <li><a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+    </ul>
+{% endif %}

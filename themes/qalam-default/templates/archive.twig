@@ -1,0 +1,10 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-archive q-archive--{{ archive.type }}{% endblock %}
+
+{% block content %}
+    <section class="q-wrap q-wrap--wide">
+        {{ partial('archive-header') }}
+        {{ partial('post-list') }}
+    </section>
+{% endblock %}

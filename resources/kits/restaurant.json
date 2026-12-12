@@ -1,0 +1,292 @@
+{
+    "name": {
+        "ar": "مطعم أو مقهى",
+        "en": "Restaurant or café"
+    },
+    "description": {
+        "ar": "موقع مطعم بقائمة أطباق وحجز طاولات أونلاين وأمسيات خاصة، مع آراء الضيوف والأسئلة الشائعة وزر واتساب.",
+        "en": "A restaurant site with signature dishes, online table booking and special evenings, plus guest reviews, FAQ and a WhatsApp button."
+    },
+    "theme": "qalam-mawaid",
+    "plugins": [
+        "qalam-sections",
+        "qalam-saudi-business",
+        "qalam-bookings",
+        "qalam-testimonials",
+        "qalam-chat",
+        "qalam-forms"
+    ],
+    "settings": {
+        "general.site_title": "مطعم قلم",
+        "general.tagline": "نكهات أصيلة تُطهى كل يوم، احجز طاولتك"
+    },
+    "content": {
+        "qalam-bookings": [
+            {
+                "name": "طاولة لشخصين",
+                "slug": "table-for-two",
+                "description": "طاولة هادئة في الصالة الرئيسية لمدة ساعة ونصف.",
+                "duration": 90,
+                "capacity": 6
+            },
+            {
+                "name": "طاولة عائلية",
+                "slug": "family-table",
+                "description": "جلسة عائلية خاصة تتسع حتى ثمانية أشخاص.",
+                "duration": 120,
+                "capacity": 4
+            },
+            {
+                "name": "جلسة خارجية",
+                "slug": "outdoor-seating",
+                "description": "جلسة في الحديقة مع إطلالة، متاحة مساءً.",
+                "duration": 90,
+                "capacity": 5
+            },
+            {
+                "event": true,
+                "name": "أمسية المأكولات البحرية",
+                "slug": "seafood-night",
+                "description": "قائمة خاصة من المأكولات البحرية الطازجة مع حلى الشيف.",
+                "in_days": 10,
+                "time": "19:30",
+                "hours": 3,
+                "capacity": 40,
+                "price": "180",
+                "location": "الصالة الرئيسية"
+            }
+        ],
+        "qalam-testimonials": [
+            {
+                "locale": "ar",
+                "name": "ريم الشمري",
+                "role": "ضيفة",
+                "quote": "المندي طري ومتبّل بإتقان، والخدمة سريعة ولطيفة.",
+                "rating": 5
+            },
+            {
+                "locale": "ar",
+                "name": "سلطان العنزي",
+                "role": "ضيف",
+                "quote": "حجزت الطاولة من الموقع ووجدتها جاهزة عند وصولنا.",
+                "rating": 5
+            },
+            {
+                "locale": "ar",
+                "name": "هيا المالكي",
+                "role": "ضيفة",
+                "quote": "الجلسة الخارجية رائعة في المساء، والقهوة ممتازة.",
+                "rating": 4
+            },
+            {
+                "locale": "en",
+                "name": "Reem S.",
+                "role": "Guest",
+                "quote": "Tender, perfectly spiced mandi and quick, friendly service.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Sultan A.",
+                "role": "Guest",
+                "quote": "Booked online and the table was ready when we arrived.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Haya M.",
+                "role": "Guest",
+                "quote": "Lovely outdoor seating in the evening, and great coffee.",
+                "rating": 4
+            }
+        ],
+        "qalam-sections": [
+            {
+                "locale": "ar",
+                "question": "هل تستقبلون الحجوزات للمجموعات؟",
+                "answer": "نعم، اختر الطاولة العائلية أو تواصل معنا للمجموعات الأكبر من ثمانية أشخاص."
+            },
+            {
+                "locale": "ar",
+                "question": "ما أوقات العمل؟",
+                "answer": "يومياً من الواحدة ظهراً حتى منتصف الليل، والجمعة من الرابعة عصراً."
+            },
+            {
+                "locale": "ar",
+                "question": "هل يتوفر التوصيل؟",
+                "answer": "نعم عبر تطبيقات التوصيل، أو اطلب عبر واتساب واستلم من المطعم."
+            },
+            {
+                "locale": "en",
+                "question": "Do you take group bookings?",
+                "answer": "Yes. Choose the family table, or contact us for groups larger than eight."
+            },
+            {
+                "locale": "en",
+                "question": "What are your hours?",
+                "answer": "Daily from 1 pm to midnight; Fridays from 4 pm."
+            },
+            {
+                "locale": "en",
+                "question": "Do you deliver?",
+                "answer": "Yes, through delivery apps, or order on WhatsApp and pick up."
+            }
+        ]
+    },
+    "pages": [
+        {
+            "slug": "home",
+            "front": true,
+            "title": {
+                "ar": "الرئيسية",
+                "en": "Home"
+            },
+            "blocks": {
+                "ar": [
+                    {
+                        "id": "qalam-section-hero",
+                        "config": {
+                            "eyebrow": "مفتوح يومياً",
+                            "heading": "نكهات أصيلة على مائدتك",
+                            "text": "أطباق تُطهى كل يوم من مكونات طازجة، في أجواء دافئة تناسب العائلة والأصدقاء.",
+                            "primary_label": "احجز طاولة",
+                            "primary_url": "/book",
+                            "layout": "center"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-features",
+                        "config": {
+                            "heading": "أطباقنا المميزة",
+                            "columns": 3,
+                            "items": [
+                                {
+                                    "icon": "🍖",
+                                    "title": "مندي لحم — 85 ر.س",
+                                    "text": "لحم بلدي مطهو ببطء على الحطب مع الأرز المبهّر."
+                                },
+                                {
+                                    "icon": "🐟",
+                                    "title": "سمك صيادية — 70 ر.س",
+                                    "text": "سمك طازج مع أرز الصيادية والصلصة الحارة."
+                                },
+                                {
+                                    "icon": "🍮",
+                                    "title": "كنافة بالقشطة — 32 ر.س",
+                                    "text": "كنافة ساخنة بالقشطة والفستق الحلبي."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-testimonials-reviews",
+                        "config": {
+                            "limit": 3,
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "id": "qalam-faq",
+                        "config": {
+                            "group": "general"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-cta",
+                        "config": {
+                            "heading": "احجز طاولتك الليلة",
+                            "text": "اختر الوقت والجلسة المناسبة في أقل من دقيقة.",
+                            "primary_label": "احجز الآن",
+                            "primary_url": "/book"
+                        }
+                    }
+                ],
+                "en": [
+                    {
+                        "id": "qalam-section-hero",
+                        "config": {
+                            "eyebrow": "Open daily",
+                            "heading": "Authentic flavours at your table",
+                            "text": "Dishes cooked fresh every day, in a warm setting for family and friends.",
+                            "primary_label": "Book a table",
+                            "primary_url": "/book",
+                            "layout": "center"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-features",
+                        "config": {
+                            "heading": "Signature dishes",
+                            "columns": 3,
+                            "items": [
+                                {
+                                    "icon": "🍖",
+                                    "title": "Lamb mandi — SAR 85",
+                                    "text": "Local lamb slow-cooked over wood with spiced rice."
+                                },
+                                {
+                                    "icon": "🐟",
+                                    "title": "Sayadieh fish — SAR 70",
+                                    "text": "Fresh fish with sayadieh rice and spicy sauce."
+                                },
+                                {
+                                    "icon": "🍮",
+                                    "title": "Kunafa with cream — SAR 32",
+                                    "text": "Hot kunafa with cream and pistachio."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-testimonials-reviews",
+                        "config": {
+                            "limit": 3,
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "id": "qalam-faq",
+                        "config": {
+                            "group": "general"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-cta",
+                        "config": {
+                            "heading": "Book your table tonight",
+                            "text": "Pick a time and seating in under a minute.",
+                            "primary_label": "Book now",
+                            "primary_url": "/book"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "slug": "contact",
+            "menu": true,
+            "title": {
+                "ar": "تواصل معنا",
+                "en": "Contact us"
+            },
+            "blocks": {
+                "ar": [
+                    {
+                        "id": "qalam-forms-form",
+                        "config": {
+                            "form": "contact"
+                        }
+                    }
+                ],
+                "en": [
+                    {
+                        "id": "qalam-forms-form",
+                        "config": {
+                            "form": "contact"
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

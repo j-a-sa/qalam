@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "النسخ السحابية", "en": "Qalam Backup"},
+    "slug": "qalam-backup",
+    "version": "1.0.0",
+    "description": {
+        "ar": "يرسل نسخ قلم الاحتياطية إلى Google Drive أو Dropbox أو OneDrive عبر تطبيقك الخاص. أما النسخ المجدولة وFTP وSFTP وS3 والاستعادة ففي قلم نفسه.",
+        "en": "Sends Qalam's backups to Google Drive, Dropbox or OneDrive through your own app. Scheduled backups, FTP, SFTP, S3 and restore are built into Qalam."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamBackup\\Plugin",
+    "namespace": "QalamBackup\\",
+    "permissions": ["http-outbound", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

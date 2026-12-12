@@ -1,0 +1,9 @@
+<?php
+
+use {{ namespace }}\Visit;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/{{ slug }}', fn () => response()->json([
+    'plugin' => '{{ slug }}',
+    'visits' => Visit::query()->count(),
+]))->name('{{ slug }}');

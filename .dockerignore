@@ -1,0 +1,4 @@
+*
+!build/dist/qalam-*.zip
+!docker/
+docker/.env

@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "موافقة ملفات تعريف الارتباط", "en": "Qalam Cookie Consent"},
+    "slug": "qalam-cookie-consent",
+    "version": "1.0.0",
+    "description": {
+        "ar": "شريط موافقة على ملفات تعريف الارتباط متوافق مع نظام حماية البيانات الشخصية (PDPL)، يوقف أدوات التتبع حتى يوافق الزائر.",
+        "en": "PDPL-ready cookie consent banner that blocks tracking scripts until the visitor agrees."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamCookieConsent\\Plugin",
+    "namespace": "QalamCookieConsent\\",
+    "permissions": ["http-outbound", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

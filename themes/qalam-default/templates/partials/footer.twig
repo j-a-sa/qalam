@@ -1,0 +1,8 @@
+<footer class="q-footer">
+    <div class="q-wrap q-footer__inner">
+        {{ partial('footer-menu') }}
+        {{ hook('footer') }}
+        <p class="q-footer__copy">{% if site.footer %}{{ site.footer|nl2br }}{% else %}© {{ year|digits }} {{ site.title }}{% endif %}</p>
+        <div class="q-footer__credit">{{ qalam_credit() }}</div>
+    </div>
+</footer>

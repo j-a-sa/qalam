@@ -1,0 +1,28 @@
+{
+    "sections": {
+        "buttons": {"label": {"ar": "أزرار المشاركة", "en": "Share buttons"}},
+        "auto": {"label": {"ar": "النشر التلقائي", "en": "Auto-posting"}},
+        "reshare": {"label": {"ar": "إعادة نشر المقالات القديمة", "en": "Resharing old posts"}}
+    },
+    "fields": [
+        {"key": "networks", "section": "buttons", "type": "text", "label": {"ar": "الشبكات بالترتيب", "en": "Networks, in order"}, "help": {"ar": "من: whatsapp, x, telegram, linkedin, facebook, snapchat, email, copy", "en": "From: whatsapp, x, telegram, linkedin, facebook, snapchat, email, copy"}, "default": "whatsapp, x, telegram, linkedin, facebook, copy"},
+        {"key": "position", "section": "buttons", "type": "select", "label": {"ar": "المكان", "en": "Position"}, "options": {"after": {"ar": "بعد المحتوى", "en": "After content"}, "before": {"ar": "قبل المحتوى", "en": "Before content"}, "both": {"ar": "قبل المحتوى وبعده", "en": "Before and after"}, "floating": {"ar": "شريط جانبي عائم", "en": "Floating side bar"}}, "default": "after"},
+        {"key": "on_pages", "section": "buttons", "type": "toggle", "label": {"ar": "إظهارها في الصفحات أيضاً", "en": "Show on pages too"}, "default": false},
+        {"key": "style", "section": "buttons", "type": "select", "label": {"ar": "الشكل", "en": "Style"}, "options": {"brand": {"ar": "ألوان الشبكات", "en": "Brand colors"}, "theme": {"ar": "لون القالب", "en": "Theme color"}, "outline": {"ar": "إطار فقط", "en": "Outline"}}, "default": "brand"},
+        {"key": "labels", "section": "buttons", "type": "toggle", "label": {"ar": "إظهار أسماء الشبكات بجانب الأيقونات", "en": "Show network names next to icons"}, "default": false},
+        {"key": "x_via", "section": "buttons", "type": "text", "label": {"ar": "حساب إكس (بدون @)", "en": "X account (without @)"}, "default": ""},
+        {"key": "auto_enabled", "section": "auto", "type": "toggle", "label": {"ar": "النشر التلقائي في الحسابات المرتبطة عند نشر المحتوى", "en": "Auto-post to connected accounts when content is published"}, "help": {"ar": "الحسابات تُربط من صفحة «النشر التلقائي في الشبكات».", "en": "Accounts are connected on the \"Social auto-posting\" page."}, "default": true},
+        {"key": "auto_types", "section": "auto", "type": "text", "dir": "ltr", "label": {"ar": "أنواع المحتوى التي تُنشر تلقائياً", "en": "Content types to auto-post"}, "help": {"ar": "مفصولة بفواصل، مثل: post أو post, page", "en": "Comma separated, e.g. post or post, page"}, "default": "post"},
+        {"key": "hashtags_max", "section": "auto", "type": "number", "label": {"ar": "أقصى عدد للوسوم (#) المأخوذة من وسوم المقال", "en": "Most hashtags taken from the post's tags"}, "help": {"ar": "صفر لإيقاف الوسوم.", "en": "Zero turns hashtags off."}, "default": 4},
+        {"key": "template_telegram", "section": "auto", "type": "textarea", "label": {"ar": "قالب تيليجرام", "en": "Telegram template"}, "help": {"ar": "المتاح: {title} {excerpt} {link} {hashtags} {site}. اتركه فارغاً للقالب الافتراضي.", "en": "Available: {title} {excerpt} {link} {hashtags} {site}. Leave blank for the default."}, "default": ""},
+        {"key": "template_x", "section": "auto", "type": "textarea", "label": {"ar": "قالب إكس", "en": "X template"}, "help": {"ar": "حد إكس 280 حرفاً والرابط يُحسب 23. يُختصر النص تلقائياً.", "en": "X allows 280 characters and a link counts as 23. The text is shortened automatically."}, "default": ""},
+        {"key": "template_bluesky", "section": "auto", "type": "textarea", "label": {"ar": "قالب Bluesky", "en": "Bluesky template"}, "default": ""},
+        {"key": "template_mastodon", "section": "auto", "type": "textarea", "label": {"ar": "قالب ماستودون", "en": "Mastodon template"}, "default": ""},
+        {"key": "template_webhook", "section": "auto", "type": "textarea", "label": {"ar": "قالب نص الويب هوك", "en": "Webhook message template"}, "default": ""},
+        {"key": "reshare_enabled", "section": "reshare", "type": "toggle", "label": {"ar": "إعادة نشر مقال قديم عشوائي", "en": "Reshare a random old post"}, "default": false},
+        {"key": "reshare_older_days", "section": "reshare", "type": "number", "label": {"ar": "المقالات الأقدم من (يوماً)", "en": "Posts older than (days)"}, "default": 30},
+        {"key": "reshare_gap_days", "section": "reshare", "type": "number", "label": {"ar": "لا يُعاد المقال نفسه قبل (يوماً)", "en": "Do not reshare the same post within (days)"}, "default": 90},
+        {"key": "reshare_days", "section": "reshare", "type": "text", "dir": "ltr", "label": {"ar": "أيام إعادة النشر", "en": "Reshare days"}, "help": {"ar": "من: sat, sun, mon, tue, wed, thu, fri", "en": "From: sat, sun, mon, tue, wed, thu, fri"}, "default": "sun, tue, thu"},
+        {"key": "reshare_time", "section": "reshare", "type": "text", "dir": "ltr", "label": {"ar": "وقت إعادة النشر (مثل 10:00)", "en": "Reshare time (e.g. 10:00)"}, "default": "10:00"}
+    ]
+}

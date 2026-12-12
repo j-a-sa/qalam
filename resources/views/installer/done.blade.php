@@ -1,0 +1,16 @@
+@extends('installer.layout')
+
+@section('content')
+    <h1>{{ __('installer.done.heading') }}</h1>
+    <p class="lead">{{ __('installer.done.lead') }}</p>
+
+    <div class="note">
+        <div>{{ __('installer.done.cron') }}</div>
+        <code class="ltr" style="display:block;margin-top:8px;word-break:break-all">* * * * * cd {{ base_path() }} && php artisan schedule:run >> /dev/null 2>&1</code>
+    </div>
+
+    <div class="actions">
+        <a class="btn ghost" href="{{ url('/') }}">{{ __('installer.done.view_site') }}</a>
+        <a class="btn" href="{{ $adminUrl }}">{{ __('installer.done.go_admin') }}</a>
+    </div>
+@endsection

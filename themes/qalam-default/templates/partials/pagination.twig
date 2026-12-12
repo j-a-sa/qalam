@@ -1,0 +1,11 @@
+{% if pagination and pagination.last > 1 %}
+    <nav class="q-pagination" aria-label="pagination">
+        {% if pagination.prev_url %}<a class="q-pagination__link" rel="prev" href="{{ pagination.prev_url }}">{{ __('theme.previous') }}</a>{% endif %}
+        <ul>
+            {% for page in pagination.pages %}
+                <li>{% if page.current %}<span aria-current="page">{{ page.number|digits }}</span>{% else %}<a href="{{ page.url }}">{{ page.number|digits }}</a>{% endif %}</li>
+            {% endfor %}
+        </ul>
+        {% if pagination.next_url %}<a class="q-pagination__link" rel="next" href="{{ pagination.next_url }}">{{ __('theme.next') }}</a>{% endif %}
+    </nav>
+{% endif %}

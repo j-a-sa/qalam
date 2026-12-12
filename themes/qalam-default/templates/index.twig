@@ -1,0 +1,10 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-index{% endblock %}
+
+{% block content %}
+    <section class="q-wrap q-wrap--wide">
+        <h1 class="q-section-title">{{ __('theme.latest') }}</h1>
+        {{ partial('post-list') }}
+    </section>
+{% endblock %}

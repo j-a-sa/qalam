@@ -1,0 +1,19 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^\.well-known/ - [L]
+
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule ^(app|bootstrap|build|config|database|docs|lang|resources|routes|storage|tests|vendor)(/|$) - [F,L,NC]
+    RewriteRule ^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|.*\.md)$ - [F,L,NC]
+    RewriteRule ^(plugins|themes)/.*\.(php|twig|json|lock|md)$ - [F,L,NC]
+
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

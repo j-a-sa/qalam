@@ -1,0 +1,20 @@
+<article class="q-card" lang="{{ post.locale }}" dir="{{ post.dir }}">
+    {% if post.featured_image %}
+        <a class="q-card__media" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+            {{ image(post.featured_image, {size: 'medium', sizes: '(max-width: 700px) 100vw, 400px', priority: lead|default(false)}) }}
+        </a>
+    {% endif %}
+    <div class="q-card__body">
+        {% if post.categories %}
+            <div class="q-card__cats">
+                {% for category in post.categories|slice(0, 2) %}<a href="{{ category.url }}">{{ category.name }}</a>{% endfor %}
+            </div>
+        {% endif %}
+        <h2 class="q-card__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+        {% if post.snippet %}<p class="q-card__excerpt q-card__excerpt--match">{{ post.snippet|raw }}</p>{% elseif post.excerpt %}<p class="q-card__excerpt">{{ post.excerpt }}</p>{% endif %}
+        <div class="q-meta">
+            {% if post.published_at %}<time datetime="{{ post.published_at }}">{{ post.published_at|qalam_date }}</time>{% endif %}
+            <span>{% set rm = post.reading_minutes %}{{ rm == 1 ? __('theme.min_read_1') : (rm == 2 ? __('theme.min_read_2') : (rm <= 10 ? __('theme.min_read_few', {count: rm|digits}) : __('theme.min_read', {count: rm|digits}))) }}</span>
+        </div>
+    </div>
+</article>

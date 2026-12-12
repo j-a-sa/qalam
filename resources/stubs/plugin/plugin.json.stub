@@ -1,0 +1,17 @@
+{
+    "name": {"ar": "{{ name }}", "en": "{{ name }}"},
+    "slug": "{{ slug }}",
+    "version": "0.1.0",
+    "description": {
+        "ar": "وصف قصير لإضافة {{ name }}.",
+        "en": "A short description of {{ name }}."
+    },
+    "author": "{{ author }}",
+    "class": "{{ namespace }}\\Plugin",
+    "namespace": "{{ namespace }}\\",
+    "permissions": ["db", "admin-pages", "cron"],
+    "requires": {
+        "php": ">=8.3",
+        "qalam": ">={{ qalam }}"
+    }
+}

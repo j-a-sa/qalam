@@ -1,0 +1,13 @@
+<header class="q-header">
+    <div class="q-wrap q-header__inner">
+        {{ partial('brand') }}
+
+        <input type="checkbox" id="q-nav-toggle" class="q-nav-toggle" aria-hidden="true">
+        <label for="q-nav-toggle" class="q-nav-button" aria-label="{{ __('theme.menu') }}"><span></span></label>
+        <nav class="q-nav" aria-label="{{ __('theme.menu') }}">
+            {{ partial('navigation') }}
+            {{ partial('search-form') }}
+            {{ hook('header') }}
+        </nav>
+    </div>
+</header>

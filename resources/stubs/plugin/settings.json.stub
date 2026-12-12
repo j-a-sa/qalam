@@ -1,0 +1,11 @@
+{
+    "fields": [
+        {
+            "key": "notice",
+            "type": "text",
+            "label": {"ar": "نص يظهر أسفل كل مقالة", "en": "Text shown under every post"},
+            "help": {"ar": "اتركه فارغًا لإيقافه.", "en": "Leave empty to turn it off."},
+            "default": ""
+        }
+    ]
+}

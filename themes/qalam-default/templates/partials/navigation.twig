@@ -1,0 +1,17 @@
+{% set items = menu('primary') %}
+{% if items %}
+    <ul class="q-nav__list">
+        {% for item in items %}
+            <li class="q-nav__item{% if item.children %} q-nav__item--parent{% endif %}">
+                <a href="{{ item.url }}"{% if item.target %} target="{{ item.target }}" rel="noopener"{% endif %}{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+                {% if item.children %}
+                    <ul class="q-nav__sub">
+                        {% for child in item.children %}
+                            <li><a href="{{ child.url }}"{% if child.target %} target="{{ child.target }}" rel="noopener"{% endif %}>{{ child.label }}</a></li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}

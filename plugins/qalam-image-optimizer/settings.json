@@ -1,0 +1,12 @@
+{
+    "fields": [
+        {"key": "max_dimension", "type": "number", "label": {"ar": "أقصى عرض أو ارتفاع للصور الأصلية (بكسل، 0 = بلا تصغير)", "en": "Maximum width or height for originals (px, 0 = never resize)"}, "default": 2560},
+        {"key": "jpeg_quality", "type": "number", "label": {"ar": "جودة ضغط JPEG (40–95)", "en": "JPEG quality (40–95)"}, "default": 82},
+        {"key": "webp", "type": "toggle", "label": {"ar": "إنشاء نسخ WebP", "en": "Create WebP copies"}, "default": true},
+        {"key": "webp_quality", "type": "number", "label": {"ar": "جودة WebP (40–95)", "en": "WebP quality (40–95)"}, "default": 80},
+        {"key": "avif", "type": "toggle", "label": {"ar": "إنشاء نسخ AVIF (إن دعمها الخادم)", "en": "Create AVIF copies (when the server supports it)"}, "help": {"ar": "أصغر حجماً من WebP لكنها أبطأ في الإنشاء.", "en": "Smaller than WebP but slower to create."}, "default": false},
+        {"key": "avif_quality", "type": "number", "label": {"ar": "جودة AVIF (30–90)", "en": "AVIF quality (30–90)"}, "default": 55},
+        {"key": "serve", "type": "toggle", "label": {"ar": "تقديم الصيغ الحديثة للزوار تلقائياً", "en": "Serve modern formats to visitors automatically"}, "default": true},
+        {"key": "per_minute", "type": "number", "label": {"ar": "عدد الصور المعالجة في الدقيقة أثناء التحسين الجماعي", "en": "Images processed per minute during bulk optimization"}, "default": 15}
+    ]
+}

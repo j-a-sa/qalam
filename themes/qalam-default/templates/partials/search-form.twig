@@ -1,0 +1,3 @@
+<form class="q-search{% if search_large %} q-search--large{% endif %}" action="{{ url('search') }}" method="get" role="search">
+    <input type="search" name="q" value="{{ search_value ?? request.query }}" placeholder="{{ __('theme.search_placeholder') }}" aria-label="{{ __('theme.search') }}">
+</form>

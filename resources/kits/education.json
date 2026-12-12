@@ -1,0 +1,337 @@
+{
+    "name": {
+        "ar": "معهد أو مركز تدريب",
+        "en": "Training institute"
+    },
+    "description": {
+        "ar": "موقع معهد بباقات اشتراك ومحتوى للأعضاء ودورات حضورية بالتسجيل وملفات للتحميل، مع التعليقات والأسئلة الشائعة.",
+        "en": "An institute site with membership plans, members-only content, in-person courses with registration and downloads, plus comments and FAQ."
+    },
+    "theme": "qalam-maarifa",
+    "plugins": [
+        "qalam-sections",
+        "qalam-memberships",
+        "qalam-bookings",
+        "qalam-downloads",
+        "qalam-comments",
+        "qalam-testimonials",
+        "qalam-newsletter",
+        "qalam-forms",
+        "qalam-chat"
+    ],
+    "settings": {
+        "general.site_title": "معهد قلم للتدريب",
+        "general.tagline": "تعلّم مهارة جديدة كل شهر"
+    },
+    "content": {
+        "qalam-memberships": [
+            {
+                "name": "المجانية",
+                "slug": "free",
+                "free": true,
+                "summary": "ابدأ بالدروس المجانية.",
+                "features": [
+                    "الدروس المجانية",
+                    "النشرة الأسبوعية"
+                ]
+            },
+            {
+                "name": "الشهرية",
+                "slug": "monthly",
+                "price": "99 ر.س / شهر",
+                "days": 30,
+                "featured": true,
+                "summary": "كل الدروس والملفات.",
+                "features": [
+                    "كل الدروس",
+                    "ملفات التمارين",
+                    "شهادة إتمام"
+                ]
+            },
+            {
+                "name": "السنوية",
+                "slug": "yearly",
+                "price": "899 ر.س / سنة",
+                "days": 365,
+                "summary": "وفّر أكثر من ثلاثة أشهر.",
+                "features": [
+                    "كل ما في الشهرية",
+                    "جلسة إرشاد شهرية",
+                    "خصم 20% على الدورات الحضورية"
+                ]
+            }
+        ],
+        "qalam-bookings": [
+            {
+                "event": true,
+                "name": "دورة أساسيات تحليل البيانات",
+                "slug": "data-analysis-basics",
+                "description": "ثلاث ساعات عملية على الإكسل وPower BI مع مدرب معتمد.",
+                "in_days": 12,
+                "time": "17:00",
+                "hours": 3,
+                "capacity": 25,
+                "price": "350",
+                "location": "قاعة التدريب 1"
+            },
+            {
+                "event": true,
+                "name": "ورشة الكتابة الإبداعية",
+                "slug": "creative-writing-workshop",
+                "description": "تمارين كتابة وقراءة ونقاش لتطوير أسلوبك.",
+                "in_days": 20,
+                "time": "18:00",
+                "hours": 2,
+                "capacity": 20,
+                "price": "150",
+                "location": "قاعة التدريب 2"
+            },
+            {
+                "name": "استشارة مسار مهني",
+                "slug": "career-advice",
+                "description": "جلسة فردية لاختيار المسار والدورات المناسبة لك.",
+                "duration": 30
+            }
+        ],
+        "qalam-testimonials": [
+            {
+                "locale": "ar",
+                "name": "عبدالرحمن الزهراني",
+                "role": "طالب",
+                "quote": "دورة تحليل البيانات غيّرت طريقة عملي، والمدرب صبور جداً.",
+                "rating": 5
+            },
+            {
+                "locale": "ar",
+                "name": "لمى العتيبي",
+                "role": "مشتركة سنوية",
+                "quote": "المحتوى مرتب والملفات مفيدة، وأتابع من الجوال بسهولة.",
+                "rating": 5
+            },
+            {
+                "locale": "ar",
+                "name": "مازن الحربي",
+                "role": "طالب",
+                "quote": "حصلت على الشهادة ووظفتها في سيرتي الذاتية.",
+                "rating": 4
+            },
+            {
+                "locale": "en",
+                "name": "Abdulrahman Z.",
+                "role": "Student",
+                "quote": "The data course changed how I work, and the trainer was very patient.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Lama O.",
+                "role": "Yearly member",
+                "quote": "Well organised lessons and useful files, easy to follow on my phone.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Mazen H.",
+                "role": "Student",
+                "quote": "I earned the certificate and added it to my CV.",
+                "rating": 4
+            }
+        ],
+        "qalam-sections": [
+            {
+                "locale": "ar",
+                "question": "هل الشهادات معتمدة؟",
+                "answer": "نعم، تصدر شهادة إتمام برقم تحقق، والدورات الحضورية معتمدة من الجهات المختصة."
+            },
+            {
+                "locale": "ar",
+                "question": "هل يمكنني إلغاء الاشتراك؟",
+                "answer": "نعم في أي وقت، ويبقى اشتراكك فعالاً حتى نهاية المدة المدفوعة."
+            },
+            {
+                "locale": "ar",
+                "question": "هل تتوفر دورات للشركات؟",
+                "answer": "نعم، تواصل معنا لترتيب دورة خاصة لفريقك."
+            },
+            {
+                "locale": "en",
+                "question": "Are the certificates accredited?",
+                "answer": "Yes. Certificates have a verification number, and in-person courses are accredited."
+            },
+            {
+                "locale": "en",
+                "question": "Can I cancel my membership?",
+                "answer": "Any time; it stays active until the end of the paid period."
+            },
+            {
+                "locale": "en",
+                "question": "Do you run courses for companies?",
+                "answer": "Yes. Contact us to arrange a private course for your team."
+            }
+        ]
+    },
+    "pages": [
+        {
+            "slug": "home",
+            "front": true,
+            "title": {
+                "ar": "الرئيسية",
+                "en": "Home"
+            },
+            "blocks": {
+                "ar": [
+                    {
+                        "id": "qalam-section-hero",
+                        "config": {
+                            "eyebrow": "التسجيل مفتوح",
+                            "heading": "تعلّم مهارة جديدة كل شهر",
+                            "text": "دروس قصيرة عملية، ودورات حضورية بمدربين معتمدين، وشهادة إتمام.",
+                            "primary_label": "اشترك الآن",
+                            "primary_url": "/members/join",
+                            "layout": "center"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-features",
+                        "config": {
+                            "heading": "مساراتنا",
+                            "columns": 3,
+                            "items": [
+                                {
+                                    "icon": "📊",
+                                    "title": "البيانات والتحليل",
+                                    "text": "الإكسل وPower BI وأساسيات الإحصاء."
+                                },
+                                {
+                                    "icon": "✍️",
+                                    "title": "الكتابة والمحتوى",
+                                    "text": "الكتابة الإبداعية وكتابة المحتوى التسويقي."
+                                },
+                                {
+                                    "icon": "💼",
+                                    "title": "المهارات المهنية",
+                                    "text": "إدارة الوقت والعرض والتقديم ومهارات المقابلات."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-member-plans",
+                        "config": {}
+                    },
+                    {
+                        "id": "qalam-testimonials-reviews",
+                        "config": {
+                            "limit": 3,
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "id": "qalam-faq",
+                        "config": {
+                            "group": "general"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-cta",
+                        "config": {
+                            "heading": "احجز مقعدك في الدورة القادمة",
+                            "text": "المقاعد محدودة في الدورات الحضورية.",
+                            "primary_label": "الدورات والمواعيد",
+                            "primary_url": "/book"
+                        }
+                    }
+                ],
+                "en": [
+                    {
+                        "id": "qalam-section-hero",
+                        "config": {
+                            "eyebrow": "Enrolment open",
+                            "heading": "Learn a new skill every month",
+                            "text": "Short practical lessons, in-person courses with accredited trainers and a certificate.",
+                            "primary_label": "Join now",
+                            "primary_url": "/members/join",
+                            "layout": "center"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-features",
+                        "config": {
+                            "heading": "Our tracks",
+                            "columns": 3,
+                            "items": [
+                                {
+                                    "icon": "📊",
+                                    "title": "Data & analysis",
+                                    "text": "Excel, Power BI and statistics basics."
+                                },
+                                {
+                                    "icon": "✍️",
+                                    "title": "Writing & content",
+                                    "text": "Creative writing and marketing copy."
+                                },
+                                {
+                                    "icon": "💼",
+                                    "title": "Career skills",
+                                    "text": "Time management, presenting and interview skills."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-member-plans",
+                        "config": {}
+                    },
+                    {
+                        "id": "qalam-testimonials-reviews",
+                        "config": {
+                            "limit": 3,
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "id": "qalam-faq",
+                        "config": {
+                            "group": "general"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-cta",
+                        "config": {
+                            "heading": "Book your seat in the next course",
+                            "text": "In-person courses have limited seats.",
+                            "primary_label": "Courses & dates",
+                            "primary_url": "/book"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "slug": "contact",
+            "menu": true,
+            "title": {
+                "ar": "تواصل معنا",
+                "en": "Contact us"
+            },
+            "blocks": {
+                "ar": [
+                    {
+                        "id": "qalam-forms-form",
+                        "config": {
+                            "form": "contact"
+                        }
+                    }
+                ],
+                "en": [
+                    {
+                        "id": "qalam-forms-form",
+                        "config": {
+                            "form": "contact"
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

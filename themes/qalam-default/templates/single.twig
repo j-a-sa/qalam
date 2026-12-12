@@ -1,0 +1,17 @@
+{% extends 'layout.twig' %}
+
+{% block body_class %}q-single{% endblock %}
+
+{% block content %}
+    <article class="q-article" lang="{{ post.locale }}" dir="{{ post.dir }}">
+        {{ partial('post-header') }}
+
+        {{ partial('featured-image', {image: post.featured_image, sizes: '(max-width: 900px) 100vw, 900px', dimensions: true}) }}
+
+        {{ hook('before_content', {post: post}) }}
+        {{ partial('post-content', {entry: post}) }}
+        {{ hook('after_content', {post: post}) }}
+
+        {{ partial('post-tags') }}
+    </article>
+{% endblock %}

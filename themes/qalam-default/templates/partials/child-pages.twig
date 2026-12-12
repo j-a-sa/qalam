@@ -1,0 +1,7 @@
+{% if children %}
+    <nav class="q-wrap q-children">
+        <ul>
+            {% for child in children %}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{% endfor %}
+        </ul>
+    </nav>
+{% endif %}

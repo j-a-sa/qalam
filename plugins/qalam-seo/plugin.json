@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "تحسين محركات البحث", "en": "Qalam SEO"},
+    "slug": "qalam-seo",
+    "version": "1.0.0",
+    "description": {
+        "ar": "بيانات Schema المنظمة، والتحويلات 301، ومراقبة صفحات 404، ووسوم التحقق لمحركات البحث.",
+        "en": "Structured data (Schema), 301 redirects, a 404 monitor and search engine verification tags."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamSeo\\Plugin",
+    "namespace": "QalamSeo\\",
+    "permissions": ["db", "admin-pages"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

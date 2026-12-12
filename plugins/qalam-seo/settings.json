@@ -1,0 +1,29 @@
+{
+    "sections": {
+        "organisation": {"label": {"ar": "بيانات الجهة", "en": "Organisation"}},
+        "verification": {"label": {"ar": "التحقق لدى محركات البحث", "en": "Search engine verification"}},
+        "indexing": {"label": {"ar": "الفهرسة والمراقبة", "en": "Indexing and monitoring"}},
+        "ai": {"label": {"ar": "الظهور في الذكاء الاصطناعي", "en": "AI visibility"}}
+    },
+    "fields": [
+        {"key": "org_type", "section": "organisation", "type": "select", "label": {"ar": "نوع الجهة", "en": "Organisation type"}, "options": {"Organization": "Organization", "LocalBusiness": "LocalBusiness", "Person": "Person"}, "default": "Organization"},
+        {"key": "org_name", "section": "organisation", "type": "text", "label": {"ar": "اسم الجهة", "en": "Organisation name"}, "help": {"ar": "يُستخدم اسم الموقع إن تُرك فارغاً.", "en": "The site title is used when empty."}, "default": ""},
+        {"key": "org_logo", "section": "organisation", "type": "url", "label": {"ar": "رابط الشعار", "en": "Logo URL"}, "default": ""},
+        {"key": "phone", "section": "organisation", "type": "text", "label": {"ar": "الهاتف", "en": "Phone"}, "default": ""},
+        {"key": "city", "section": "organisation", "type": "text", "label": {"ar": "المدينة", "en": "City"}, "default": ""},
+        {"key": "social", "section": "organisation", "type": "textarea", "label": {"ar": "حسابات التواصل (رابط في كل سطر)", "en": "Social profiles (one URL per line)"}, "default": ""},
+        {"key": "twitter_site", "section": "organisation", "type": "text", "label": {"ar": "حساب X للموقع (مثل ‎@qalam)", "en": "Site X handle (e.g. @qalam)"}, "default": ""},
+        {"key": "google_verification", "section": "verification", "type": "text", "label": {"ar": "رمز تحقق Google Search Console", "en": "Google Search Console verification code"}, "default": ""},
+        {"key": "bing_verification", "section": "verification", "type": "text", "label": {"ar": "رمز تحقق Bing", "en": "Bing verification code"}, "default": ""},
+        {"key": "yandex_verification", "section": "verification", "type": "text", "label": {"ar": "رمز تحقق Yandex", "en": "Yandex verification code"}, "default": ""},
+        {"key": "breadcrumbs", "section": "indexing", "type": "toggle", "label": {"ar": "بيانات مسار التنقل (Breadcrumbs)", "en": "Breadcrumb structured data"}, "default": true},
+        {"key": "log_404", "section": "indexing", "type": "toggle", "label": {"ar": "تسجيل صفحات 404", "en": "Log 404 pages"}, "default": true},
+        {"key": "noindex_tags", "section": "indexing", "type": "toggle", "label": {"ar": "منع فهرسة صفحات الوسوم", "en": "Noindex tag archives"}, "default": false},
+        {"key": "ai_summary", "section": "ai", "type": "textarea", "label": {"ar": "تعريف الموقع للذكاء الاصطناعي", "en": "Site summary for AI"}, "help": {"ar": "فقرة قصيرة تشرح من أنتم وماذا يقدم الموقع، تظهر أعلى llms.txt.", "en": "A short paragraph on who you are and what the site offers, shown at the top of llms.txt."}, "default": ""},
+        {"key": "ai_posts_limit", "section": "ai", "type": "number", "label": {"ar": "عدد المقالات في llms.txt", "en": "Posts listed in llms.txt"}, "default": 50},
+        {"key": "ai_full_text", "section": "ai", "type": "toggle", "label": {"ar": "إتاحة llms-full.txt بالنص الكامل", "en": "Offer llms-full.txt with full text"}, "default": true},
+        {"key": "ai_markdown", "section": "ai", "type": "toggle", "label": {"ar": "نسخة Markdown لكل مقال (أضف ‎.md للرابط)", "en": "Markdown copy of each post (add .md to the URL)"}, "default": true},
+        {"key": "ai_allow_search", "section": "ai", "type": "toggle", "label": {"ar": "السماح لمساعدات البحث بالذكاء الاصطناعي", "en": "Allow AI search assistants"}, "help": {"ar": "مثل ChatGPT Search وPerplexity وClaude، لتظهر مقالاتك في إجاباتها مع رابط.", "en": "Such as ChatGPT search, Perplexity and Claude, so your posts appear in their answers with a link."}, "default": true},
+        {"key": "ai_allow_training", "section": "ai", "type": "toggle", "label": {"ar": "السماح باستخدام المحتوى لتدريب النماذج", "en": "Allow content to be used for model training"}, "default": true}
+    ]
+}

@@ -1,0 +1,5 @@
+{% if image %}
+    <figure class="q-wrap q-wrap--wide q-article__media">
+        {{ image(image, {sizes: sizes, priority: true}) }}
+    </figure>
+{% endif %}

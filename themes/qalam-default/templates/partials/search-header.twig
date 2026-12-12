@@ -1,0 +1,7 @@
+<header class="q-archive__header">
+    <h1 class="q-section-title">{{ __('theme.results_for', {query: search.query}) }}</h1>
+    <p class="q-archive__desc">{{ __('theme.results_count', {count: search.total|digits}) }}</p>
+    {% if search.suggestion %}<p class="q-search__suggestion">{{ __('theme.did_you_mean') }} <a href="{{ search.suggestion.url }}">{{ search.suggestion.query }}</a></p>{% endif %}
+    {{ partial('search-form', {search_large: true, search_value: search.query}) }}
+    {{ partial('search-filters') }}
+</header>

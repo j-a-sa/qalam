@@ -1,0 +1,16 @@
+{
+    "fields": [
+        {"key": "text_ar", "type": "textarea", "label": {"ar": "نص الشريط (عربي)", "en": "Banner text (Arabic)"}, "default": "نستخدم ملفات تعريف الارتباط لتشغيل الموقع، وبموافقتك نستخدمها أيضاً لتحليل الزيارات وتحسين الإعلانات. يمكنك تغيير اختيارك في أي وقت."},
+        {"key": "text_en", "type": "textarea", "label": {"ar": "نص الشريط (إنجليزي)", "en": "Banner text (English)"}, "default": "We use cookies to run this site and, with your consent, to measure visits and improve ads. You can change your choice at any time."},
+        {"key": "privacy_url", "type": "text", "dir": "ltr", "label": {"ar": "رابط سياسة الخصوصية", "en": "Privacy policy link"}, "help": {"ar": "مثل ‎/privacy", "en": "Such as /privacy"}, "default": ""},
+        {"key": "layout", "type": "select", "label": {"ar": "الشكل", "en": "Layout"}, "options": {"bar": "شريط أسفل الصفحة / Bottom bar", "box": "مربع في الزاوية / Corner box"}, "default": "bar"},
+        {"key": "analytics", "type": "toggle", "label": {"ar": "عرض خيار «الإحصاءات»", "en": "Offer the Analytics category"}, "default": true},
+        {"key": "marketing", "type": "toggle", "label": {"ar": "عرض خيار «التسويق والإعلانات»", "en": "Offer the Marketing category"}, "default": true},
+        {"key": "consent_mode", "type": "toggle", "label": {"ar": "إرسال إشارات Google Consent Mode v2", "en": "Send Google Consent Mode v2 signals"}, "default": true, "help": {"ar": "تبدأ كل إشارات Google (الإحصاءات والإعلانات) بالرفض، وتتحدث فور اختيار الزائر. مطلوبة لميزات Google Ads وAnalytics في كثير من الدول.", "en": "Every Google signal (analytics and ads) starts denied and updates as soon as the visitor chooses. Google Ads and Analytics features need it in many countries."}},
+        {"key": "reject_button", "type": "toggle", "label": {"ar": "إظهار زر «رفض» بنفس وضوح «قبول»", "en": "Show a Reject button as prominent as Accept"}, "default": true},
+        {"key": "settings_link", "type": "toggle", "label": {"ar": "رابط «إعدادات الخصوصية» في التذييل", "en": "Privacy settings link in the footer"}, "default": true},
+        {"key": "version", "type": "number", "label": {"ar": "رقم نسخة السياسة", "en": "Policy version"}, "help": {"ar": "ارفعه لطلب الموافقة من جديد من كل الزوار.", "en": "Increase it to ask every visitor again."}, "default": 1},
+        {"key": "days", "type": "number", "label": {"ar": "مدة حفظ الاختيار (أيام)", "en": "Remember the choice for (days)"}, "default": 180},
+        {"key": "weekly_scan", "type": "toggle", "label": {"ar": "فحص ملفات تعريف الارتباط أسبوعياً", "en": "Scan cookies every week"}, "default": false, "help": {"ar": "يعيد فحص الموقع تلقائياً كل أسبوع. تجد النتائج في صفحة «فحص ملفات تعريف الارتباط».", "en": "Scans the site again automatically every week. The results are on the Cookie scan page."}}
+    ]
+}

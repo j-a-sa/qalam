@@ -1,0 +1,5 @@
+<header class="q-archive__header">
+    <p class="q-archive__type">{{ archive.label ?? (archive.type == 'tag' ? __('theme.tag') : __('theme.category')) }}</p>
+    <h1 class="q-section-title">{{ archive.name }}</h1>
+    {% if archive.description %}<p class="q-archive__desc">{{ archive.description }}</p>{% endif %}
+</header>

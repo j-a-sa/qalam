@@ -1,0 +1,17 @@
+# {{ name }}
+
+A Qalam plugin created with `php artisan qalam:make:plugin {{ slug }}`.
+
+| File | Purpose |
+|---|---|
+| `plugin.json` | Name, version, namespace and requirements |
+| `settings.json` | Fields of the plugin settings page (Plugins → {{ name }} → Settings) |
+| `src/Plugin.php` | Hooks, scheduled tasks and admin pages |
+| `routes.php` | Public routes |
+| `database/migrations` | Tables, created on activation and dropped on removal |
+| `lang/ar`, `lang/en` | Translations, read with `$this->trans('messages.title')` |
+| `tests` | Pest tests |
+
+Activate it with `php artisan qalam:plugin:activate {{ slug }}` and run its tests with `vendor/bin/pest plugins/{{ slug }}/tests`.
+
+See the plugin guide in `docs/en/plugins.md` and the hooks reference in `docs/en/hooks.md`.

@@ -1,0 +1,6 @@
+<div class="q-meta">
+    {% set is_article = post.type is empty or post.type == 'post' %}
+    {% if is_article and post.author %}<span>{{ __('theme.by') }} {% if post.author.url %}<a href="{{ post.author.url }}" rel="author">{{ post.author.name }}</a>{% else %}{{ post.author.name }}{% endif %}</span>{% endif %}
+    {% if post.published_at %}<time datetime="{{ post.published_at }}">{{ post.published_at|qalam_date }}</time>{% endif %}
+    {% if is_article %}<span>{% set rm = post.reading_minutes %}{{ rm == 1 ? __('theme.min_read_1') : (rm == 2 ? __('theme.min_read_2') : (rm <= 10 ? __('theme.min_read_few', {count: rm|digits}) : __('theme.min_read', {count: rm|digits}))) }}</span>{% endif %}
+</div>

@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "التخزين المؤقت", "en": "Qalam Cache"},
+    "slug": "qalam-cache",
+    "version": "1.0.0",
+    "description": {
+        "ar": "مسح التخزين المؤقت للصفحات وتجهيزها مسبقاً، واستثناء روابط محددة، ومسح ذاكرة Cloudflare تلقائياً عند تعديل المحتوى.",
+        "en": "Purge and pre-warm the page cache, exclude paths, and purge Cloudflare automatically when content changes."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamCache\\Plugin",
+    "namespace": "QalamCache\\",
+    "permissions": ["http-outbound", "filesystem", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

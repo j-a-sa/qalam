@@ -1,0 +1,5 @@
+{% if post.categories %}
+    <div class="q-card__cats">
+        {% for category in post.categories %}<a href="{{ category.url }}">{{ category.name }}</a>{% endfor %}
+    </div>
+{% endif %}

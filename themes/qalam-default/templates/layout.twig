@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ locale }}" dir="{{ dir }}">
+<head>
+{{ partial('head') }}
+</head>
+<body class="q-body {% block body_class %}{% endblock %}">
+<a class="q-skip" href="#q-main">{{ __('theme.skip') }}</a>
+{% apply region('header') %}{{ partial('header') }}{% endapply %}
+<main id="q-main" class="q-main">
+{{ hook('before_main') }}
+{% block content %}{% endblock %}
+{{ hook('after_main') }}
+</main>
+{% apply region('footer') %}{{ partial('footer') }}{% endapply %}
+{{ hook('body_end') }}
+</body>
+</html>

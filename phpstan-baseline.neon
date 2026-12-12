@@ -1,0 +1,1465 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Api/Controllers/ContentController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Api/Controllers/ContentController.php
+
+		-
+			message: '#^Parameter \#2 \$current of method App\\Api\\Controllers\\MediaController\:\:translations\(\) expects array\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Api/Controllers/MediaController.php
+
+		-
+			message: '#^Property App\\Models\\Media\:\:\$alt \(string\|null\) does not accept array\|null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Api/Controllers/MediaController.php
+
+		-
+			message: '#^Property App\\Models\\Media\:\:\$caption \(string\|null\) does not accept array\|null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Api/Controllers/MediaController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:restoreRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Api/Controllers/PostRevisionsController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Api/Controllers/TermController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Api/Controllers/TermController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Api/Controllers/TermController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Api/Controllers/TermController.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Api/Controllers/TypeController.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Api/Controllers/TypeController.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$plural\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Api/Controllers/TypeController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Api/Controllers/UserController.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\User and ''tokenCan'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Api/Middleware/RequireAbility.php
+
+		-
+			message: '#^Offset ''height'' on string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Api/Resources/MediaResource.php
+
+		-
+			message: '#^Offset ''width'' on string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Api/Resources/MediaResource.php
+
+		-
+			message: '#^Parameter \#1 \$groupBy of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:groupBy\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: int\<0, max\>\)\|list\<Closure\|string\>\|string, Closure\(App\\Models\\MenuItem\)\: int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Api/Resources/MenuResource.php
+
+		-
+			message: '#^Parameter \#1 \$items of static method App\\Models\\MenuItem\:\:preloadTargets\(\) expects iterable\<App\\Models\\MenuItem\>, Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Api/Resources/MenuResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:isPublished\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Api/Resources/PostResource.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between Laravel\\Sanctum\\PersonalAccessToken and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Api/Support/Viewer.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$secret\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Api/Webhooks/WebhookSender.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Api/Webhooks/WebhookSender.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Api/Webhooks/Webhooks.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Api/Webhooks/Webhooks.php
+
+		-
+			message: '#^Method App\\Api\\Webhooks\\Webhooks\:\:send\(\) should return App\\Models\\WebhookDelivery but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Api/Webhooks/Webhooks.php
+
+		-
+			message: '#^Command "qalam\:benchmark" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:cache\:flush" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:cache\:warm" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:docs\:build" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:doctor" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:export" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:hooks\:list" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:import" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:integrity" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:media\:optimize" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:optimize" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:plugin\:activate" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:plugin\:deactivate" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:plugin\:install" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:plugin\:list" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:plugin\:rollback" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:plugin\:update" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:search\:reindex" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:theme\:activate" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:theme\:install" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:theme\:list" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:theme\:rollback" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:update\:check" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:user\:create" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Command "qalam\:user\:role" does not have option "force"\.$#'
+			identifier: larastan.console.undefinedOption
+			count: 1
+			path: app/Console/Commands/Qalam/QalamCommand.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Content/ContentServiceProvider.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>slug" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Content/ContentServiceProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$plural\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Content/ContentTypes.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Filament\\Schemas\\Components\\Component and ''live'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Content/FormBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,string\>\:\:map\(\) expects callable\(string, int\)\: \(Filament\\Schemas\\Components\\Component\|null\), Closure\(array\)\: \(Filament\\Schemas\\Components\\Component\|null\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Content/FormBuilder.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>type" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Content/FormBuilder.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$plural\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Call to static method allows\(\) on an unknown class QalamMemberships\\Access\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Call to static method member\(\) on an unknown class QalamMemberships\\Access\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Call to static method rule\(\) on an unknown class QalamMemberships\\Access\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Offset ''label'' on string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Offset ''name'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 6
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Offset ''name'' on string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Offset ''type'' on string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),array\<string, array\<int, array\<string, mixed\>\>\|string\>\>\:\:filter\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,string\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Parameter \#1 \$field of static method App\\Content\\Values\:\:layouts\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Parameter \#1 \$field of static method App\\Content\\Values\:\:subfields\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(string\)\: bool\)\|null, ''strlen'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Content/Frontend.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Content/Taxonomies.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>per_page" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Content/Taxonomies.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>type" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Content/Taxonomies.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>values" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Content/Values.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Core/Backup/DatabaseDump.php
+
+		-
+			message: '#^Dead catch \- ErrorException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: app/Core/Cache/PageCache.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Core/Cache/PageWarmer.php
+
+		-
+			message: '#^Property App\\Models\\Post\:\:\$slug \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Core/Content/PostDuplicator.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Post\:\:\$shared_categories\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Core/Content/RelatedPosts.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Post\:\:\$shared_tags\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Core/Content/RelatedPosts.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Core/Content/RelatedPosts.php
+
+		-
+			message: '#^Cannot call method getTimestamp\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Core/Content/RelatedPosts.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Category\|App\\Models\\Tag\:\:\$translation_group\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Core/Content/TermTranslations.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Core/Maintenance/MaintenanceMode.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Core/Media/ImageProcessor.php
+
+		-
+			message: '#^Call to function is_array\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Core/Media/ResponsiveImages.php
+
+		-
+			message: '#^Offset ''image/avif''\|''image/webp'' on string\|null in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: app/Core/Media/ResponsiveImages.php
+
+		-
+			message: '#^Offset ''large''\|''medium'' on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Core/Media/ResponsiveImages.php
+
+		-
+			message: '#^Offset int\<1, max\> on array\{\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: app/Core/Media/ResponsiveImages.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: app/Core/Media/ResponsiveImages.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between array\{\} and array\{\} will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 1
+			path: app/Core/Media/ResponsiveImages.php
+
+		-
+			message: '#^Method App\\Core\\Security\\Passkeys\:\:verify\(\) should return App\\Models\\User but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Core/Security/Passkeys.php
+
+		-
+			message: '#^Cannot call method diffInSeconds\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Core/Tools/ToolRunner.php
+
+		-
+			message: '#^Property App\\Models\\ToolRun\:\:\$finished_at \(string\|null\) does not accept Illuminate\\Support\\Carbon\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Core/Tools/ToolRunner.php
+
+		-
+			message: '#^Property App\\Models\\ToolRun\:\:\$heartbeat_at \(string\|null\) does not accept Illuminate\\Support\\Carbon\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Core/Tools/ToolRunner.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Core/Tools/Tools/ReplaceUrl.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Core/Transfer/SiteExporter.php
+
+		-
+			message: '#^Offset ''subfields'' on array\{key\: string, label\: string, subfields\: array\<string, array\<string, mixed\>\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Core/Transfer/SiteImporter.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between string and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Core/Transfer/SiteImporter.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Demo/DemoContent.php
+
+		-
+			message: '#^Method App\\Domain\\UrlRewriter\:\:replaceInText\(\) never assigns null to &\$count so it can be removed from the by\-ref type\.$#'
+			identifier: parameterByRef.unusedType
+			count: 1
+			path: app/Domain/UrlRewriter.php
+
+		-
+			message: '#^Cannot call method toDateTimeString\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Actions/ReportItemAction.php
+
+		-
+			message: '#^Trait App\\Filament\\Concerns\\HasFeatureToggle is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Filament/Concerns/HasFeatureToggle.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\Api\\ApiSettings\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Filament/Pages/Api/ApiSettings.php
+
+		-
+			message: '#^Offset ''data'' on string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Filament/Pages/Api/ApiWebhooks.php
+
+		-
+			message: '#^Parameter \#1 \$webhook of static method App\\Api\\Webhooks\\Webhooks\:\:send\(\) expects App\\Models\\Webhook, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Pages/Api/ApiWebhooks.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\BackupPage\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Pages/BackupPage.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\Content\\PermalinkSettings\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Pages/Content/PermalinkSettings.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\Content\\SearchSettings\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Filament/Pages/Content/SearchSettings.php
+
+		-
+			message: '#^Call to an undefined method Laravel\\Scout\\Engines\\Engine\:\:healthy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Pages/Content/SearchSettings.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\Content\\SiteOptions\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Pages/Content/SiteOptions.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\MaintenanceTools\\MaintenanceMode\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Pages/MaintenanceTools/MaintenanceMode.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\ManageThemes\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 5
+			path: app/Filament/Pages/ManageThemes.php
+
+		-
+			message: '#^Method Filament\\Notifications\\Notification\:\:persistent\(\) invoked with 1 parameter, 0 required\.$#'
+			identifier: arguments.count
+			count: 2
+			path: app/Filament/Pages/Marketplace.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\Plugins\\ManagePlugins\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 5
+			path: app/Filament/Pages/Plugins/ManagePlugins.php
+
+		-
+			message: '#^Method Filament\\Notifications\\Notification\:\:persistent\(\) invoked with 1 parameter, 0 required\.$#'
+			identifier: arguments.count
+			count: 2
+			path: app/Filament/Pages/Plugins/ManagePlugins.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\Plugins\\PluginSettings\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Pages/Plugins/PluginSettings.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\Security\\SecuritySettings\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Filament/Pages/Security/SecuritySettings.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\SiteSettings\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Pages/SiteSettings.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\ThemeCustomizer\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Pages/ThemeCustomizer.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Content/Entries/EntryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$plural\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Content/Entries/EntryResource.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\Content\\Entries\\EntryResource\:\:getEloquentQuery\(\) should return Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\> but returns Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Post\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Filament/Resources/Content/Entries/EntryResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/Content/Entries/EntryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Content/Entries/Pages/CreateEntry.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Content/Entries/Pages/EditEntry.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Content/Entries/Pages/ListEntries.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$plural\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/Content/Entries/Pages/ListEntries.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/Content/Entries/Pages/ListEntries.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>plural" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/Content/Entries/Pages/ListEntries.php
+
+		-
+			message: '#^Offset ''name'' on non\-empty\-array\<mixed\> on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Filament/Resources/Content/Groups/FieldGroupResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Support\\Collection\:\:modelKeys\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Media/MediaResource.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\Pages\\PageResource\:\:getEloquentQuery\(\) should return Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\> but returns Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Post\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Filament/Resources/Pages/PageResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$content\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/Pages/EditPage.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$excerpt\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/Pages/EditPage.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/Pages/EditPage.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/Pages/Pages/EditPage.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$content\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Posts/Pages/EditPost.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$excerpt\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Posts/Pages/EditPost.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Posts/Pages/EditPost.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/Posts/Pages/EditPost.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>type" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/Posts/PostForm.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: \(Filament\\GlobalSearch\\GlobalSearchResult\|null\), Closure\(App\\Models\\Post\)\: \(Filament\\GlobalSearch\\GlobalSearchResult\|null\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Posts/PostResource.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:sortBy\(\) expects array\<array\{string, ''asc''\|''desc''\|SortDirection\}\|\(callable\(Illuminate\\Database\\Eloquent\\Model, Illuminate\\Database\\Eloquent\\Model\)\: mixed\)\|\(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed\)\|string\>\|\(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed\)\|int\|string, Closure\(App\\Models\\Post\)\: \(int\<0, max\>\|false\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Posts/PostResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Posts/RevisionsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Posts/RevisionsRelationManager.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\Roles\\Pages\\CreateRole\:\:handleRecordCreation\(\) should return Illuminate\\Database\\Eloquent\\Model but returns Spatie\\Permission\\Contracts\\Role\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Filament/Resources/Roles/Pages/CreateRole.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 6
+			path: app/Filament/Resources/Roles/Pages/EditRole.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:syncPermissions\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Roles/Pages/EditRole.php
+
+		-
+			message: '#^Parameter \#1 \$role of static method App\\Filament\\Resources\\Roles\\RoleResource\:\:fillFrom\(\) expects Spatie\\Permission\\Models\\Role, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Roles/Pages/EditRole.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/Roles/RoleResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:users\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Roles/RoleResource.php
+
+		-
+			message: '#^Method App\\Filament\\Widgets\\FirstSteps\:\:steps\(\) should return list\<array\{key\: string, label\: string, done\: bool, url\: string\|null\}\> but returns array\{array\{key\: ''identity'', done\: bool, url\: string\|null\}, array\{key\: ''logo'', done\: bool, url\: string\|null\}, array\{key\: ''mail'', done\: bool, url\: string\|null\}, array\{key\: ''seo'', done\: bool, url\: string\|null\}, array\{key\: ''page'', done\: bool, url\: string\|null\}, array\{key\: ''backup'', done\: bool, url\: string\|null\}\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Filament/Widgets/FirstSteps.php
+
+		-
+			message: '#^Property App\\Filament\\Widgets\\QuickLinks\:\:\$columnSpan \(array\<string, int\|null\>\|int\|string\) does not accept default value of type array\<string, int\|string\>\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: app/Filament/Widgets/QuickLinks.php
+
+		-
+			message: '#^Property App\\Filament\\Widgets\\RecentActivity\:\:\$columnSpan \(array\<string, int\|null\>\|int\|string\) does not accept default value of type array\<string, int\|string\>\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: app/Filament/Widgets/RecentActivity.php
+
+		-
+			message: '#^Property App\\Filament\\Widgets\\RecentContent\:\:\$columnSpan \(array\<string, int\|null\>\|int\|string\) does not accept default value of type array\<string, int\|string\>\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: app/Filament/Widgets/RecentContent.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Http/Controllers/FrontendController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:url\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/FrontendController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\HasMany\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/FrontendController.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/FrontendController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array, Closure\(App\\Models\\Post\)\: array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/FrontendController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) expects callable\(mixed, int\|string\)\: non\-empty\-array, Closure\(App\\Models\\Post\)\: non\-empty\-array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/FrontendController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\FrontendController\:\:\$settings is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/FrontendController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Category\:\:\$translation_group\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SeoController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$translation_group\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SeoController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SeoController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/SeoController.php
+
+		-
+			message: '#^Parameter \#1 \$post of static method App\\Themes\\Reading\:\:isFrontPage\(\) expects App\\Models\\Post, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/SeoController.php
+
+		-
+			message: '#^Parameter \#1 \$post of static method App\\Themes\\ViewData\:\:postUrl\(\) expects App\\Models\\Post, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/SeoController.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Http/Middleware/AuditContext.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type App\\Models\\User\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Middleware/AuditContext.php
+
+		-
+			message: '#^Parameter \#9 \$sameSite of static method Symfony\\Component\\HttpFoundation\\Cookie\:\:create\(\) expects ''''\|''lax''\|''none''\|''strict''\|null, ''Lax'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Middleware/CheckMaintenanceMode.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>locale" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Middleware/SetAdminLocale.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{name\?\: string, url\?\: string, public_key\?\: string\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Marketplace/MarketSources.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{name\?\: string, url\?\: string, public_key\?\: string\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Marketplace/MarketSources.php
+
+		-
+			message: '#^Offset ''size'' on array\{name\: string, index\: int, crc\: int, size\: int, mtime\: int, comp_size\: int, comp_method\: int, encryption_method\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Marketplace/PackageOrigin.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\Category\)\>\:\:withTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Category.php
+
+		-
+			message: '#^Call to function is_string\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Models/Media.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/Media.php
+
+		-
+			message: '#^Offset non\-falsy\-string on string\|null in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: app/Models/Media.php
+
+		-
+			message: '#^Offset string does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Models/Media.php
+
+		-
+			message: '#^Offset string on array\{\}\|string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Media.php
+
+		-
+			message: '#^Offset string on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Media.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\{string\}\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Models/Media.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: app/Models/Media.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between \*NEVER\* and '''' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Models/Media.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Models\\MenuItem\)\: App\\Models\\MenuItem given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Menu.php
+
+		-
+			message: '#^Parameter \#1 \$groupBy of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:groupBy\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: \(''''\|decimal\-int\-string\)\)\|list\<Closure\|string\>\|string, Closure\(App\\Models\\MenuItem\)\: \(''''\|decimal\-int\-string\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Menu.php
+
+		-
+			message: '#^Parameter \#1 \$items of static method App\\Models\\MenuItem\:\:preloadTargets\(\) expects iterable\<App\\Models\\MenuItem\>, Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$locale\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/MenuItem.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/MenuItem.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/MenuItem.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/MenuItem.php
+
+		-
+			message: '#^Cannot call static method query\(\) on \(int\|string\)\.$#'
+			identifier: staticMethod.nonObject
+			count: 1
+			path: app/Models/MenuItem.php
+
+		-
+			message: '#^Parameter \#1 \$post of static method App\\Themes\\ViewData\:\:postUrl\(\) expects App\\Models\\Post, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/MenuItem.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Models/MenuItem.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Models/MenuItem.php
+
+		-
+			message: '#^Called ''slice'' on Laravel collection, but could have been retrieved as a query\.$#'
+			identifier: larastan.noUnnecessaryCollectionCall
+			count: 1
+			path: app/Models/Post.php
+
+		-
+			message: '#^Cannot call method isFuture\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Models/Post.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/Post.php
+
+		-
+			message: '#^Property App\\Models\\Post\:\:\$published_at \(string\|null\) does not accept Illuminate\\Support\\Carbon\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: app/Models/Post.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\Tag\)\>\:\:withTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Tag.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: array\{string, bool, bool\}$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Plugins/PackageInstaller.php
+
+		-
+			message: '#^Variable \$backup in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: app/Plugins/PackageInstaller.php
+
+		-
+			message: '#^Offset ''message'' on array\{message\: string, at\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Plugins/PluginManager.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>type" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Policies/PostPolicy.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: app/Providers/SecurityServiceProvider.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:getScoutModelsByIds\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Search/Engines/DatabaseEngine.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:getScoutModelsByIds\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Search/Engines/MeilisearchEngine.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:getScoutKey\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Search/Engines/TntSearchEngine.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:getScoutModelsByIds\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Search/Engines/TntSearchEngine.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:shouldBeSearchable\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Search/Engines/TntSearchEngine.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:toSearchableArray\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Search/Engines/TntSearchEngine.php
+
+		-
+			message: '#^Cannot call method getTimestamp\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Search/Ranker.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: string, Closure\(App\\Models\\Tag\)\: string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Search/Ranker.php
+
+		-
+			message: '#^Method App\\Search\\Reindexer\:\:meilisearch\(\) should return App\\Search\\Engines\\MeilisearchEngine but returns Laravel\\Scout\\Engines\\Engine\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Search/Reindexer.php
+
+		-
+			message: '#^Parameter \#1 \$models of method App\\Search\\Engines\\MeilisearchEngine\:\:update\(\) expects Illuminate\\Database\\Eloquent\\Collection, Illuminate\\Support\\Collection\<\(int\|string\), mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Search/Reindexer.php
+
+		-
+			message: '#^Cannot call method getTimestamp\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Search/SearchDocument.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: string, Closure\(App\\Models\\Tag\)\: string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Search/SearchDocument.php
+
+		-
+			message: '#^Access to an undefined property App\\Content\\Models\\ContentType\:\:\$plural\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Search/SearchFilters.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>plural" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Search/SearchFilters.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Search/SearchService.php
+
+		-
+			message: '#^Access to an undefined property TeamTNT\\TNTSearch\\Engines\\EngineInterface\:\:\$index\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Search/TntIndex.php
+
+		-
+			message: '#^Offset 0 on non\-empty\-list\<string\> on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: app/Support/Locales.php
+
+		-
+			message: '#^Offset ''title'' on non\-empty\-array on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Themes/Head.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\HasMany\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Themes/Reading.php
+
+		-
+			message: '#^Offset ''attributes'' on array\{url\: string, as\: ''image'', attributes\: array\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Themes/ThemeAssets.php
+
+		-
+			message: '#^Offset ''attributes'' on array\{url\: string, as\: string, attributes\: array\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Themes/ThemeAssets.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Translation\\Loader\:\:jsonPaths\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Themes/ThemeRenderer.php
+
+		-
+			message: '#^Comparison operation "\>\=" between 0 and 16 is always false\.$#'
+			identifier: greaterOrEqual.alwaysFalse
+			count: 1
+			path: app/Themes/TwigFactory.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{label\: string, url\: string, target\: ''_blank''\|null, children\: array\<int, mixed\>\}, Closure\(App\\Models\\MenuItem\)\: array\{label\: string, url\: string, target\: ''_blank''\|null, children\: array\<int, mixed\>\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Themes/TwigFactory.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:filter\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|null, Closure\(App\\Models\\MenuItem\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Themes/TwigFactory.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Themes/ViewData.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:authorUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Themes/ViewData.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Themes/ViewData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array, Closure\(App\\Models\\Category\)\: array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Themes/ViewData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array, Closure\(App\\Models\\Tag\)\: array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Themes/ViewData.php
+
+		-
+			message: '#^Parameter \#1 \$media of static method App\\Themes\\ViewData\:\:image\(\) expects App\\Models\\Media, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Themes/ViewData.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Updater/UpdateLock.php
+
+		-
+			message: '#^Dead catch \- Throwable is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: app/Updater/Updater.php

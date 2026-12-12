@@ -1,0 +1,27 @@
+{% if search.filters %}
+    <details class="q-search-filters"{% if search.filters.active %} open{% endif %}>
+        <summary>{{ __('theme.search_filters') }}</summary>
+        <form class="q-search-filters__form" action="{{ url('search') }}" method="get">
+            <input type="hidden" name="q" value="{{ search.query }}">
+            {% if search.filters.types|length > 1 %}
+                <label><span>{{ __('theme.search_type') }}</span>
+                    <select name="type">
+                        <option value="">{{ __('theme.search_any') }}</option>
+                        {% for option in search.filters.types %}<option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
+                    </select>
+                </label>
+            {% endif %}
+            {% if search.filters.categories %}
+                <label><span>{{ __('theme.category') }}</span>
+                    <select name="category">
+                        <option value="">{{ __('theme.search_any') }}</option>
+                        {% for option in search.filters.categories %}<option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
+                    </select>
+                </label>
+            {% endif %}
+            <label><span>{{ __('theme.search_from') }}</span><input type="date" name="from" value="{{ search.filters.from }}"></label>
+            <label><span>{{ __('theme.search_to') }}</span><input type="date" name="to" value="{{ search.filters.to }}"></label>
+            <button type="submit">{{ __('theme.search_apply') }}</button>
+        </form>
+    </details>
+{% endif %}

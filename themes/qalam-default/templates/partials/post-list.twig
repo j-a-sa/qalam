@@ -1,0 +1,10 @@
+{% if posts %}
+    <div class="q-grid">
+        {% for post in posts %}
+            {{ partial('post-card', {post: post, lead: loop.first and not lead_taken|default(false)}) }}
+        {% endfor %}
+    </div>
+    {{ partial('pagination') }}
+{% else %}
+    {{ partial('empty-state') }}
+{% endif %}

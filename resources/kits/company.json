@@ -1,0 +1,371 @@
+{
+    "name": {
+        "ar": "شركة أو مكتب خدمات",
+        "en": "Company"
+    },
+    "description": {
+        "ar": "موقع شركة بخدماتها وأعمالها السابقة وأرقامها وآراء عملائها، مع ملف تعريفي قابل للطباعة وعروض أسعار ونموذج تواصل.",
+        "en": "A company site with services, past projects, key numbers and client reviews, plus a printable company profile, quotations and a contact form."
+    },
+    "theme": "qalam-wajha",
+    "plugins": [
+        "qalam-sections",
+        "qalam-saudi-business",
+        "qalam-portfolio",
+        "qalam-company-profile",
+        "qalam-quotations",
+        "qalam-testimonials",
+        "qalam-forms",
+        "qalam-chat"
+    ],
+    "settings": {
+        "general.site_title": "شركة قلم للحلول",
+        "general.tagline": "نبني حلولاً رقمية تنمو مع أعمالك"
+    },
+    "content": {
+        "qalam-portfolio": [
+            {
+                "title": "منصة حجوزات لمجموعة فنادق",
+                "category": "تطوير",
+                "client": "مجموعة ضيافة",
+                "year": 2026,
+                "featured": true,
+                "summary": "نظام حجز موحد لثلاثة فنادق مع لوحة إدارة.",
+                "body": "صممنا منصة حجز تربط ثلاثة فنادق، مع أسعار موسمية ولوحة تقارير يومية.\nارتفعت الحجوزات المباشرة 35% خلال ستة أشهر.",
+                "image": "company-hotel.jpg"
+            },
+            {
+                "title": "هوية رقمية لعلامة قهوة",
+                "category": "تصميم",
+                "client": "محمصة محلية",
+                "year": 2025,
+                "featured": true,
+                "summary": "شعار وموقع ومتجر إلكتروني بهوية واحدة.",
+                "body": "هوية بصرية كاملة ومتجر إلكتروني بخيارات الطحن والوزن.",
+                "image": "company-coffee-brand.jpg"
+            },
+            {
+                "title": "تطبيق متابعة الصيانة",
+                "category": "تطوير",
+                "client": "شركة عقارية",
+                "year": 2025,
+                "summary": "بلاغات الصيانة من المستأجرين إلى الفنيين.",
+                "body": "تطبيق يستقبل البلاغات بالصور ويوزعها على الفنيين ويتابع وقت الإنجاز.",
+                "image": "company-maintenance.jpg"
+            },
+            {
+                "title": "حملة إطلاق منتج",
+                "category": "تسويق",
+                "client": "علامة عناية",
+                "year": 2026,
+                "summary": "صفحة هبوط وحملة إعلانية رقمية.",
+                "body": "صفحة هبوط بنموذج اهتمام وحملة إعلانية حققت 12 ألف تسجيل.",
+                "image": "company-launch.jpg"
+            }
+        ],
+        "qalam-testimonials": [
+            {
+                "locale": "ar",
+                "name": "م. خالد السالم",
+                "role": "مدير العمليات، مجموعة ضيافة",
+                "quote": "فريق محترف التزم بالموعد، والمنصة تعمل بلا توقف منذ الإطلاق.",
+                "rating": 5
+            },
+            {
+                "locale": "ar",
+                "name": "سارة الدوسري",
+                "role": "مؤسسة محمصة محلية",
+                "quote": "فهموا علامتنا من أول اجتماع، والمتجر سهل لعملائنا.",
+                "rating": 5
+            },
+            {
+                "locale": "ar",
+                "name": "أ. فهد العمري",
+                "role": "مدير الأملاك",
+                "quote": "التطبيق اختصر وقت الصيانة إلى النصف.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Eng. Khalid S.",
+                "role": "Operations manager, hospitality group",
+                "quote": "A professional team that kept to the deadline; the platform has run non-stop since launch.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Sara D.",
+                "role": "Founder, local roastery",
+                "quote": "They understood our brand from the first meeting, and the shop is easy for our customers.",
+                "rating": 5
+            },
+            {
+                "locale": "en",
+                "name": "Fahad O.",
+                "role": "Property manager",
+                "quote": "The app halved our maintenance time.",
+                "rating": 5
+            }
+        ],
+        "qalam-sections": [
+            {
+                "locale": "ar",
+                "question": "كم يستغرق تنفيذ المشروع؟",
+                "answer": "المواقع من أسبوعين إلى ستة أسابيع، والمنصات حسب النطاق، ونعطيك جدولاً واضحاً قبل البدء."
+            },
+            {
+                "locale": "ar",
+                "question": "هل تقدمون الدعم بعد الإطلاق؟",
+                "answer": "نعم، ثلاثة أشهر دعم مجاني ثم باقات صيانة شهرية."
+            },
+            {
+                "locale": "ar",
+                "question": "كيف أحصل على عرض سعر؟",
+                "answer": "أرسل تفاصيل مشروعك من صفحة التواصل ويصلك عرض السعر خلال يومي عمل."
+            },
+            {
+                "locale": "en",
+                "question": "How long does a project take?",
+                "answer": "Websites take two to six weeks; platforms depend on scope. You get a clear timeline before we start."
+            },
+            {
+                "locale": "en",
+                "question": "Do you support after launch?",
+                "answer": "Yes: three months free, then monthly maintenance plans."
+            },
+            {
+                "locale": "en",
+                "question": "How do I get a quote?",
+                "answer": "Send your project details from the contact page and get a quote within two working days."
+            }
+        ]
+    },
+    "pages": [
+        {
+            "slug": "home",
+            "front": true,
+            "title": {
+                "ar": "الرئيسية",
+                "en": "Home"
+            },
+            "blocks": {
+                "ar": [
+                    {
+                        "id": "qalam-section-hero",
+                        "config": {
+                            "eyebrow": "حلول رقمية متكاملة",
+                            "heading": "نبني حلولاً رقمية تنمو مع أعمالك",
+                            "text": "مواقع ومنصات وتطبيقات وهويات رقمية، من الفكرة إلى الإطلاق والدعم.",
+                            "primary_label": "اطلب عرض سعر",
+                            "primary_url": "/contact",
+                            "layout": "center"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-features",
+                        "config": {
+                            "heading": "خدماتنا",
+                            "columns": 4,
+                            "items": [
+                                {
+                                    "icon": "💻",
+                                    "title": "تطوير المواقع والمنصات",
+                                    "text": "مواقع سريعة ومنصات حجز ومتاجر إلكترونية."
+                                },
+                                {
+                                    "icon": "📱",
+                                    "title": "تطبيقات الجوال",
+                                    "text": "تطبيقات iOS وAndroid للعملاء والموظفين."
+                                },
+                                {
+                                    "icon": "🎨",
+                                    "title": "الهوية والتصميم",
+                                    "text": "شعارات وهويات بصرية وتجربة مستخدم."
+                                },
+                                {
+                                    "icon": "📈",
+                                    "title": "التسويق الرقمي",
+                                    "text": "صفحات هبوط وحملات إعلانية وتحسين محركات البحث."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-section-stats",
+                        "config": {
+                            "heading": "بالأرقام",
+                            "items": [
+                                {
+                                    "value": "+120",
+                                    "label": "مشروعاً منجزاً"
+                                },
+                                {
+                                    "value": "+60",
+                                    "label": "عميلاً"
+                                },
+                                {
+                                    "value": "9",
+                                    "label": "سنوات خبرة"
+                                },
+                                {
+                                    "value": "98%",
+                                    "label": "رضا العملاء"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-portfolio-projects",
+                        "config": {
+                            "limit": 4,
+                            "category": ""
+                        }
+                    },
+                    {
+                        "id": "qalam-testimonials-reviews",
+                        "config": {
+                            "limit": 3,
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "id": "qalam-faq",
+                        "config": {
+                            "group": "general"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-cta",
+                        "config": {
+                            "heading": "لنبدأ مشروعك",
+                            "text": "أخبرنا بفكرتك ونرسل لك عرض سعر خلال يومي عمل.",
+                            "primary_label": "تواصل معنا",
+                            "primary_url": "/contact"
+                        }
+                    }
+                ],
+                "en": [
+                    {
+                        "id": "qalam-section-hero",
+                        "config": {
+                            "eyebrow": "End-to-end digital solutions",
+                            "heading": "Digital solutions that grow with your business",
+                            "text": "Websites, platforms, apps and digital identities, from idea to launch and support.",
+                            "primary_label": "Get a quote",
+                            "primary_url": "/contact",
+                            "layout": "center"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-features",
+                        "config": {
+                            "heading": "What we do",
+                            "columns": 4,
+                            "items": [
+                                {
+                                    "icon": "💻",
+                                    "title": "Websites & platforms",
+                                    "text": "Fast websites, booking platforms and online stores."
+                                },
+                                {
+                                    "icon": "📱",
+                                    "title": "Mobile apps",
+                                    "text": "iOS and Android apps for customers and staff."
+                                },
+                                {
+                                    "icon": "🎨",
+                                    "title": "Brand & design",
+                                    "text": "Logos, visual identities and user experience."
+                                },
+                                {
+                                    "icon": "📈",
+                                    "title": "Digital marketing",
+                                    "text": "Landing pages, ad campaigns and SEO."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-section-stats",
+                        "config": {
+                            "heading": "In numbers",
+                            "items": [
+                                {
+                                    "value": "120+",
+                                    "label": "Projects delivered"
+                                },
+                                {
+                                    "value": "60+",
+                                    "label": "Clients"
+                                },
+                                {
+                                    "value": "9",
+                                    "label": "Years"
+                                },
+                                {
+                                    "value": "98%",
+                                    "label": "Client satisfaction"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "id": "qalam-portfolio-projects",
+                        "config": {
+                            "limit": 4,
+                            "category": ""
+                        }
+                    },
+                    {
+                        "id": "qalam-testimonials-reviews",
+                        "config": {
+                            "limit": 3,
+                            "columns": 3
+                        }
+                    },
+                    {
+                        "id": "qalam-faq",
+                        "config": {
+                            "group": "general"
+                        }
+                    },
+                    {
+                        "id": "qalam-section-cta",
+                        "config": {
+                            "heading": "Let's start your project",
+                            "text": "Tell us your idea and get a quote within two working days.",
+                            "primary_label": "Contact us",
+                            "primary_url": "/contact"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "slug": "contact",
+            "menu": true,
+            "title": {
+                "ar": "تواصل معنا",
+                "en": "Contact us"
+            },
+            "blocks": {
+                "ar": [
+                    {
+                        "id": "qalam-forms-form",
+                        "config": {
+                            "form": "contact"
+                        }
+                    }
+                ],
+                "en": [
+                    {
+                        "id": "qalam-forms-form",
+                        "config": {
+                            "form": "contact"
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,27 @@
+FROM php:8.4-apache-bookworm
+
+ARG XDEBUG=off
+ENV APACHE_DOCUMENT_ROOT=/var/www/qalam/public
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git unzip libfreetype6-dev libicu-dev libjpeg62-turbo-dev libpng-dev libwebp-dev libzip-dev libavif-dev \
+    && docker-php-ext-configure gd --with-avif --with-freetype --with-jpeg --with-webp \
+    && docker-php-ext-install -j"$(nproc)" bcmath exif gd intl opcache pdo_mysql zip \
+    && pecl install apcu redis \
+    && docker-php-ext-enable apcu redis \
+    && if [ "$XDEBUG" = "on" ]; then pecl install xdebug && docker-php-ext-enable xdebug; fi \
+    && rm -rf /var/lib/apt/lists/* /tmp/pear \
+    && a2enmod rewrite headers expires deflate \
+    && sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY docker/php.ini /usr/local/etc/php/conf.d/qalam.ini
+COPY docker/preload.php /usr/local/lib/qalam/preload.php
+COPY docker/xdebug.ini /usr/local/etc/php/conf.d/zz-qalam-xdebug.ini
+COPY docker/apache.conf /etc/apache2/conf-enabled/qalam.conf
+
+RUN echo "opcache.revalidate_freq = 0" > /usr/local/etc/php/conf.d/zz-qalam-dev.ini \
+    && if [ "$XDEBUG" != "on" ]; then rm /usr/local/etc/php/conf.d/zz-qalam-xdebug.ini; fi
+
+WORKDIR /var/www/qalam
+EXPOSE 80

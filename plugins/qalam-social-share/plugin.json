@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "أزرار المشاركة", "en": "Qalam Social Share"},
+    "slug": "qalam-social-share",
+    "version": "1.0.0",
+    "description": {
+        "ar": "أزرار مشاركة خفيفة دون سكربتات خارجية: واتساب وإكس وتيليجرام ولينكدإن وفيسبوك والبريد ونسخ الرابط، مع المشاركة الأصلية في الجوال، ونشر تلقائي للمقالات الجديدة في تيليجرام وإكس وبلوسكاي وماستودون أو عبر ويب هوك.",
+        "en": "Lightweight share buttons with no third-party scripts: WhatsApp, X, Telegram, LinkedIn, Facebook, email and copy link, plus native sharing on phones, and automatic posting of new posts to Telegram, X, Bluesky, Mastodon or a webhook."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamSocialShare\\Plugin",
+    "namespace": "QalamSocialShare\\",
+    "permissions": ["db", "http-outbound", "filesystem", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

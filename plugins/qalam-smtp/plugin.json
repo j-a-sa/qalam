@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "بريد SMTP", "en": "Qalam SMTP"},
+    "slug": "qalam-smtp",
+    "version": "1.0.0",
+    "description": {
+        "ar": "إعداد سريع لمزوّدي البريد، وإرسال تجريبي، وسجل لكل رسالة يرسلها موقعك.",
+        "en": "Quick SMTP presets, test sending and a log of every email your site sends."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamSmtp\\Plugin",
+    "namespace": "QalamSmtp\\",
+    "permissions": ["db", "http-outbound", "mail", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}

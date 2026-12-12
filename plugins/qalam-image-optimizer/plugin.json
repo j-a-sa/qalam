@@ -1,0 +1,14 @@
+{
+    "name": {"ar": "محسّن الصور", "en": "Qalam Image Optimizer"},
+    "slug": "qalam-image-optimizer",
+    "version": "1.0.0",
+    "description": {
+        "ar": "نسخ WebP وAVIF تلقائية تُقدَّم للمتصفحات الداعمة، وتصغير الصور الضخمة وضغطها، مع تحسين جماعي للصور الحالية.",
+        "en": "Automatic WebP and AVIF copies served to supporting browsers, resizing and compression of large images, and bulk optimization of existing files."
+    },
+    "author": "Jumaat Alamal",
+    "class": "QalamImageOptimizer\\Plugin",
+    "namespace": "QalamImageOptimizer\\",
+    "permissions": ["db", "filesystem", "admin-pages", "cron"],
+    "requires": {"php": ">=8.3", "qalam": ">=1.0.0"}
+}
