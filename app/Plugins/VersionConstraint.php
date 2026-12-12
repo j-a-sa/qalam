@@ -10,7 +10,7 @@ namespace App\Plugins;
  * Parts separated by commas or spaces must all match; "||" separates alternatives. Supported: >=, <=, >, <, =, ==, !=, a bare version
  * (treated as >=), * (anything), ^ (Composer's caret: same major version, or below 1.0 the same minor, ^0.4
  * means >=0.4 <0.5) and ~ (Composer's tilde: ~1.2 means >=1.2 <2.0, ~1.2.3 means >=1.2.3 <1.3.0, ~1 means >=1 <2).
- * A space after the operator is allowed (">= 1.2"), and a pre-release (0.5.0-beta) counts as its release.
+ * A space after the operator is allowed (">= 1.2"), and a pre-release (1.0.0-rc.1) counts as its release.
  */
 final class VersionConstraint
 {

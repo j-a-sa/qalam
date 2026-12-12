@@ -117,13 +117,13 @@ Release candidates of 1.0.0 also take `latest`, since there is no earlier stable
 After a release build, from the Qalam folder:
 
 ```
-powershell -File docker\build.ps1 -Version 0.7.5
+powershell -File docker\build.ps1 -Version 1.0.0
 ```
 
 To publish to a registry, sign in first (`docker login`), then:
 
 ```
-powershell -File docker\build.ps1 -Version 0.7.5 -Image ghcr.io/<owner>/qalam -Push
+powershell -File docker\build.ps1 -Version 1.0.0 -Image ghcr.io/<owner>/qalam -Push
 ```
 
 ## Development

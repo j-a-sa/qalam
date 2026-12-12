@@ -62,4 +62,8 @@ Point a development copy at another Market server with `QALAM_MARKET_API` in `.e
 - `QALAM_SAFE_MODE=true` in `.env` pauses all plugins.
 - Update backups are kept in `storage/app/qalam/updates/`.
 
-© 2026 Jumaat Alamal. Released under the [GNU General Public License, version 2 or later](LICENSE).
+## License
+
+Copyright 2026 Jumaat Alamal (https://j-a.sa). Qalam is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE), version 2 or (at your option) any later version. It is distributed without any warranty.
+
+Third-party libraries in `vendor/` and `public/` keep their own GPL-compatible licenses. The names "Qalam" and "قلم" and the Qalam logo are trademarks of Jumaat Alamal, and the GPL grants no right to use them; see [docs/en/license.md](docs/en/license.md).

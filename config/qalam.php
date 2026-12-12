@@ -2,7 +2,7 @@
 
 return [
 
-    'version' => '1.0.0-rc.1',
+    'version' => '1.0.0-rc.2',
 
     'force_installed' => env('QALAM_FORCE_INSTALLED'),
 

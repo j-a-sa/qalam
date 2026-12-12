@@ -1,7 +1,7 @@
 {
     "name": {"ar": "{{ name }}", "en": "{{ name }}"},
     "slug": "{{ slug }}",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": {
         "ar": "وصف قصير لإضافة {{ name }}.",
         "en": "A short description of {{ name }}."

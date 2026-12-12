@@ -47,7 +47,7 @@ class MakeThemeCommand extends QalamCommand
         $manifest = [
             'name' => (string) ($this->option('name') ?: Str::headline($slug)),
             'slug' => $slug,
-            'version' => '0.1.0',
+            'version' => '1.0.0',
             'author' => (string) ($this->option('author') ?: 'Me'),
             'description' => $parent !== '' ? 'A child theme of '.$source->name().'.' : 'A theme based on '.$source->name().'.',
             'parent' => $parent !== '' ? $source->slug : null,
@@ -64,7 +64,7 @@ class MakeThemeCommand extends QalamCommand
         }
 
         File::put($target.'/theme.json', json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)."\n");
-        File::put($target.'/CHANGELOG.md', "# Changelog\n\n## [0.1.0] - ".now()->toDateString()."\n\n### Added\n- First version.\n");
+        File::put($target.'/CHANGELOG.md', "# Changelog\n\n## [1.0.0] - ".now()->toDateString()."\n\n### Added\n- First version.\n");
         $themes->refresh();
 
         return $this->success(
