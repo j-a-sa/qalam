@@ -47,9 +47,6 @@ php artisan qalam:change-domain https://example.com
 - If `.env` sets `SESSION_DOMAIN`, update it; the tool warns when it does not match.
 - Redirect the old domain to the new one (cPanel **Redirects**) for search engines.
 - If you cached config for production, run `php artisan optimize` again.
-- If the site is connected to a Qalam Market account, the account keeps showing the old domain
-  until you disconnect and connect again from **Extensions → Connect to Qalam Market**. Updates
-  and the Market keep working either way.
 
 Uploads, media, settings (logo, favicon) and section images store relative paths and follow
 `APP_URL` automatically.
