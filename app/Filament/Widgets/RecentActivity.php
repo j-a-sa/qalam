@@ -16,6 +16,8 @@ class RecentActivity extends Widget
 {
     protected static ?int $sort = 5;
 
+    protected static bool $isLazy = false;
+
     protected int|string|array $columnSpan = ['default' => 'full', 'lg' => 2];
 
     protected string $view = 'admin.widgets.recent-activity';

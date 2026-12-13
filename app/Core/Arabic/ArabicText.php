@@ -46,7 +46,8 @@ final class ArabicText
 
     public static function slug(string $text, int $maxLength = 120): string
     {
-        $text = self::stripTashkeel($text);
+        $text = (string) preg_replace('#<(script|style)\b[^>]*>.*?</\1\s*>#is', ' ', $text);
+        $text = self::stripTashkeel(strip_tags($text));
         $text = strtr($text, self::DIGITS);
 
         if (! preg_match('/\p{Arabic}/u', $text)) {

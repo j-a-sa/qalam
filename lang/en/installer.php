@@ -76,5 +76,11 @@ return [
         'cron' => 'Once per minute:',
         'view_site' => 'View site',
         'go_admin' => 'Go to dashboard',
+        'lead_windows' => 'Your site is ready. Scheduled tasks need one more thing on this computer: keep this command running in a terminal, or add it to Task Scheduler.',
+        'cron_windows' => 'Runs the scheduled tasks every minute:',
+    ],
+    'menu' => [
+        'name' => 'Main menu',
+        'home' => 'Home',
     ],
 ];

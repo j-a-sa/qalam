@@ -122,6 +122,8 @@ class InstallCommand extends Command
             'datetime.timezone' => 'Asia/Riyadh',
         ]);
 
+        Installer::createDefaultMenu($input['default_locale']);
+
         app(InstallId::class)->get();
 
         (new EnvironmentWriter)->set(['QUEUE_CONNECTION' => 'database', 'APP_ENV' => 'production', 'APP_DEBUG' => false]);

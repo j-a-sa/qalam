@@ -185,6 +185,8 @@ class InstallerController extends Controller
             'datetime.timezone' => 'Asia/Riyadh',
         ]);
 
+        Installer::createDefaultMenu($data['default_locale']);
+
         $installId->get();
 
         $this->reach($request, self::STEP_SITE);

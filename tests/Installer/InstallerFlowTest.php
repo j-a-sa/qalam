@@ -108,7 +108,7 @@ it('installs end to end on a local domain without contacting any server', functi
         ->toContain('APP_DEBUG=false');
 
     $this->get('/install')->assertRedirect('/');
-    $this->get('/install/done')->assertOk()->assertSee('schedule:run');
+    $this->get('/install/done')->assertOk()->assertSee(PHP_OS_FAMILY === 'Windows' ? 'schedule:work' : 'schedule:run');
     Illuminate\Support\Facades\Http::assertNothingSent();
 });
 

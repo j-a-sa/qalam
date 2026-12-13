@@ -6,6 +6,11 @@
         <div style="padding:.75rem 1rem;border-radius:.5rem;background:rgba(217,119,6,.1);color:rgb(180,83,9)">{{ __('plugins.safe_mode_on') }}</div>
     @endif
 
+    <div wire:loading.flex wire:target="activate, deactivate, activateSelected, deactivateSelected, uninstall, uninstallSelected, rollback, updateFromMarket, installPackage" role="status" aria-live="polite" style="position:fixed;inset-inline:0;bottom:1.5rem;z-index:50;margin-inline:auto;width:max-content;max-width:calc(100vw - 2rem);align-items:center;gap:.6rem;padding:.75rem 1.1rem;border-radius:.75rem;background:rgb(15,23,42);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)">
+        <x-filament::loading-indicator style="width:1.25rem;height:1.25rem" />
+        <span>{{ __('plugins.working') }}</span>
+    </div>
+
     @if (\App\Filament\Clusters\MaintenanceTools::isSuperAdmin())
     <x-filament::section>
         <x-slot name="heading">{{ __('plugins.upload') }}</x-slot>
@@ -108,9 +113,9 @@
                         @if ($plugin['manageUrl'])
                             <x-filament::button tag="a" color="gray" :href="$plugin['manageUrl']">{{ __('plugins.manage') }}</x-filament::button>
                         @endif
-                        <x-filament::button color="warning" wire:click="deactivate('{{ $plugin['slug'] }}')">{{ __('plugins.deactivate') }}</x-filament::button>
+                        <x-filament::button color="warning" wire:click="deactivate('{{ $plugin['slug'] }}')" wire:loading.attr="disabled">{{ __('plugins.deactivate') }}</x-filament::button>
                     @else
-                        <x-filament::button wire:click="activate('{{ $plugin['slug'] }}')" :disabled="$plugin['requirements'] !== []">{{ $plugin['status'] === 'failed' ? __('plugins.retry') : __('plugins.activate') }}</x-filament::button>
+                        <x-filament::button wire:click="activate('{{ $plugin['slug'] }}')" wire:loading.attr="disabled" :disabled="$plugin['requirements'] !== []">{{ $plugin['status'] === 'failed' ? __('plugins.retry') : __('plugins.activate') }}</x-filament::button>
                         @unless ($plugin['core'])
                             <x-filament::button color="danger" wire:click="uninstall('{{ $plugin['slug'] }}')" wire:confirm="{{ __('plugins.confirm_uninstall') }}">{{ __('plugins.uninstall') }}</x-filament::button>
                         @endunless

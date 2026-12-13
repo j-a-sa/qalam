@@ -1,12 +1,17 @@
 @extends('installer.layout')
 
 @section('content')
+    @php($windows = PHP_OS_FAMILY === 'Windows')
     <h1>{{ __('installer.done.heading') }}</h1>
-    <p class="lead">{{ __('installer.done.lead') }}</p>
+    <p class="lead">{{ $windows ? __('installer.done.lead_windows') : __('installer.done.lead') }}</p>
 
     <div class="note">
-        <div>{{ __('installer.done.cron') }}</div>
-        <code class="ltr" style="display:block;margin-top:8px;word-break:break-all">* * * * * cd {{ base_path() }} && php artisan schedule:run >> /dev/null 2>&1</code>
+        <div>{{ $windows ? __('installer.done.cron_windows') : __('installer.done.cron') }}</div>
+        @if ($windows)
+            <code class="ltr" style="display:block;margin-top:8px;word-break:break-all">php "{{ base_path('artisan') }}" schedule:work</code>
+        @else
+            <code class="ltr" style="display:block;margin-top:8px;word-break:break-all">* * * * * cd {{ base_path() }} && php artisan schedule:run >> /dev/null 2>&1</code>
+        @endif
     </div>
 
     <div class="actions">

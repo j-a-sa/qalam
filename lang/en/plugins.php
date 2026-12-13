@@ -33,6 +33,7 @@ return [
     'updated' => 'Plugin :name updated.',
     'activate' => 'Turn on',
     'activated' => 'Plugin turned on.',
+    'working' => 'Applying the change. This can take up to a minute, so keep this page open.',
     'deactivate' => 'Turn off',
     'deactivated' => 'Plugin turned off.',
     'uninstall' => 'Delete',
