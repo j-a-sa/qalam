@@ -78,7 +78,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(fn () => view('admin.brand'))
             ->brandLogoHeight('34px')
             ->favicon(asset('brand/favicon.svg'))
-            ->viteTheme('resources/css/filament/admin/theme.css', 'qalam-admin')
+            ->when(self::adminThemeBuilt(), fn (Panel $panel) => $panel->viteTheme('resources/css/filament/admin/theme.css', 'qalam-admin'))
             ->font('IBM Plex Sans Arabic', provider: LocalFontProvider::class)
             ->defaultAvatarProvider(InitialsAvatar::class)
             ->colors([
@@ -176,5 +176,11 @@ class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
                 \App\Http\Middleware\BlockDemoPages::class,
             ], isPersistent: true);
+    }
+
+    /** True once `npm run build` has written the admin theme, or while the Vite dev server runs; until then the panel keeps Filament's own look instead of failing. */
+    public static function adminThemeBuilt(): bool
+    {
+        return is_file(public_path('qalam-admin/manifest.json')) || is_file(public_path('hot'));
     }
 }

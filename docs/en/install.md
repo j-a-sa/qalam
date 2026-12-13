@@ -107,7 +107,7 @@ Open http://localhost:8080/install and follow it, with database host `db`, datab
 For working on Qalam, plugins or themes:
 
 1. Install PHP 8.3+ with the extensions above, Composer and MySQL or MariaDB (Laravel Herd works well), or use Docker as below.
-2. Clone the repository and run `composer install`.
+2. Clone the repository, run `composer install`, then build the admin theme with `npm ci && npm run build` (needs Node.js).
 3. Serve the folder (Herd, or `php artisan serve`) and open the site: the installer starts.
 4. Add sample content with `php artisan db:seed --class=DemoContentSeeder`.
 
