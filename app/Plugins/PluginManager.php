@@ -929,6 +929,18 @@ class PluginManager
     {
         $this->records = null;
         app(PageCache::class)->flush();
+        $this->clearFilamentComponentCache();
         \App\Core\System\AutoOptimizer::afterResponse();
+    }
+
+    private function clearFilamentComponentCache(): void
+    {
+        try {
+            foreach (\Filament\Facades\Filament::getPanels() as $panel) {
+                $panel->clearCachedComponents();
+            }
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 }

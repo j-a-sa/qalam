@@ -79,6 +79,30 @@ it('deactivates a plugin and removes its hooks', function () {
     $this->get('/')->assertOk()->assertDontSee('Hello Qalam">', false)->assertDontSee('hello-qalam-banner', false);
 });
 
+it('clears Filament\'s cached admin pages when a plugin is turned on or off', function () {
+    $panel = Filament\Facades\Filament::getPanel('admin');
+    $cache = $panel->getComponentCachePath();
+    $root = app()->bootstrapPath('cache/filament');
+    $existed = is_dir($root);
+    File::ensureDirectoryExists(dirname($cache));
+
+    try {
+        File::put($cache, '<?php return [];');
+        $this->plugins->activate('hello-qalam');
+        expect(File::exists($cache))->toBeFalse();
+
+        File::put($cache, '<?php return [];');
+        $this->plugins->deactivate('hello-qalam');
+        expect(File::exists($cache))->toBeFalse();
+    } finally {
+        File::delete($cache);
+
+        if (! $existed) {
+            File::deleteDirectory($root);
+        }
+    }
+});
+
 it('uninstalls a plugin, rolling back its tables and settings', function () {
     $slug = PluginFixture::make('', [], [
         'database/migrations/2026_01_01_000000_create_fixture_items.php' => <<<'PHP'

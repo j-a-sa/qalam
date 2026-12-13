@@ -236,6 +236,16 @@ it('notes a plugin using something it did not declare, once a day, and never for
     expect(PluginPermissions::exceeded())->toBe([]);
 });
 
+it('does not flag a use the plugin declares now, even if an older version was flagged for it', function () {
+    $this->cleanup[] = base_path('plugins/perm-stale');
+    expect(Artisan::call('qalam:make:plugin', ['slug' => 'perm-stale', '--no-interaction' => true]))->toBe(0);
+    app(PluginManager::class)->forgetRecords();
+
+    app(\App\Core\Settings\Settings::class)->set(PluginPermissions::EXCEEDED, ['perm-stale' => ['db', 'cron', 'mail'], 'perm-gone' => ['db']]);
+
+    expect(PluginPermissions::exceeded())->toBe(['perm-stale' => ['mail']]);
+});
+
 it('ships every bundled plugin with a known list of permissions', function () {
     foreach (File::directories(base_path('plugins')) as $dir) {
         if (! is_file($dir.'/plugin.json') || basename($dir) === 'perm-probe') {

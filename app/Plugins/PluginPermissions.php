@@ -89,8 +89,19 @@ final class PluginPermissions
     public static function exceeded(): array
     {
         $all = app(Settings::class)->get(self::EXCEEDED, []);
+        $plugins = app(PluginManager::class);
+        $result = [];
 
-        return is_array($all) ? array_filter($all, 'is_array') : [];
+        foreach (is_array($all) ? $all : [] as $slug => $permissions) {
+            $manifest = is_array($permissions) ? $plugins->manifest((string) $slug) : null;
+            $left = $manifest === null ? [] : array_values(array_diff($permissions, self::declared($manifest)));
+
+            if ($left !== []) {
+                $result[$slug] = $left;
+            }
+        }
+
+        return $result;
     }
 
     /** Notes that a plugin used something it did not declare. */
