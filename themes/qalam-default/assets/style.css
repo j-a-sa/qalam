@@ -47,7 +47,8 @@ h1,h2,h3,h4{font-family:var(--q-font-heading,inherit);line-height:1.35;margin:0 
 .q-search-filters__form button{font:inherit;font-size:.9rem;padding:8px 18px;border-radius:999px;border:0;background:var(--q-primary,#0f3d3e);color:#fff;cursor:pointer}
 .q-card__excerpt--match mark{background:color-mix(in srgb,var(--q-accent,#F3A73A) 35%,transparent);color:inherit;border-radius:3px;padding:0 2px}
 
-.q-main{padding-block:48px 72px;min-height:60vh}
+.q-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.q-main{padding-block:48px 72px;min-height:60vh;flex:1 0 auto}
 .q-section-title{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:28px}
 .q-empty{color:var(--q-muted,#6b6b73);padding:40px 0;text-align:center}
 

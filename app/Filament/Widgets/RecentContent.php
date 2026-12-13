@@ -15,6 +15,8 @@ class RecentContent extends Widget
 {
     protected static ?int $sort = 3;
 
+    protected static bool $isLazy = false;
+
     protected int|string|array $columnSpan = ['default' => 'full', 'lg' => 3];
 
     protected string $view = 'admin.widgets.recent-content';

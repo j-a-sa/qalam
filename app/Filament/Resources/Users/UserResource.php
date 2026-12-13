@@ -14,6 +14,7 @@ use App\Plugins\Hooks;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
@@ -58,7 +59,7 @@ class UserResource extends Resource
                 ->maxLength(120),
             TextInput::make('slug')
                 ->label(__('admin.users.slug'))
-                ->helperText(__('admin.users.slug_help'))
+                ->helperText(fn () => new \Illuminate\Support\HtmlString(str_replace('@@path@@', '<bdi dir="ltr">/'.e(\App\Content\Permalinks::base('author')).'/'.e(__('admin.users.slug_segment')).'</bdi>', e(__('admin.users.slug_help', ['path' => '@@path@@'])))))
                 ->maxLength(120)
                 ->extraInputAttributes(['dir' => 'ltr']),
             \Filament\Forms\Components\Textarea::make('bio')
@@ -73,12 +74,12 @@ class UserResource extends Resource
                 ->maxLength(190)
                 ->unique(ignoreRecord: true)
                 ->extraInputAttributes(['dir' => 'ltr']),
-            Select::make('roles')
+            CheckboxList::make('roles')
                 ->label(__('admin.users.role'))
                 ->relationship('roles', 'name', modifyQueryUsing: fn (Builder $query) => DemoGuard::scopeAssignableRoles($query, auth()->user()))
                 ->getOptionLabelFromRecordUsing(fn (Role $record) => \App\Core\Users\Roles::label($record->name))
                 // Enforced again on save, so a forged payload cannot grant or drop the admin role in demo mode.
-                ->saveRelationshipsUsing(function (Select $component, ?User $record, $state) {
+                ->saveRelationshipsUsing(function (CheckboxList $component, ?User $record, $state) {
                     $before = $record?->roles()->pluck('name')->all() ?? [];
                     $component->state(DemoGuard::guardRoles(auth()->user(), $record, (array) $state));
                     $component->saveStateToRelationship();
@@ -87,10 +88,8 @@ class UserResource extends Resource
                         \App\Core\Users\Roles::announceChange($record, $before);
                     }
                 })
-                ->multiple()
                 ->required()
-                ->preload()
-                ->native(false),
+                ->columns(2),
             Select::make('locale')
                 ->label(__('admin.profile.locale'))
                 ->options(collect(config('qalam.locales'))->map(fn (array $locale) => $locale['name'])->all())

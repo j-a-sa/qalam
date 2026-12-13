@@ -82,6 +82,26 @@ class Installer
     }
 
     /** Switches on the core modules a new site starts with (security, cache, SMTP, SEO); used by the web and command-line installers. */
+    public static function createDefaultMenu(string $locale): void
+    {
+        if (\App\Models\Menu::query()->where('location', 'primary')->where('locale', $locale)->exists()) {
+            return;
+        }
+
+        $menu = \App\Models\Menu::query()->create([
+            'name' => trans('installer.menu.name', [], $locale),
+            'location' => 'primary',
+            'locale' => $locale,
+        ]);
+
+        $menu->items()->create([
+            'sort' => 0,
+            'type' => 'custom',
+            'label' => trans('installer.menu.home', [], $locale),
+            'url' => '/',
+        ]);
+    }
+
     public static function activateCoreModules(): void
     {
         $plugins = app(\App\Plugins\PluginManager::class);

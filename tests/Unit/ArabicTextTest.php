@@ -23,4 +23,6 @@ it('builds Arabic slugs', function (string $input, string $expected) {
     ['الإصدار ١: الجديد!', 'الإصدار-1-الجديد'],
     ['Hello World', 'hello-world'],
     ['  --قلم--  ', 'قلم'],
+    ['Test <script>alert(1)</script> post', 'test-post'],
+    ['مقال <b>مهم</b> جداً', 'مقال-مهم-جدا'],
 ]);

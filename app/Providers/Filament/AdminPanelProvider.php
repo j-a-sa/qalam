@@ -39,6 +39,19 @@ class AdminPanelProvider extends PanelProvider
     {
         // No-op unless the signed-in user is the demo administrator (QALAM_DEMO=true).
         DemoGuard::register();
+
+        \Illuminate\Support\Facades\Event::listen(\Filament\Resources\Events\RecordSaved::class, fn ($record, $data, $page) => self::refreshTabTitle($page));
+    }
+
+    public static function refreshTabTitle(\Filament\Resources\Pages\Page $page): void
+    {
+        $title = trim(strip_tags((string) $page->getTitle()));
+        $brand = trim(strip_tags((string) filament()->getBrandName()));
+        $text = implode(' - ', array_filter([$title, $brand], 'filled'));
+
+        if ($text !== '') {
+            $page->js('document.title = '.json_encode($text, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).';');
+        }
     }
 
     public function panel(Panel $panel): Panel
