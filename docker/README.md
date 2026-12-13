@@ -27,7 +27,7 @@ The image is built from the same release zip that cPanel sites download (`build/
    | Username | `qalam` |
    | Password | the `QALAM_DB_PASSWORD` you chose |
 
-The compose file uses `ghcr.io/imodyhk/qalam:latest`. Set `QALAM_TAG` in `docker/.env` to pin a version (for example `1.0.0`), or `QALAM_IMAGE=qalam` to use an image you built yourself.
+The compose file uses `ghcr.io/j-a-sa/qalam:latest`. Set `QALAM_TAG` in `docker/.env` to pin a version (for example `1.0.0`), or `QALAM_IMAGE=qalam` to use an image you built yourself.
 
 The site files live in the `qalam` volume and the database in the `db` volume, so both survive a container restart or recreate.
 
