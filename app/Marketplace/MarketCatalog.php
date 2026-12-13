@@ -121,12 +121,14 @@ class MarketCatalog
         ksort($maps);
         array_walk($maps, fn (array &$m) => ksort($m));
         $map = $maps[MarketSources::DEFAULT] ?? [];
+        $active = array_values(array_intersect($this->installer->active(), array_keys($map)));
+        sort($active);
 
         $entry = $this->resolve(
             self::UPDATES_KEY,
-            md5((string) json_encode($maps)),
-            function () use ($map, $maps) {
-                $result = $this->client->checkUpdates($map);
+            md5((string) json_encode([$maps, $active])),
+            function () use ($map, $maps, $active) {
+                $result = $this->client->checkUpdates($map, $active);
 
                 if (isset($result['error'])) {
                     return ['error' => (string) $result['error']];

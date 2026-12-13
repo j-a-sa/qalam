@@ -64,7 +64,7 @@ return [
     'in_progress' => 'Installation is in progress in another browser session.',
 
     'license' => [
-        'notice' => 'Qalam is free software under the GNU General Public License, version 2 or later. Update checks and Qalam Market send only the Qalam version, the installed plugins and themes with their versions, and an anonymous install code; the domain is sent only if you connect the site to Qalam Market.',
+        'notice' => 'Qalam is free software under the GNU General Public License, version 2 or later. Update checks and Qalam Market send only the Qalam version, the installed plugins and themes with their versions and which of them are switched on, and an anonymous install code; the domain is sent only if you connect the site to Qalam Market.',
         'link' => 'About the license',
         'url' => 'https://qalamcms.com/license',
     ],

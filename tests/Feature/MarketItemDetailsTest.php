@@ -113,3 +113,16 @@ it('sends the same anonymous site id from every install, local ones and the demo
         ->and(\App\Marketplace\MarketClient::siteHash())->toBe($hash)
         ->and(app(\App\Core\Settings\Settings::class)->get('site.install_id'))->toMatch('/^[0-9A-Z]{26}$/');
 });
+
+it('tells Qalam Market which installed items are switched on', function () {
+    Http::fake(['qalamcms.test/api/v1/market/updates' => Http::response(['updates' => [], 'deprecated' => [], 'withdrawn' => [], 'advisories' => []])]);
+
+    app(\App\Marketplace\MarketCatalog::class)->updates();
+
+    $theme = app(\App\Themes\ThemeManager::class)->active()->slug;
+
+    Http::assertSent(fn ($request) => str_ends_with($request->url(), '/updates')
+        && in_array($theme, (array) $request['active'], true)
+        && array_diff((array) $request['active'], array_keys((array) $request['installed'])) === []
+        && count((array) $request['active']) < count((array) $request['installed']));
+});

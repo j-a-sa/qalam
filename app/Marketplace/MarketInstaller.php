@@ -45,6 +45,14 @@ class MarketInstaller
         return ['plugin' => $plugins, 'theme' => $themes];
     }
 
+    public function active(): array
+    {
+        $theme = $this->themes->active();
+        $plugins = array_filter($this->plugins->activeSlugs(), fn (string $slug) => ! PluginManager::isCoreModule($slug));
+
+        return array_values(array_unique([...$plugins, $theme->slug, ...($theme->parent ? [$theme->parent->slug] : [])]));
+    }
+
     /** Installs or updates from $source, by default the source the installed copy came from (else Qalam Market). */
     public function install(string $slug, ?string $expectedType = null, ?string $source = null): array
     {
