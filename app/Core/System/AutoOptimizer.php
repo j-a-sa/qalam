@@ -17,7 +17,8 @@ use Throwable;
  * OPcache, so production sites run from compiled caches without anyone running Artisan. Each step is
  * undone by its own clear command if it fails, and a final check boots a fresh process from the new
  * caches: if that fails too, every cache made here is cleared again, leaving the site as it was.
- * Runs only in production (QALAM_AUTO_OPTIMIZE=false turns it off).
+ * Runs only in production and never under PHP's built-in development server (QALAM_AUTO_OPTIMIZE=false
+ * turns it off).
  */
 final class AutoOptimizer
 {
@@ -32,7 +33,19 @@ final class AutoOptimizer
 
     public static function enabled(): bool
     {
-        return (bool) config('qalam.auto_optimize') && app()->isProduction() && ! app()->runningUnitTests();
+        return (bool) config('qalam.auto_optimize') && app()->isProduction() && ! app()->runningUnitTests() && PHP_SAPI !== 'cli-server';
+    }
+
+    /** Gives the run after a web response its own time and keeps it going if the visitor leaves, so it is never cut off before its checks and rollback. */
+    public static function allowTime(int $seconds = 300): void
+    {
+        ignore_user_abort(true);
+
+        $limit = (int) ini_get('max_execution_time');
+
+        if ($limit > 0 && $limit < $seconds && function_exists('set_time_limit')) {
+            @set_time_limit($seconds);
+        }
     }
 
     /** Runs once after the current response (or at the end of the command), however many changes asked for it. */
@@ -45,6 +58,7 @@ final class AutoOptimizer
         self::$scheduled = true;
         app()->terminating(function () {
             self::$scheduled = false;
+            self::allowTime();
             self::run();
         });
     }

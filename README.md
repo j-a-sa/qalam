@@ -37,6 +37,7 @@ Qalam talks to `api.qalamcms.com` only for update checks and Qalam Market. Each 
 
 ```bash
 composer install
+npm ci && npm run build
 php artisan serve
 ```
 

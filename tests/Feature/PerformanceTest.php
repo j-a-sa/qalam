@@ -317,6 +317,26 @@ it('only optimizes automatically in production', function () {
     expect(\App\Core\System\AutoOptimizer::enabled())->toBeFalse();
 });
 
+it('gives the run after a response enough time and leaves an unlimited one alone', function () {
+    $original = ini_get('max_execution_time');
+
+    try {
+        ini_set('max_execution_time', '30');
+        \App\Core\System\AutoOptimizer::allowTime();
+        $raised = ini_get('max_execution_time');
+
+        ini_set('max_execution_time', '0');
+        \App\Core\System\AutoOptimizer::allowTime();
+        $unlimited = ini_get('max_execution_time');
+    } finally {
+        ini_set('max_execution_time', (string) $original);
+    }
+
+    expect($raised)->toBe('300')
+        ->and($unlimited)->toBe('0')
+        ->and(file_get_contents(app_path('Core/System/AutoOptimizer.php')))->toContain("PHP_SAPI !== 'cli-server'");
+});
+
 it('benchmarks the main pages and compares with an earlier version', function () {
     Post::factory()->published()->create(['slug' => 'bench']);
     $dir = storage_path(\App\Console\Commands\Qalam\BenchmarkCommand::DIRECTORY);

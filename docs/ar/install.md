@@ -107,7 +107,7 @@ docker compose -f docker/compose.yaml --env-file docker/.env up -d
 للعمل على قلم أو على الإضافات أو القوالب:
 
 1. ثبّت PHP 8.3+ مع الإضافات المذكورة أعلاه، وComposer، وMySQL أو MariaDB (يعمل Laravel Herd جيداً)، أو استخدم Docker كما في الأسفل.
-2. انسخ المستودع وشغّل `composer install`.
+2. انسخ المستودع وشغّل `composer install`، ثم ابنِ مظهر لوحة التحكم بالأمر `npm ci && npm run build` (يحتاج Node.js).
 3. قدّم المجلد (عبر Herd أو `php artisan serve`) وافتح الموقع: يبدأ المثبّت.
 4. أضف محتوى تجريبياً بالأمر `php artisan db:seed --class=DemoContentSeeder`.
 
