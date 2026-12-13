@@ -19,7 +19,7 @@ Qalam is free software under the GNU GPL, version 2 or later, like WordPress. Th
 
 ## What Qalam sends to our servers
 
-Qalam talks to `api.qalamcms.com` only for update checks and Qalam Market. Each call carries an anonymous site number (a hash of a random install id), the Qalam version and, for the Market, the installed plugins and themes with their versions. It never sends your content or anything about your visitors.
+Qalam talks to `api.qalamcms.com` only for update checks and Qalam Market. Each call carries an anonymous site number (a hash of a random install id), the Qalam version and, for the Market, the installed plugins and themes with their versions and which of them are switched on. It never sends your content or anything about your visitors.
 
 ## Documentation
 

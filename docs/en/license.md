@@ -42,6 +42,6 @@ Qalam is provided as is, without warranty of any kind, as the GPL states. You ar
 
 ## Privacy
 
-Update checks and Qalam Market send only the Qalam version, the installed plugins and themes with their versions, and an anonymous install code. The domain is sent only if you connect the site to a Qalam Market account.
+Update checks and Qalam Market send only the Qalam version, the installed plugins and themes with their versions and which of them are switched on, and an anonymous install code. The domain is sent only if you connect the site to a Qalam Market account.
 
 The current text of this page is at https://qalamcms.com/license.

@@ -54,14 +54,14 @@ class MarketClient
      *
      * @return array{updates: array, deprecated: array, withdrawn: array, advisories: array}|array{error: string}
      */
-    public function checkUpdates(array $installed): array
+    public function checkUpdates(array $installed, array $active = []): array
     {
         if ($installed === []) {
             return ['updates' => [], 'deprecated' => [], 'withdrawn' => [], 'advisories' => []];
         }
 
         try {
-            $response = $this->request(15)->post($this->url('updates'), array_filter(['installed' => $installed, 'site' => $this->base === null ? self::siteHash() : null]));
+            $response = $this->request(15)->post($this->url('updates'), array_filter(['installed' => $installed, 'active' => $this->base === null ? array_values($active) : null, 'site' => $this->base === null ? self::siteHash() : null]));
         } catch (Throwable) {
             return ['error' => 'unreachable'];
         }
