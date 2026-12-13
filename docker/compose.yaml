@@ -2,7 +2,7 @@ name: qalam
 
 services:
   qalam:
-    image: ${QALAM_IMAGE:-ghcr.io/imodyhk/qalam}:${QALAM_TAG:-latest}
+    image: ${QALAM_IMAGE:-ghcr.io/j-a-sa/qalam}:${QALAM_TAG:-latest}
     restart: unless-stopped
     ports:
       - "${QALAM_PORT:-8080}:80"
