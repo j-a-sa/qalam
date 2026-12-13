@@ -33,6 +33,9 @@ return [
             'label' => 'تحريك :label للأسفل',
         ],
     ],
+    'empty' => [
+        'heading' => 'لا توجد عناصر بعد',
+    ],
     'reordering' => [
         'position' => ':label، الموضع :position من :count.',
         'moved' => 'نُقل :label إلى الموضع :position من :count.',

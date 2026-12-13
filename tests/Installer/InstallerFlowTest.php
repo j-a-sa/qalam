@@ -127,6 +127,26 @@ it('reports a bad database connection without leaving the step', function () {
     expect(Installer::isInstalled())->toBeFalse();
 });
 
+it('explains a bad database name, names fields by their labels and requires the MySQL fields only for MySQL', function () {
+    $this->withSession(['installer.step' => 1])
+        ->post('/install/database', ['driver' => 'sqlite', 'database' => '../../evil'])
+        ->assertSessionHasErrors(['database' => __('installer.database.name_invalid')]);
+
+    $this->flushSession();
+    $this->withSession(['installer.step' => 1])
+        ->post('/install/database', ['driver' => 'mysql', 'host' => '127.0.0.1', 'port' => 3306, 'database' => 'qalam'])
+        ->assertSessionHasErrors(['username' => __('validation.required', ['attribute' => __('installer.database.username')])]);
+
+    $this->flushSession();
+    $mysql = $this->withSession(['installer.step' => 1])->get('/install/database')->getContent();
+    $this->flushSession();
+    $sqlite = $this->withSession(['installer.step' => 1, '_old_input' => ['driver' => 'sqlite']])->get('/install/database')->getContent();
+
+    expect(preg_match('/<input id="username"[^>]*\srequired/', $mysql))->toBe(1)
+        ->and(preg_match('/<input id="username"[^>]*\srequired/', $sqlite))->toBe(0)
+        ->and($this->get('/install')->getContent())->toContain('SQLite');
+});
+
 it('installs on a public domain with no registration, key or server call', function () {
     Illuminate\Support\Facades\Http::fake();
 

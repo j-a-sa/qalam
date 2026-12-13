@@ -101,6 +101,7 @@ class MaintenanceMode extends Page
                     ->description($automatic ? __('maintenance.auto_notice', ['reason' => $this->reasonLabel()]) : ($off ? __('maintenance.off_notice') : null))
                     ->schema([
                         Radio::make('mode')
+                            ->label(__('maintenance.fields.mode'))
                             ->hiddenLabel()
                             ->options(collect(Maintenance::MODES)->mapWithKeys(fn ($m) => [$m => __("maintenance.fields.modes.{$m}")])->all())
                             ->required(),

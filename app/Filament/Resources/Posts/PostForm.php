@@ -185,6 +185,7 @@ class PostForm
 
                 Section::make(__('content.fields.featured_image'))->schema([
                     Select::make('featured_media_id')
+                        ->label(__('content.fields.featured_image'))
                         ->hiddenLabel()
                         ->relationship('featuredMedia', 'original_name', fn (Builder $query) => $query->where('mime', 'like', 'image/%'))
                         ->getOptionLabelFromRecordUsing(fn (Media $record) => $record->altText() ?: $record->original_name)

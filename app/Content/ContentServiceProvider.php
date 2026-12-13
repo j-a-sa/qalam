@@ -78,6 +78,7 @@ class ContentServiceProvider extends ServiceProvider
     {
         return Section::make(__('fields.type'))->schema([
             Select::make('type')
+                ->label(__('fields.type'))
                 ->hiddenLabel()
                 ->options(fn () => ContentTypes::types()->map(fn ($t) => $t->name)->all())
                 ->default(fn () => ContentTypes::type(request()->query('type'))?->slug ?? ContentTypes::types()->keys()->first())

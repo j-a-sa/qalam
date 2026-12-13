@@ -30,6 +30,8 @@ return [
     'blocked_countries_invalid' => 'Use two-letter country codes, such as CN.',
     'blocking_self' => 'Not saved: these rules would block you. Remove your own address or country from the list.',
     'blocked_page' => 'This site is not available from your network.',
+    'blocked_request' => 'This request was blocked because it looks like an attack. If you typed something unusual, such as code, remove it and try again.',
+    'blocked_banned' => 'Your address is blocked for an hour after several suspicious requests.',
     'integrity' => 'Plugin and theme files',
     'integrity_help' => 'Records a fingerprint of every PHP file in your plugins and themes, and compares them each day. You are told about any file that changed, was added or removed. Plugin and theme updates (when their version number changes) are recorded automatically, and the first check takes the files as they are as the reference. Qalam\'s own files are checked on the Core files page.',
     'integrity_daily' => 'Check files every day and email me when something changed',
