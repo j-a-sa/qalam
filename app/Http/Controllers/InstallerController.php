@@ -76,6 +76,15 @@ class InstallerController extends Controller
             'database' => ['required', 'string', 'max:128', 'regex:/^[A-Za-z0-9_\-.]+$/'],
             'username' => ['exclude_unless:driver,mysql', 'required', 'string', 'max:128'],
             'password' => ['exclude_unless:driver,mysql', 'nullable', 'string', 'max:255'],
+        ], [
+            'database.regex' => __('installer.database.name_invalid'),
+        ], [
+            'driver' => __('installer.database.driver'),
+            'host' => __('installer.database.host'),
+            'port' => __('installer.database.port'),
+            'database' => __('installer.database.name'),
+            'username' => __('installer.database.username'),
+            'password' => __('installer.database.password'),
         ]);
 
         if ($data['driver'] === 'sqlite') {
@@ -128,6 +137,13 @@ class InstallerController extends Controller
             'admin_name' => ['required', 'string', 'max:120'],
             'admin_email' => ['required', 'email', 'max:190'],
             'admin_password' => ['required', 'confirmed', PasswordPolicy::install()],
+        ], [], [
+            'site_title' => __('installer.site.title'),
+            'site_url' => __('installer.site.url'),
+            'default_locale' => __('installer.site.default_locale'),
+            'admin_name' => __('installer.site.admin_name'),
+            'admin_email' => __('installer.site.admin_email'),
+            'admin_password' => __('installer.site.admin_password'),
         ]);
 
         $url = rtrim($data['site_url'], '/');

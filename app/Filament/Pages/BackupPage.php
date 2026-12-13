@@ -266,7 +266,7 @@ class BackupPage extends Page
                     Toggle::make('notify_failure')->label($t('notify_failure')),
                 ]),
                 Section::make($t('remote'))->description($t('remote_help'))->columns(3)->schema([
-                    Radio::make('remote')->hiddenLabel()->options(fn () => self::remoteOptions())->in(fn () => array_keys(self::remoteOptions()))->inline()->live()->columnSpanFull()
+                    Radio::make('remote')->label($t('remote'))->hiddenLabel()->options(fn () => self::remoteOptions())->in(fn () => array_keys(self::remoteOptions()))->inline()->live()->columnSpanFull()
                         ->helperText(function (Get $get) use ($extension) {
                             $settings = $extension($get) ? Backups::remotes()[(string) $get('remote')]['settings'] : null;
 

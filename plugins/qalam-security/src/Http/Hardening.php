@@ -27,9 +27,11 @@ class Hardening
         $signIn = $slug !== '' && ltrim($request->path(), '/') === $slug;
         $banned = $config['firewall_ban'] && $config['firewall'] === 'block' && ! Firewall::skipped($request) && ! $signIn && Firewall::banned($ip);
 
-        if ($banned || ($rule !== null && $config['firewall'] === 'block') || (! $request->is('payments/webhook/*') && Blocker::reason($request, $config) !== null)) {
+        $attack = $rule !== null && $config['firewall'] === 'block';
+
+        if ($banned || $attack || (! $request->is('payments/webhook/*') && Blocker::reason($request, $config) !== null)) {
             Traffic::record('blocked', $request, 403);
-            $message = e(__('qalam-security::messages.blocked_page'));
+            $message = e(__('qalam-security::messages.'.($banned ? 'blocked_banned' : ($attack ? 'blocked_request' : 'blocked_page'))));
 
             return response('<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>403</title><body style="font-family:system-ui;max-width:520px;margin:4rem auto;padding:0 1rem;text-align:center" dir="'.qalam_dir().'"><h1>403</h1><p>'.$message.'</p>', 403, ['Cache-Control' => 'no-store']);
         }

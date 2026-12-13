@@ -86,6 +86,7 @@ class TaxonomyResource extends Resource
             ]),
             Section::make($t('terms'))->schema([
                 Repeater::make('terms')
+                    ->label($t('terms'))
                     ->hiddenLabel()
                     ->relationship()
                     ->orderColumn('sort')

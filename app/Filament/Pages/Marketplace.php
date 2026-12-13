@@ -106,6 +106,7 @@ class Marketplace extends Page
             ->fillForm(fn () => ['sources' => array_map(fn (array $s) => ['name' => $s['name'], 'url' => $s['url'], 'public_key' => $s['public_key']], app(MarketSources::class)->extra())])
             ->schema([
                 Repeater::make('sources')
+                    ->label(__('market.sources.label'))
                     ->hiddenLabel()
                     ->defaultItems(0)
                     ->maxItems(MarketSources::MAX)

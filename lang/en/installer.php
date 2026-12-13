@@ -12,7 +12,7 @@ return [
         'heading' => 'Welcome to Qalam',
         'lead' => 'This wizard walks you through installing the CMS on your hosting.',
         'need_nothing' => 'Nothing to buy and nothing to register: Qalam is free.',
-        'need_db' => 'A MySQL or MariaDB database with its username and password (cPanel → MySQL Databases).',
+        'need_db' => 'A MySQL or MariaDB database with its username and password (cPanel → MySQL Databases). To try Qalam on your own computer, SQLite needs nothing.',
         'need_cron' => 'The ability to add one cron job after installation.',
     ],
 
@@ -38,6 +38,7 @@ return [
         'username' => 'Username',
         'password' => 'Password',
         'cpanel_hint' => 'On cPanel the name usually looks like: account_dbname',
+        'name_invalid' => 'Use only English letters, numbers, dots, dashes and underscores in the database name.',
         'sqlite_hint' => 'A file name only, without a path, e.g. qalam. The file is created in the database folder.',
         'submit' => 'Connect and create tables',
         'failed' => 'Could not connect to the database: :error',
