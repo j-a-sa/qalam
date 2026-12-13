@@ -1,10 +1,13 @@
 {
-    "name": "Qalam Default",
+    "name": {"ar": "قلم الافتراضي", "en": "Qalam Default"},
     "slug": "qalam-default",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requires": {"qalam": ">=1.0.0"},
     "author": "Jumaat Alamal",
-    "description": "Clean bilingual blog and pages theme for Qalam.",
+    "description": {
+        "ar": "قالب بسيط ثنائي اللغة للمدونات والصفحات في قلم.",
+        "en": "Clean bilingual blog and pages theme for Qalam."
+    },
     "parent": null,
     "supports": ["rtl", "ltr", "menus", "featured-image", "search", "pagination"],
     "credit_badge": "auto",

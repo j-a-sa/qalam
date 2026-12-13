@@ -281,6 +281,8 @@ it('renders the plugin and theme admin screens', function () {
     $admin = User::factory()->role('admin')->create();
 
     $this->actingAs($admin)->get('/admin/plugins')->assertOk()->assertSee('مرحباً قلم');
+    $this->actingAs($admin)->get('/admin/appearance/themes')->assertOk()->assertSee('قلم الافتراضي')->assertDontSee('Qalam Default');
+    $admin->forceFill(['locale' => 'en'])->save();
     $this->actingAs($admin)->get('/admin/appearance/themes')->assertOk()->assertSee('Qalam Default');
     $this->actingAs($admin)->get('/admin/plugins/settings?plugin=hello-qalam')->assertOk();
 });
