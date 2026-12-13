@@ -13,9 +13,11 @@ final class Theme
         public readonly ?Theme $parent = null,
     ) {}
 
-    public function name(): string
+    public function name(?string $locale = null): string
     {
-        return (string) ($this->manifest['name'] ?? $this->slug);
+        $name = $this->text('name', $locale);
+
+        return $name !== '' ? $name : $this->slug;
     }
 
     /** A manifest text that is either plain or per language ({"ar": ..., "en": ...}), in the admin's language. */
