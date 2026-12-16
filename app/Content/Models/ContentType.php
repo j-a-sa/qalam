@@ -27,6 +27,8 @@ class ContentType extends Model
 
     protected static function booted(): void
     {
+        static::saved(fn () => app(\App\Core\Cache\PageCache::class)->flush());
+        static::deleted(fn () => app(\App\Core\Cache\PageCache::class)->flush());
         static::saved(fn () => ContentTypes::forget());
         static::deleted(fn () => ContentTypes::forget());
     }
