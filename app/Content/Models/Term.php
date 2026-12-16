@@ -18,6 +18,8 @@ class Term extends Model
 
     protected static function booted(): void
     {
+        static::saved(fn () => app(\App\Core\Cache\PageCache::class)->flush());
+        static::deleted(fn () => app(\App\Core\Cache\PageCache::class)->flush());
         static::saving(function (Term $term) {
             $base = ArabicText::slug((string) ($term->slug ?: $term->name)) ?: 'term';
             $slug = $base;

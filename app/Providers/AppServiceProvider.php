@@ -365,7 +365,8 @@ class AppServiceProvider extends ServiceProvider
         FilamentTimezone::set(fn () => app(QalamDate::class)->settings()->timezone);
         // Evaluated per table, after the admin locale is set: the Arabic comma only in Arabic.
         Table::configureUsing(fn (Table $table) => $table->defaultDateDisplayFormat('j M Y')
-            ->defaultDateTimeDisplayFormat(app()->getLocale() === 'ar' ? 'j M Y، H:i' : 'j M Y, H:i'));
+            ->defaultDateTimeDisplayFormat(app()->getLocale() === 'ar' ? 'j M Y، H:i' : 'j M Y, H:i')
+            ->afterReordering(fn () => app(PageCache::class)->flush()));
     }
 
     private function configureMail(): void

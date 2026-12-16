@@ -22,6 +22,8 @@ final class PageCacheServer
 
     public const ALLOWED_QUERY = ['page'];
 
+    public const TRACKING_QUERY = ['fbclid', 'gclid', 'gbraid', 'wbraid', 'dclid', 'msclkid', 'ttclid', 'twclid', 'sccid', 'igshid', 'li_fat_id', 'mc_cid', 'mc_eid', '_ga', '_gl'];
+
     public static function directory(string $basePath): string
     {
         // Parallel test processes (TEST_TOKEN) each get their own folder; production never sets it.
@@ -32,7 +34,27 @@ final class PageCacheServer
 
     public static function key(string $host, string $uri): string
     {
-        return sha1(strtolower($host).'|'.$uri);
+        return sha1(strtolower($host).'|'.self::untrackedUri($uri));
+    }
+
+    public static function isTracking(string $name): bool
+    {
+        $name = strtolower($name);
+
+        return str_starts_with($name, 'utm_') || in_array($name, self::TRACKING_QUERY, true);
+    }
+
+    public static function untrackedUri(string $uri): string
+    {
+        $mark = strpos($uri, '?');
+
+        if ($mark === false) {
+            return $uri;
+        }
+
+        $kept = array_filter(explode('&', substr($uri, $mark + 1)), fn (string $pair) => $pair !== '' && ! self::isTracking(rawurldecode(explode('=', $pair, 2)[0])));
+
+        return substr($uri, 0, $mark).($kept === [] ? '' : '?'.implode('&', $kept));
     }
 
     public static function path(string $basePath, string $key): string
@@ -57,7 +79,7 @@ final class PageCacheServer
             return false;
         }
 
-        return array_diff(array_keys($query), self::ALLOWED_QUERY) === [];
+        return array_diff(array_filter(array_map('strval', array_keys($query)), fn (string $name) => ! self::isTracking($name)), self::ALLOWED_QUERY) === [];
     }
 
     /**

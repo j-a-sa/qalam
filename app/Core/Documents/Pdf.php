@@ -43,6 +43,7 @@ final class Pdf
             'autoLangToFont' => false,
             'useSubstitutions' => false,
             'showImageErrors' => false,
+            'whitelistStreamWrappers' => [],
             'img_dpi' => 150,
         ]);
     }
