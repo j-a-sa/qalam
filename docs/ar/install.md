@@ -13,7 +13,7 @@ order: 20
 
 ## المتطلبات
 
-- PHP ‏8.3 أو أحدث مع الإضافات: `pdo_mysql` و`mbstring` و`openssl` و`tokenizer` و`xml` و`ctype` و`json` و`fileinfo` و`curl` و`zip` و`intl`، و`gd` أو `imagick`
+- PHP ‏8.4 أو أحدث مع الإضافات: `pdo_mysql` و`mbstring` و`openssl` و`tokenizer` و`xml` و`ctype` و`json` و`fileinfo` و`curl` و`zip` و`intl`، و`gd` أو `imagick`
 - MySQL ‏5.7+ أو MariaDB ‏10.3+
 - مهمة Cron واحدة
 
@@ -24,7 +24,7 @@ order: 20
 
 ### ١. اختيار إصدار PHP
 
-من cPanel ← **Select PHP Version** (أو **MultiPHP Manager**) ← اختر **8.3** أو أحدث ← فعّل الإضافات المذكورة أعلاه (أغلبها مفعّل افتراضياً، وتأكد من `intl` و`zip` و`fileinfo`).
+من cPanel ← **Select PHP Version** (أو **MultiPHP Manager**) ← اختر **8.4** أو أحدث ← فعّل الإضافات المذكورة أعلاه (أغلبها مفعّل افتراضياً، وتأكد من `intl` و`zip` و`fileinfo`).
 
 ### ٢. إنشاء قاعدة البيانات
 
@@ -106,7 +106,7 @@ docker compose -f docker/compose.yaml --env-file docker/.env up -d
 
 للعمل على قلم أو على الإضافات أو القوالب:
 
-1. ثبّت PHP 8.3+ مع الإضافات المذكورة أعلاه، وComposer، وMySQL أو MariaDB (يعمل Laravel Herd جيداً)، أو استخدم Docker كما في الأسفل.
+1. ثبّت PHP 8.4+ مع الإضافات المذكورة أعلاه، وComposer، وMySQL أو MariaDB (يعمل Laravel Herd جيداً)، أو استخدم Docker كما في الأسفل.
 2. انسخ المستودع وشغّل `composer install`، ثم ابنِ مظهر لوحة التحكم بالأمر `npm ci && npm run build` (يحتاج Node.js).
 3. قدّم المجلد (عبر Herd أو `php artisan serve`) وافتح الموقع: يبدأ المثبّت.
 4. أضف محتوى تجريبياً بالأمر `php artisan db:seed --class=DemoContentSeeder`.

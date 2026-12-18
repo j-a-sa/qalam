@@ -4,7 +4,7 @@
     "description": "Qalam — Arabic-first CMS for shared hosting by Jumaat Alamal",
     "license": "GPL-2.0-or-later",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4.1",
         "ext-intl": "*",
         "ext-pdo": "*",
         "dedoc/scramble": "^0.13",

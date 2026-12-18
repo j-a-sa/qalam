@@ -13,7 +13,7 @@ Qalam runs the same way on shared hosting and in Docker: no Redis, Node, Supervi
 
 ## Requirements
 
-- PHP 8.3 or newer with: `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo`, `curl`, `zip`, `intl`, and `gd` or `imagick`
+- PHP 8.4 or newer with: `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo`, `curl`, `zip`, `intl`, and `gd` or `imagick`
 - MySQL 5.7+ or MariaDB 10.3+
 - One cron job
 
@@ -24,7 +24,7 @@ The installer checks all of these for you.
 
 ### 1. Choose the PHP version
 
-cPanel → **Select PHP Version** (or **MultiPHP Manager**) → choose **8.3** or newer → enable the extensions listed above (most are on by default; check `intl`, `zip`, `fileinfo`).
+cPanel → **Select PHP Version** (or **MultiPHP Manager**) → choose **8.4** or newer → enable the extensions listed above (most are on by default; check `intl`, `zip`, `fileinfo`).
 
 ### 2. Create the database
 
@@ -106,7 +106,7 @@ Open http://localhost:8080/install and follow it, with database host `db`, datab
 
 For working on Qalam, plugins or themes:
 
-1. Install PHP 8.3+ with the extensions above, Composer and MySQL or MariaDB (Laravel Herd works well), or use Docker as below.
+1. Install PHP 8.4+ with the extensions above, Composer and MySQL or MariaDB (Laravel Herd works well), or use Docker as below.
 2. Clone the repository, run `composer install`, then build the admin theme with `npm ci && npm run build` (needs Node.js).
 3. Serve the folder (Herd, or `php artisan serve`) and open the site: the installer starts.
 4. Add sample content with `php artisan db:seed --class=DemoContentSeeder`.
