@@ -22,6 +22,9 @@ final class PageCacheServer
 
     public const ALLOWED_QUERY = ['page'];
 
+    /** True once an expired copy was sent and this request goes on to render the page afresh: Laravel must not answer again. */
+    public static bool $refreshing = false;
+
     public const TRACKING_QUERY = ['fbclid', 'gclid', 'gbraid', 'wbraid', 'dclid', 'msclkid', 'ttclid', 'twclid', 'sccid', 'igshid', 'li_fat_id', 'mc_cid', 'mc_eid', '_ga', '_gl'];
 
     public static function directory(string $basePath): string
@@ -295,6 +298,7 @@ final class PageCacheServer
 
         function_exists('fastcgi_finish_request') ? fastcgi_finish_request() : litespeed_finish_request();
         ob_start(static fn () => '');
+        self::$refreshing = true;
 
         return false;
     }

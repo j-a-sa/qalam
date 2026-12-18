@@ -41,6 +41,7 @@ class Head
             '<meta name="twitter:card" content="'.(filled($seo['image'] ?? null) ? 'summary_large_image' : 'summary').'">',
             filled($seo['published_time'] ?? null) ? '<meta property="article:published_time" content="'.e($seo['published_time']).'">' : null,
             '<link rel="alternate" type="application/rss+xml" title="'.e($siteTitle).'" href="'.e(ViewData::link('/feed', $locale)).'">',
+            ($privacy = \App\Core\Content\PrivacyPage::url($locale)) !== null ? '<link rel="privacy-policy" href="'.e($privacy).'">' : null,
             $this->favicon(),
             $this->fonts($theme, $tokens),
             $this->variables($tokens),

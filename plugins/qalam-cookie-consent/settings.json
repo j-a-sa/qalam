@@ -2,7 +2,7 @@
     "fields": [
         {"key": "text_ar", "type": "textarea", "label": {"ar": "نص الشريط (عربي)", "en": "Banner text (Arabic)"}, "default": "نستخدم ملفات تعريف الارتباط لتشغيل الموقع، وبموافقتك نستخدمها أيضاً لتحليل الزيارات وتحسين الإعلانات. يمكنك تغيير اختيارك في أي وقت."},
         {"key": "text_en", "type": "textarea", "label": {"ar": "نص الشريط (إنجليزي)", "en": "Banner text (English)"}, "default": "We use cookies to run this site and, with your consent, to measure visits and improve ads. You can change your choice at any time."},
-        {"key": "privacy_url", "type": "text", "dir": "ltr", "label": {"ar": "رابط سياسة الخصوصية", "en": "Privacy policy link"}, "help": {"ar": "مثل ‎/privacy", "en": "Such as /privacy"}, "default": ""},
+        {"key": "privacy_url", "type": "text", "dir": "ltr", "label": {"ar": "رابط سياسة الخصوصية", "en": "Privacy policy link"}, "help": {"ar": "مثل ‎/privacy. اتركه فارغاً لاستخدام صفحة الخصوصية المختارة في الإعدادات ← الخصوصية.", "en": "Such as /privacy. Leave empty to use the privacy page chosen in Settings > Privacy."}, "default": ""},
         {"key": "layout", "type": "select", "label": {"ar": "الشكل", "en": "Layout"}, "options": {"bar": "شريط أسفل الصفحة / Bottom bar", "box": "مربع في الزاوية / Corner box"}, "default": "bar"},
         {"key": "analytics", "type": "toggle", "label": {"ar": "عرض خيار «الإحصاءات»", "en": "Offer the Analytics category"}, "default": true},
         {"key": "marketing", "type": "toggle", "label": {"ar": "عرض خيار «التسويق والإعلانات»", "en": "Offer the Marketing category"}, "default": true},

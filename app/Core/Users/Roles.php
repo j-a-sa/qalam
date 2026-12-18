@@ -11,7 +11,7 @@ use App\Plugins\Hooks;
 /** Names shown for roles: the built-in ones from the language files, custom ones as the admin typed them. */
 final class Roles
 {
-    public const BUILT_IN = ['admin', 'editor', 'author'];
+    public const BUILT_IN = ['admin', 'editor', 'author', 'contributor'];
 
     public const KEY = 'roles.labels';
 

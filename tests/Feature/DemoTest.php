@@ -374,6 +374,23 @@ it('leaves the live site untouched when the snapshot cannot be unpacked', functi
     File::deleteDirectory($root);
 });
 
+it('keeps the files visitors left untouched instead of writing them again', function () {
+    [$root, $snapshot, $database] = snapshotFixture();
+    touch($root.'/plugins/qalam-seo/plugin.json', 1_000_000_000);
+    File::put($root.'/themes/qalam-default/theme.json', 'changed by a visitor');
+
+    $snapshot->restore();
+
+    clearstatcache();
+    expect(File::get($root.'/plugins/qalam-seo/plugin.json'))->toBe('seo')
+        ->and(filemtime($root.'/plugins/qalam-seo/plugin.json'))->toBe(1_000_000_000)
+        ->and(File::get($root.'/themes/qalam-default/theme.json'))->toBe('original')
+        ->and($database->restored)->toBe(1)
+        ->and(is_dir($root.'/.demo-restore'))->toBeFalse();
+
+    File::deleteDirectory($root);
+});
+
 it('puts back a folder that an interrupted swap left aside', function () {
     [$root, $snapshot] = snapshotFixture();
 

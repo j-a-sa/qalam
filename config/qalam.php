@@ -2,7 +2,7 @@
 
 return [
 
-    'version' => '1.0.0-rc.3',
+    'version' => '1.0.0-rc.4',
 
     'force_installed' => env('QALAM_FORCE_INSTALLED'),
 
@@ -98,6 +98,10 @@ return [
             'access admin',
             'posts.view_any', 'posts.create', 'posts.edit_own', 'posts.publish_own', 'posts.delete_own',
             'media.upload',
+        ],
+        'contributor' => [
+            'access admin',
+            'posts.view_any', 'posts.create', 'posts.edit_own', 'posts.delete_own',
         ],
     ],
 

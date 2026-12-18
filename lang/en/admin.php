@@ -69,6 +69,7 @@ return [
         'admin' => 'Administrator',
         'editor' => 'Editor',
         'author' => 'Author',
+        'contributor' => 'Contributor',
     ],
 
     'users' => [

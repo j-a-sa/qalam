@@ -96,7 +96,7 @@ class Plugin extends BasePlugin
 
         return view('qalam-cookie-consent::banner', [
             'text' => (string) $this->setting('text_'.$locale),
-            'privacy' => self::safeLink($privacy),
+            'privacy' => $privacy !== '' ? self::safeLink($privacy) : \App\Core\Content\PrivacyPage::url(),
             'layout' => $this->setting('layout') === 'box' ? 'box' : 'bar',
             'categories' => $this->offered(),
             'known' => self::CATEGORIES,

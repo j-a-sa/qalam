@@ -11,6 +11,7 @@ use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -18,7 +19,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery
+class User extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, InteractsWithAppAuthentication, InteractsWithAppAuthenticationRecovery, Notifiable;
@@ -29,8 +30,17 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
 
     protected $fillable = ['name', 'email', 'password', 'locale', 'slug', 'bio'];
 
+    /** Set by the sign-up page only: every other account is created by someone trusted, so its email counts as verified. */
+    public bool $signingUp = false;
+
     protected static function booted(): void
     {
+        static::creating(function (User $user) {
+            if ($user->email_verified_at === null && ! $user->signingUp) {
+                $user->email_verified_at = now();
+            }
+        });
+
         static::saving(function (User $user) {
             if ($user->slug === null || $user->slug === '' || $user->isDirty('slug')) {
                 $base = \App\Core\Arabic\ArabicText::slug((string) ($user->slug ?: $user->name)) ?: 'author';

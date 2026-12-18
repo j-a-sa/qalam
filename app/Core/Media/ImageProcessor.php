@@ -171,7 +171,7 @@ class ImageProcessor
     {
         $sizes = [];
 
-        foreach (Hooks::applyTypedFilters('array', 'media.image.sizes', Media::SIZES, $media) as $name => $size) {
+        foreach (Hooks::applyTypedFilters('array', 'media.image.sizes', Media::sizes(), $media) as $name => $size) {
             $size = is_array($size) ? array_values($size) : [];
 
             if (! is_string($name) || ! preg_match('/^[a-z0-9_-]{1,40}$/', $name) || ! is_int($size[0] ?? null) || ! is_int($size[1] ?? null)) {
