@@ -11,6 +11,7 @@ use App\Api\Support\PostAccess;
 use App\Api\Support\Viewer;
 use App\Content\ContentTypes;
 use App\Core\Content\ContentRenderer;
+use App\Core\Content\DefaultCategory;
 use App\Core\Content\Translations;
 use App\Models\Post;
 use App\Models\User;
@@ -338,6 +339,8 @@ final class ContentController extends ApiController
             if ($categories !== null) {
                 $post->categories()->sync($categories);
             }
+
+            DefaultCategory::apply($post);
 
             if ($tags !== null) {
                 $post->tags()->sync($tags);

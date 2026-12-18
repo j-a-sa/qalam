@@ -9,6 +9,7 @@ use App\Core\Tools\Tools\ExportSite;
 use App\Core\Tools\Tools\ImportSite;
 use App\Core\Tools\Tools\RebuildMarketCatalog;
 use App\Core\Tools\Tools\RebuildSitemap;
+use App\Core\Tools\Tools\RegenerateImages;
 use App\Core\Tools\Tools\ReplaceUrl;
 use App\Core\Tools\Tools\RerenderContent;
 use App\Models\ActivityLog;
@@ -46,6 +47,7 @@ class ToolRunner
             'market_catalog' => RebuildMarketCatalog::class,
             'sitemap' => RebuildSitemap::class,
             'rerender' => RerenderContent::class,
+            'regenerate_images' => RegenerateImages::class,
             'replace_url' => ReplaceUrl::class,
             'site_export' => ExportSite::class,
             'site_import' => ImportSite::class,

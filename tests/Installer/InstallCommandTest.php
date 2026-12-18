@@ -53,6 +53,7 @@ it('installs Qalam without the browser and locks the installer', function () {
         ->and($admin->hasRole('admin'))->toBeTrue()
         ->and($admin->email_verified_at)->not->toBeNull()
         ->and(app(Settings::class)->get('general.site_title'))->toBe('متجر الورد')
+        ->and(app(Settings::class)->get('general.admin_email'))->toBe('owner@example.com')
         ->and(app(Settings::class)->get('legal.terms_version'))->toBeNull()
         ->and(file_get_contents($this->env))->toContain('APP_URL=http://localhost')->toContain('APP_DEBUG=false');
 

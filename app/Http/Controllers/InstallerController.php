@@ -182,6 +182,7 @@ class InstallerController extends Controller
         $settings->setMany([
             'general.site_title' => $data['site_title'],
             'general.default_locale' => $data['default_locale'],
+            'general.admin_email' => $email,
             'datetime.timezone' => 'Asia/Riyadh',
         ]);
 

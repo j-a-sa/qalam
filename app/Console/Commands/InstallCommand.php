@@ -119,6 +119,7 @@ class InstallCommand extends Command
         $settings->setMany([
             'general.site_title' => $input['site_title'],
             'general.default_locale' => $input['default_locale'],
+            'general.admin_email' => $input['admin_email'],
             'datetime.timezone' => 'Asia/Riyadh',
         ]);
 

@@ -81,7 +81,7 @@ class Tools extends Page
 
     public function runTool(string $tool, ?string $target = null): void
     {
-        if (! in_array($tool, ['clear_cache', 'market_catalog', 'sitemap', 'rerender'], true)) {
+        if (! in_array($tool, ['clear_cache', 'market_catalog', 'sitemap', 'rerender', 'regenerate_images'], true)) {
             return;
         }
 

@@ -312,3 +312,16 @@ it('implements tilde, caret and alternative version constraints', function (stri
     ['0.5.0-beta', '>=0.5.0', true],
     ['8.3.1-dev', '>=8.3', true],
 ]);
+
+it('compares pre-releases exactly when the constraint names one', function (string $version, string $constraint, bool $expected) {
+    expect(VersionConstraint::satisfies($version, $constraint))->toBe($expected);
+})->with([
+    ['1.0.0-rc.4', '>=1.0.0', true],
+    ['1.0.0-rc.3', '^1.0', true],
+    ['1.0.0-rc.4', '>=1.0.0-rc.4', true],
+    ['1.0.0-rc.3', '>=1.0.0-rc.4', false],
+    ['1.0.0-rc.10', '>=1.0.0-rc.4', true],
+    ['1.0.0', '>=1.0.0-rc.4', true],
+    ['1.0.1', '>=1.0.0-rc.4', true],
+    ['1.0.0-rc.3', '>=1.0.0-rc.4 <2.0', false],
+]);

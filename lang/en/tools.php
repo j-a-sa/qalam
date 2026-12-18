@@ -33,6 +33,13 @@ return [
         'confirm' => 'Re-render the stored HTML of all posts and pages?',
     ],
 
+    'regenerate_images' => [
+        'heading' => 'Regenerate image sizes',
+        'description' => 'Make the thumbnail, medium and large copies of every image again with the sizes in Settings, Media. Originals are kept; copies of sizes an image no longer needs are deleted.',
+        'button' => 'Regenerate image sizes',
+        'confirm' => 'Make the sizes of every image in the library again? Large libraries can take a few minutes.',
+    ],
+
     'replace' => [
         'heading' => 'Replace URL',
         'description' => 'Replace an old site address with a new one in post content, stored HTML, settings, menus, SEO redirects and media paths. Matches http and https, with or without www, and never touches other domains that merely start the same way. Run a dry run first to see what would change.',
@@ -59,6 +66,7 @@ return [
         'market_catalog' => 'Marketplace catalog',
         'sitemap' => 'Rebuild sitemap',
         'rerender' => 'Re-render content',
+        'regenerate_images' => 'Regenerate image sizes',
         'replace_url' => 'Replace URL',
         'site_export' => 'Export site',
         'site_import' => 'Import site',

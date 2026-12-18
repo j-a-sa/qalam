@@ -15,6 +15,31 @@ return [
         'code' => 'Custom code',
         'languages' => 'Languages',
         'users' => 'Sign-up',
+        'writing' => 'Writing',
+        'privacy' => 'Privacy',
+        'media' => 'Media',
+    ],
+
+    'media' => [
+        'help' => 'Each uploaded image gets these sizes, never larger than the original. New uploads use them right away; to apply them to images already in the library, run Regenerate image sizes in Tools.',
+        'thumbnail' => 'Thumbnail',
+        'medium' => 'Medium',
+        'large' => 'Large',
+        'width' => 'Maximum width',
+        'height' => 'Maximum height',
+        'crop' => 'Crop to exactly this size',
+    ],
+
+    'writing' => [
+        'default_category' => 'Default post category',
+        'default_category_help' => 'Given to a post saved without a category, when the category is in the post\'s language.',
+    ],
+
+    'privacy' => [
+        'page_id' => 'Privacy policy page',
+        'page_id_help' => 'Linked in every theme\'s footer, the sign-up page and the forms that collect personal data. Pick a published page.',
+        'link' => 'Privacy policy',
+        'signup_notice' => 'By creating an account you agree to the',
     ],
 
     'users' => [
@@ -31,6 +56,8 @@ return [
         'footer_text' => 'Footer text',
         'footer_text_help' => 'A short line themes show in the footer, such as a copyright notice or address.',
         'show_badge' => 'Show "Powered by Qalam"',
+        'admin_email' => 'Administration email',
+        'admin_email_help' => 'Gets the site\'s notices (security alerts, new comments, orders, bookings and messages) unless a feature has its own address. Leave empty to send them to every administrator.',
         'show_badge_help' => 'Shows the Qalam badge on the site and in the dashboard, and tells site scanners the site runs Qalam. Leaving it on helps Qalam grow.',
         'default_locale' => 'Default language',
         'logo' => 'Logo',
@@ -75,6 +102,10 @@ return [
         'related_posts_help' => 'How many to show (0 to 6): those sharing the most categories and tags first. 0 turns them off.',
         'posts_per_page' => 'Posts per page',
         'posts_per_page_help' => 'How many posts each page of the blog, a category, a tag or the search results shows (1 to 50).',
+        'feed_items' => 'Posts in the RSS feed',
+        'feed_content' => 'Each post in the feed shows',
+        'feed_excerpt' => 'A summary',
+        'feed_full' => 'The full text',
     ],
 
     'seo' => [

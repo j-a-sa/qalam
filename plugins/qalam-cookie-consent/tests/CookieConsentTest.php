@@ -139,3 +139,15 @@ it('sends Google Consent Mode v2 defaults and updates from the saved and new cho
     app(Settings::class)->set('plugin.qalam-cookie-consent', ['consent_mode' => false]);
     expect(app(PluginManager::class)->instance('qalam-cookie-consent')->bootstrap())->not->toContain('"consent","default"');
 });
+
+it('links the privacy page chosen in Settings when no link is set here', function () {
+    $page = \App\Models\Post::factory()->page()->published()->create(['slug' => 'privacy-policy']);
+
+    $this->get('/')->assertOk()->assertDontSee('/privacy-policy', false);
+
+    app(Settings::class)->set('privacy.page_id', $page->id);
+    $this->get('/')->assertOk()->assertSee('href="'.e(\App\Core\Content\PrivacyPage::url()).'">', false);
+
+    app(Settings::class)->set('plugin.qalam-cookie-consent', ['privacy_url' => '/our-policy']);
+    $this->get('/')->assertOk()->assertSee('href="/our-policy"', false);
+});

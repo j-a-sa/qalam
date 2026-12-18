@@ -18,6 +18,7 @@ Qalam is a content management system built on Laravel for sites in Arabic and En
 - Drafts, private posts, scheduled publishing and publishing rights split between "own posts" and "any post".
 - Revisions on every change with restore, autosave with restore or discard, trash with restore, and duplicating a post as a draft.
 - Text direction and language per post, excerpt, featured image, and tags created from the post form.
+- A default category for posts saved without one.
 - Per-post SEO title, description, share image and "hide from search engines".
 - Per-post code for the page head and the end of the body, for roles allowed to edit code.
 - Arabic letters in addresses, with an address generated from the title when left empty.
@@ -39,7 +40,7 @@ Qalam is a content management system built on Laravel for sites in Arabic and En
 
 - A media library with folders and subfolders, filters and bulk moving.
 - Alt text and captions in Arabic and English.
-- Thumbnail, medium and large sizes on upload, with an AVIF or WebP copy kept when it is smaller.
+- Thumbnail, medium and large sizes on upload, set in Settings > Media, with an AVIF or WebP copy kept when it is smaller, and a tool that remakes the sizes of existing images.
 - Responsive images with `srcset`, sizes, lazy loading and priority loading for the main image.
 - Upload checks by real file type, SVG cleaning, and a rule that stops scripts from running in the uploads folder.
 - Resizing of large originals, quality settings and bulk optimization of existing images (Image Optimizer).
@@ -89,6 +90,7 @@ Qalam is a content management system built on Laravel for sites in Arabic and En
 
 - Users with author pages, and Administrator, Editor, Author and Contributor roles.
 - Optional public sign-up: new accounts confirm their email and get the role you choose, never one that can run the site.
+- A site administration email for notices, a privacy policy page linked from the footer, sign-up, comment and cookie forms, and a Personal data tool that exports or erases what core and the plugins store about an email address.
 - A roles and permissions editor with detailed permissions.
 - Two-factor sign-in with an authenticator app, required per role if you choose.
 - Passkeys (fingerprint, face or security key) and one-time recovery codes.
@@ -112,6 +114,7 @@ Qalam is a content management system built on Laravel for sites in Arabic and En
 
 - Titles, descriptions, canonical links, Open Graph and Twitter cards on every page.
 - A sitemap with language alternates, and a generated `robots.txt`.
+- An RSS feed with the number of items you choose, as excerpts or full text.
 - Structured data (Schema) for the site, posts, pages, authors, the business and breadcrumbs (SEO).
 - A redirect manager (301, 302, 410) with CSV import and export in the Yoast, Rank Math and Redirection formats, and automatic redirects when a post's address changes (SEO).
 - A 404 monitor and verification codes for Google, Bing and Yandex (SEO).

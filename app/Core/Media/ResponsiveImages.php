@@ -224,7 +224,7 @@ final class ResponsiveImages
     {
         $width = (int) $image['width'];
         $height = (int) $image['height'];
-        $box = Media::SIZES[$size] ?? null;
+        $box = Media::sizes()[$size] ?? null;
 
         if ($box && $box[2]) {
             return [$box[0], $box[1]];
