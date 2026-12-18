@@ -10,6 +10,7 @@ use App\Core\Dates\DateSettings;
 use App\Core\Dates\QalamDate;
 use App\Core\Settings\Settings;
 use App\Core\System\ServerCapabilities;
+use App\Core\Users\Registration;
 use App\Filament\Actions\ChangeDomainAction;
 use App\Models\Post;
 use App\Support\Locales;
@@ -75,6 +76,10 @@ class SiteSettings extends Page
                 'posts_page_id' => null,
                 'related_posts' => 3,
                 'posts_per_page' => \App\Http\Controllers\FrontendController::PER_PAGE,
+            ],
+            'users' => [
+                'registration' => false,
+                'default_role' => Registration::DEFAULT_ROLE,
             ],
             'seo' => [
                 'meta_description' => null,
@@ -280,6 +285,16 @@ class SiteSettings extends Page
                         Toggle::make('seo.allow_indexing')->label(__('settings.seo.allow_indexing')),
                     ]),
 
+                    Tab::make(__('settings.tabs.users'))->icon('heroicon-o-user-plus')->schema([
+                        Toggle::make('users.registration')->label(__('settings.users.registration'))->helperText(__('settings.users.registration_help'))->live(),
+                        Select::make('users.default_role')->label(__('settings.users.default_role'))->helperText(__('settings.users.default_role_help'))
+                            ->options(fn () => Registration::roles())->required()->native(false)
+                            ->visible(fn (Get $get) => (bool) $get('users.registration')),
+                        TextEntry::make('users_link')->label(__('settings.users.link'))
+                            ->state(fn () => filament()->getRegistrationUrl())->url(fn () => filament()->getRegistrationUrl(), shouldOpenInNewTab: true)
+                            ->visible(fn (Get $get) => (bool) $get('users.registration')),
+                    ]),
+
                     Tab::make(__('settings.tabs.mail'))->key(self::MAIL_TAB, isInheritable: false)->icon('heroicon-o-envelope')->columns(2)->schema([
                         Select::make('mail.mailer')
                             ->label(__('settings.mail.mailer'))
@@ -333,6 +348,10 @@ class SiteSettings extends Page
             foreach (array_keys($defaults) as $key) {
                 $values["{$group}.{$key}"] = $state[$group][$key] ?? null;
             }
+        }
+
+        if (! array_key_exists((string) $values['users.default_role'], Registration::roles())) {
+            $values['users.default_role'] = Registration::DEFAULT_ROLE;
         }
 
         if (filled($state['mail']['password'] ?? null)) {

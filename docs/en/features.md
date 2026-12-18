@@ -87,7 +87,8 @@ Qalam is a content management system built on Laravel for sites in Arabic and En
 
 ## Users and security
 
-- Users with author pages, and Administrator, Editor and Author roles.
+- Users with author pages, and Administrator, Editor, Author and Contributor roles.
+- Optional public sign-up: new accounts confirm their email and get the role you choose, never one that can run the site.
 - A roles and permissions editor with detailed permissions.
 - Two-factor sign-in with an authenticator app, required per role if you choose.
 - Passkeys (fingerprint, face or security key) and one-time recovery codes.

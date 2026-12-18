@@ -2,6 +2,27 @@
 
 All notable changes to Qalam are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Qalam uses [Semantic Versioning](https://semver.org/) as described in `docs/en/versioning.md`.
 
+## [1.0.0-rc.4] - 2026-12-18
+
+### Added
+
+- Public sign-up: Settings > Sign-up lets anyone create an account from the sign-in page. New accounts get the role you choose and confirm their email before they get in. Roles that can manage users, settings, plugins, themes or updates are never offered.
+- A Contributor role that writes and edits its own drafts but cannot publish or upload. It is the default role for new sign-ups.
+
+### Changed
+
+- Accounts made by an administrator, the installer, the command line, the API or an import count as verified.
+- The page cache ignores campaign parameters such as `utm_*`, `fbclid` and `gclid`, and empties itself after any reorder and after terms, taxonomies, content types or field groups change.
+
+### Fixed
+
+- The demo restore links files that visitors left unchanged instead of writing them again. A host that refused to rewrite one unchanged file had stopped every nightly reset and ready-made site switch.
+- Refreshing an expired cached page no longer logs "headers already sent", and the request's closing tasks run.
+
+### Security
+
+- PDF documents can no longer load files from URLs or stream wrappers.
+
 ## [1.0.0-rc.3] - 2026-12-13
 
 ### Added

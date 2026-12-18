@@ -14,6 +14,15 @@ return [
         'mail' => 'Mail',
         'code' => 'Custom code',
         'languages' => 'Languages',
+        'users' => 'Sign-up',
+    ],
+
+    'users' => [
+        'registration' => 'Anyone can create an account',
+        'registration_help' => 'Adds "Create an account" to the sign-in page. New users must confirm their email before they get in, so check the Mail tab works first.',
+        'default_role' => 'Role for new accounts',
+        'default_role_help' => 'Contributors write drafts that an editor publishes. Roles that can manage users, settings, plugins, themes or updates are never offered.',
+        'link' => 'Sign-up page',
     ],
 
     'general' => [

@@ -62,7 +62,9 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(\App\Filament\Auth\Login::class)
+            ->registration(\App\Filament\Auth\Register::class)
+            ->emailVerification()
             ->passwordReset(...(config('qalam.demo.enabled') ? [null, null] : []))
             ->profile(EditProfile::class, isSimple: false)
             // One-click language switch in the user menu (same users.locale the Profile page edits).
