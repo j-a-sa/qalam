@@ -76,7 +76,7 @@ return [
     ],
 
     'requirements' => [
-        'php' => '8.3.0',
+        'php' => '8.4.1',
         'extensions' => ['pdo', 'pdo_mysql', 'mbstring', 'openssl', 'tokenizer', 'xml', 'ctype', 'json', 'fileinfo', 'curl', 'zip', 'intl'],
         'image_extensions' => ['gd', 'imagick'],
         'writable' => ['storage', 'storage/app', 'storage/framework', 'storage/logs', 'bootstrap/cache', 'public/uploads', 'public/themes', 'plugins', 'themes'],

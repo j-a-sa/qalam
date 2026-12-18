@@ -3370,6 +3370,22 @@ Hooks::filter('post.url', function (string $url, Post $post) {
 });
 ```
 
+## `privacy`
+
+### `privacy.personal_data`
+
+- Type: filter
+- Since: 1.0.0
+- Value: `array $sources`
+
+Records that hold personal data, for Tools > Personal data: key => [label, model, email or query, export columns, erase (delete, keep or column => value), reason].
+
+```php
+Hooks::filter('privacy.personal_data', function (array $sources) {
+    return $sources;
+});
+```
+
 ## `qalam`
 
 ### `qalam.booted`

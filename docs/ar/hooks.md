@@ -3370,6 +3370,22 @@ Hooks::filter('post.url', function (string $url, Post $post) {
 });
 ```
 
+## `privacy`
+
+### `privacy.personal_data`
+
+- النوع: فلتر
+- منذ: 1.0.0
+- القيمة: `array $sources`
+
+السجلات التي تحفظ بيانات شخصية لأداة «البيانات الشخصية»: المفتاح => [الاسم، النموذج، عمود البريد أو الاستعلام، أعمدة التصدير، المسح (حذف أو إبقاء أو العمود => القيمة)، السبب].
+
+```php
+Hooks::filter('privacy.personal_data', function (array $sources) {
+    return $sources;
+});
+```
+
 ## `qalam`
 
 ### `qalam.booted`

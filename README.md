@@ -2,7 +2,7 @@
 
 Arabic-first CMS for shared hosting (cPanel), by [Jumaat Alamal](https://j-a.sa) · [qalamcms.com](https://qalamcms.com).
 
-Laravel 13 · Filament 5 · Twig (sandboxed themes) · PHP 8.3+ · MySQL / MariaDB.
+Laravel 13 · Filament 5 · Twig (sandboxed themes) · PHP 8.4+ · MySQL / MariaDB.
 
 Qalam is free software under the GNU GPL, version 2 or later, like WordPress. There is no license key, no registration and no activation: install it on any domain, or on your own computer, and every feature works. A small "Powered by Qalam" badge is on by default and can be turned off in Settings.
 
