@@ -2,11 +2,12 @@
 
 All notable changes to Qalam are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Qalam uses [Semantic Versioning](https://semver.org/) as described in `docs/en/versioning.md`.
 
-## [Unreleased]
+## [1.0.0-rc.5] - 2026-12-19
 
 ### Fixed
 
-- The installer, site health and the documentation now ask for PHP 8.4 or newer. Qalam's bundled libraries need PHP 8.4.1, so a host on PHP 8.3 passed the installer check and then failed to start.
+- The stated PHP requirement is now 8.4.1 in the installer check, Site Health, `composer.json` and the documentation. They said 8.3, but Qalam's bundled libraries need 8.4.1 and stop on anything older.
+- New plugins made from the template ask for PHP 8.4, and the hooks reference lists the `privacy.personal_data` filter.
 
 ## [1.0.0-rc.4] - 2026-12-18
 

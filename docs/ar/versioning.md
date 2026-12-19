@@ -71,7 +71,7 @@ public function boot(): void
 تضبط كل إضافة وكل قالب الحقل `requires.qalam`:
 
 ```json
-"requires": { "php": ">=8.3", "qalam": ">=1.0.0" }
+"requires": { "php": ">=8.4", "qalam": ">=1.0.0" }
 ```
 
 - اجعل الحد الأدنى **أقدم إصدار من قلم اختبرت عليه**.

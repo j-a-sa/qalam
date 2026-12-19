@@ -52,7 +52,7 @@ plugins/my-plugin/
     "namespace": "MyPlugin\\",
     "permissions": ["db", "admin-pages"],
     "requires": {
-        "php": ">=8.3",
+        "php": ">=8.4",
         "qalam": ">=1.0.0",
         "plugins": []
     }
