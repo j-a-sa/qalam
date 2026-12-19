@@ -64,6 +64,12 @@
             <p class="qt-muted">{{ __('tools.rerender.description') }}</p>
             <x-filament::button size="sm" wire:click="runTool('rerender')" wire:confirm="{{ __('tools.rerender.confirm') }}" :disabled="in_array('rerender', $busy, true)">{{ __('tools.rerender.button') }}</x-filament::button>
         </x-filament::section>
+
+        <x-filament::section>
+            <x-slot name="heading">{{ __('tools.regenerate_images.heading') }}</x-slot>
+            <p class="qt-muted">{{ __('tools.regenerate_images.description') }}</p>
+            <x-filament::button size="sm" wire:click="runTool('regenerate_images')" wire:confirm="{{ __('tools.regenerate_images.confirm') }}" :disabled="in_array('regenerate_images', $busy, true)">{{ __('tools.regenerate_images.button') }}</x-filament::button>
+        </x-filament::section>
     </div>
 
     <x-filament::section>

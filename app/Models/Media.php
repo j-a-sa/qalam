@@ -18,6 +18,25 @@ class Media extends Model
 
     protected $table = 'media';
 
+    /**
+     * The sizes made for each uploaded image: Settings, Media can change the width, height and (for the
+     * thumbnail) cropping of each, within 16 to 10000 pixels.
+     *
+     * @return array<string, array{0: int, 1: int, 2: bool}>
+     */
+    public static function sizes(): array
+    {
+        $settings = (array) rescue(fn () => app(\App\Core\Settings\Settings::class)->group('media'), [], false);
+        $sizes = [];
+
+        foreach (self::SIZES as $name => [$width, $height, $crop]) {
+            $pick = fn (string $key, int $default): int => is_numeric($settings[$name.'_'.$key] ?? null) ? min(10000, max(16, (int) $settings[$name.'_'.$key])) : $default;
+            $sizes[$name] = [$pick('width', $width), $pick('height', $height), $name === 'thumbnail' ? (bool) ($settings['thumbnail_crop'] ?? $crop) : $crop];
+        }
+
+        return $sizes;
+    }
+
     /** "  منتجات // أحذية " -> "منتجات/أحذية"; empty means no folder. */
     public static function folderName(?string $folder): ?string
     {

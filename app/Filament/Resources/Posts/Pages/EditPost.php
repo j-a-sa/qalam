@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Posts\Pages;
 
+use App\Core\Content\DefaultCategory;
 use App\Filament\Resources\Concerns\AutosavesPosts;
 use App\Filament\Resources\Posts\PostResource;
 use App\Filament\Resources\Posts\PostTable;
@@ -14,7 +15,9 @@ use Filament\Resources\Pages\EditRecord;
 
 class EditPost extends EditRecord
 {
-    use AutosavesPosts;
+    use AutosavesPosts {
+        afterSave as clearAutosave;
+    }
 
     protected static string $resource = PostResource::class;
 
@@ -28,5 +31,11 @@ class EditPost extends EditRecord
         unset($data['type'], $data['author_id']);
 
         return $data;
+    }
+
+    protected function afterSave(): void
+    {
+        $this->clearAutosave();
+        DefaultCategory::apply($this->getRecord());
     }
 }

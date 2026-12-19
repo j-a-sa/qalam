@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Core\Security;
 
+use App\Core\Settings\AdminEmail;
 use App\Core\Settings\Settings;
-use App\Models\User;
 
 /** The site's security options, kept in one setting and read with defaults filled in. */
 final class SecurityConfig
@@ -56,16 +56,10 @@ final class SecurityConfig
         app(Settings::class)->set(self::KEY, self::normalize(array_replace(self::get(), array_intersect_key($values, self::defaults()))));
     }
 
-    /** Who gets security emails: the address set on the security page, or every administrator. */
+    /** Who gets security emails: the address set on the security page, then the site's admin email, then every administrator. */
     public static function recipients(): array
     {
-        $email = (string) self::get('notify_email');
-
-        if ($email !== '') {
-            return [$email];
-        }
-
-        return User::role('admin')->pluck('email')->filter(fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL))->values()->all();
+        return AdminEmail::recipients((string) self::get('notify_email'));
     }
 
     private static function normalize(array $config): array

@@ -3,8 +3,8 @@
 use App\Models\User;
 use Spatie\Permission\Models\Role;
 
-it('seeds the three core roles with permissions', function () {
-    expect(Role::query()->pluck('name')->sort()->values()->all())->toBe(['admin', 'author', 'editor']);
+it('seeds the four core roles with permissions', function () {
+    expect(Role::query()->pluck('name')->sort()->values()->all())->toBe(['admin', 'author', 'contributor', 'editor']);
 
     $author = User::factory()->role('author')->create();
     $editor = User::factory()->role('editor')->create();

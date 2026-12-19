@@ -21,4 +21,13 @@ require __DIR__.'/../vendor/autoload.php';
 /** @var Application $app */
 $app = require_once __DIR__.'/../bootstrap/app.php';
 
-$app->handleRequest(Request::capture());
+$request = Request::capture();
+
+if (PageCacheServer::$refreshing) {
+    $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
+    $kernel->terminate($request, $kernel->handle($request));
+
+    return;
+}
+
+$app->handleRequest($request);

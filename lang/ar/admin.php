@@ -69,6 +69,7 @@ return [
         'admin' => 'مدير',
         'editor' => 'محرر',
         'author' => 'كاتب',
+        'contributor' => 'مساهم',
     ],
 
     'users' => [

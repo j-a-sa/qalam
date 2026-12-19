@@ -178,7 +178,7 @@ class DemoSnapshot
                 $target = $staging.'/'.$name;
                 File::ensureDirectoryExists(dirname($target));
 
-                if (file_put_contents($target, $zip->getFromIndex($i)) === false) {
+                if (! $this->linkUnchanged($zip, $i, $name, $target) && file_put_contents($target, $zip->getFromIndex($i)) === false) {
                     throw new RuntimeException('Could not unpack '.$name.' from the demo snapshot.');
                 }
 
@@ -199,6 +199,27 @@ class DemoSnapshot
         }
 
         return $staging;
+    }
+
+    /**
+     * A file visitors left untouched is hard-linked from the live folder instead of written again: most
+     * of a restore is then links, not writes, and a host that refuses to write some file (a malware
+     * scanner's false alarm) no longer stops the restore as long as that file is unchanged.
+     */
+    private function linkUnchanged(ZipArchive $zip, int $index, string $name, string $target): bool
+    {
+        $live = $this->path($name);
+        $stat = $zip->statIndex($index);
+
+        if ($stat === false || ! is_file($live) || is_link($live) || filesize($live) !== $stat['size']) {
+            return false;
+        }
+
+        if (hash_file('crc32b', $live) !== sprintf('%08x', $stat['crc'] & 0xFFFFFFFF)) {
+            return false;
+        }
+
+        return @link($live, $target);
     }
 
     /** Swaps each live folder for its staged copy with renames, then removes the old copies. */

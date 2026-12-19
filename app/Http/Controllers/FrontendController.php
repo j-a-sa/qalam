@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Content\Permalinks;
 use App\Core\Cache\PageCache;
 use App\Core\Content\CustomCode;
+use App\Core\Content\Feed;
 use App\Core\Settings\Settings;
 use App\Core\Settings\SiteIdentity;
 use App\Models\Category;
@@ -89,13 +90,14 @@ class FrontendController extends Controller
             ->select(array_map(fn (string $c) => 'posts.'.$c, Post::LISTING_COLUMNS))
             ->with(['author', 'categories'])
             ->latest('published_at')
-            ->limit(20))
+            ->limit(Feed::items()))
             ->get();
+        $full = Feed::fullText();
 
         $identity = SiteIdentity::get();
         $title = $identity['title'];
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n"
-            .'<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>'
+            .'<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>'
             .'<title>'.e($title).'</title>'
             .'<link>'.e(ViewData::link('/')).'</link>'
             .'<description>'.e($identity['description'] !== '' ? $identity['description'] : $identity['tagline']).'</description>'
@@ -110,7 +112,9 @@ class FrontendController extends Controller
                 .'<pubDate>'.$post->published_at->toRssString().'</pubDate>'
                 .($post->author ? '<dc:creator>'.e($post->author->name).'</dc:creator>' : '')
                 .$post->categories->map(fn (Category $c) => '<category>'.e($c->name).'</category>')->implode('')
-                .'<description>'.e($summary).'</description></item>';
+                .'<description>'.e($summary).'</description>'
+                .($full ? '<content:encoded><![CDATA['.str_replace(']]>', ']]]]><![CDATA[>', (string) Hooks::applyTypedFilters('string|Stringable', 'post.content', (string) $post->content_html, $post)).']]></content:encoded>' : '')
+                .'</item>';
         }
 
         return $xml.'</channel></rss>';

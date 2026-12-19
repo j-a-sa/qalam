@@ -132,6 +132,7 @@ class AppServiceProvider extends ServiceProvider
             return $path;
         }));
         $this->configureMail();
+        Hooks::filter('theme.footer', fn (string $html) => $html.\App\Core\Content\PrivacyPage::footerLink(), 80);
         Hooks::filter('theme.body_end', fn (string $html) => $html.Dock::script(), 1000);
         Hooks::filter('theme.body_end', fn (string $html) => $html.\App\Themes\ThemePreview::bar(), 1001);
         Hooks::filter('theme.html', fn ($html) => \App\Themes\ThemeAssets::inject((string) $html), 1);

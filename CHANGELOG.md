@@ -2,6 +2,35 @@
 
 All notable changes to Qalam are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Qalam uses [Semantic Versioning](https://semver.org/) as described in `docs/en/versioning.md`.
 
+## [1.0.0-rc.4] - 2026-12-18
+
+### Added
+
+- Public sign-up: Settings > Sign-up lets anyone create an account from the sign-in page. New accounts get the role you choose and confirm their email before they get in. Roles that can manage users, settings, plugins, themes or updates are never offered.
+- A Contributor role that writes and edits its own drafts but cannot publish or upload. It is the default role for new sign-ups.
+- Settings > General has a site administration email. Security notices and plugin alerts go there when they have no address of their own; the installer fills it in, and existing sites get the oldest administrator's address.
+- Settings > Privacy picks the privacy policy page. Every theme links it in the footer and in the page head, and the sign-up form, comment form and cookie banner link it too.
+- Settings > Writing picks a default category for posts saved without one, from the dashboard or the API.
+- Settings > Reading sets how many items the RSS feed lists and whether it carries the excerpt or the full text.
+- Settings > Media sets the thumbnail, medium and large image sizes, and Tools > Regenerate image sizes remakes them for images already in the library.
+- Tools > Personal data exports what the site stores about an email address as a JSON file, or erases it. Core and plugins describe their records through the `privacy.personal_data` filter; records kept for legal reasons, such as orders, are listed with the reason.
+
+### Changed
+
+- Accounts made by an administrator, the installer, the command line, the API or an import count as verified.
+- A plugin or theme that requires a pre-release, such as `>=1.0.0-rc.4`, is refused on earlier pre-releases. A constraint without a pre-release still accepts them.
+- Qalam Cookie Consent 1.0.1 links the privacy page from Settings when its own privacy link is empty.
+- The page cache ignores campaign parameters such as `utm_*`, `fbclid` and `gclid`, and empties itself after any reorder and after terms, taxonomies, content types or field groups change.
+
+### Fixed
+
+- The demo restore links files that visitors left unchanged instead of writing them again. A host that refused to rewrite one unchanged file had stopped every nightly reset and ready-made site switch.
+- Refreshing an expired cached page no longer logs "headers already sent", and the request's closing tasks run.
+
+### Security
+
+- PDF documents can no longer load files from URLs or stream wrappers.
+
 ## [1.0.0-rc.3] - 2026-12-13
 
 ### Added

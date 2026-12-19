@@ -6,11 +6,16 @@ namespace App\Filament\Pages;
 
 use App\Core\Ai\Connection;
 use App\Core\Content\CustomCode;
+use App\Core\Content\DefaultCategory;
+use App\Core\Content\Feed;
 use App\Core\Dates\DateSettings;
 use App\Core\Dates\QalamDate;
 use App\Core\Settings\Settings;
 use App\Core\System\ServerCapabilities;
+use App\Core\Users\Registration;
 use App\Filament\Actions\ChangeDomainAction;
+use App\Models\Category;
+use App\Models\Media;
 use App\Models\Post;
 use App\Support\Locales;
 use BackedEnum;
@@ -59,6 +64,22 @@ class SiteSettings extends Page
                 'favicon' => null,
                 'footer_text' => null,
                 'show_badge' => true,
+                'admin_email' => null,
+            ],
+            'writing' => [
+                'default_category' => null,
+            ],
+            'privacy' => [
+                'page_id' => null,
+            ],
+            'media' => [
+                'thumbnail_width' => Media::SIZES['thumbnail'][0],
+                'thumbnail_height' => Media::SIZES['thumbnail'][1],
+                'thumbnail_crop' => Media::SIZES['thumbnail'][2],
+                'medium_width' => Media::SIZES['medium'][0],
+                'medium_height' => Media::SIZES['medium'][1],
+                'large_width' => Media::SIZES['large'][0],
+                'large_height' => Media::SIZES['large'][1],
             ],
             'datetime' => [
                 'calendar' => 'gregorian',
@@ -75,6 +96,12 @@ class SiteSettings extends Page
                 'posts_page_id' => null,
                 'related_posts' => 3,
                 'posts_per_page' => \App\Http\Controllers\FrontendController::PER_PAGE,
+                'feed_items' => Feed::DEFAULT_ITEMS,
+                'feed_content' => Feed::EXCERPT,
+            ],
+            'users' => [
+                'registration' => false,
+                'default_role' => Registration::DEFAULT_ROLE,
             ],
             'seo' => [
                 'meta_description' => null,
@@ -151,6 +178,8 @@ class SiteSettings extends Page
         }
 
         $data['mail']['password'] = null;
+        $data['writing']['default_category'] = DefaultCategory::category()?->id;
+        $data['privacy']['page_id'] = array_key_exists((int) $data['privacy']['page_id'], $this->pageOptions()) ? (int) $data['privacy']['page_id'] : null;
         $data[Locales::SETTINGS] = Locales::normalize($data[Locales::SETTINGS], Locales::default());
         $data[Locales::SETTINGS]['enabled'] = Locales::enabled();
 
@@ -168,6 +197,8 @@ class SiteSettings extends Page
                     Tab::make(__('settings.tabs.general'))->icon('heroicon-o-home')->schema([
                         TextInput::make('general.site_title')->label(__('settings.general.site_title'))->required()->maxLength(120),
                         TextInput::make('general.tagline')->label(__('settings.general.tagline'))->maxLength(255),
+                        TextInput::make('general.admin_email')->label(__('settings.general.admin_email'))->helperText(__('settings.general.admin_email_help'))
+                            ->email()->maxLength(190)->extraInputAttributes(['dir' => 'ltr']),
                         Textarea::make('general.footer_text')->label(__('settings.general.footer_text'))->helperText(__('settings.general.footer_text_help'))->rows(2)->maxLength(500),
                         Toggle::make('general.show_badge')->label(__('settings.general.show_badge'))->helperText(__('settings.general.show_badge_help')),
                         Select::make('general.default_locale')->label(__('settings.general.default_locale'))->options($locales)->required()->native(false),
@@ -271,6 +302,18 @@ class SiteSettings extends Page
                             ->label(__('settings.reading.posts_per_page'))
                             ->helperText(__('settings.reading.posts_per_page_help'))
                             ->numeric()->integer()->minValue(1)->maxValue(\App\Http\Controllers\FrontendController::MAX_PER_PAGE)->required(),
+                        Section::make()->columns(2)->schema([
+                            TextInput::make('reading.feed_items')->label(__('settings.reading.feed_items'))
+                                ->numeric()->integer()->minValue(1)->maxValue(Feed::MAX_ITEMS)->required(),
+                            Radio::make('reading.feed_content')->label(__('settings.reading.feed_content'))
+                                ->options([Feed::EXCERPT => __('settings.reading.feed_excerpt'), Feed::FULL => __('settings.reading.feed_full')])->required(),
+                        ]),
+                    ]),
+
+                    Tab::make(__('settings.tabs.writing'))->icon('heroicon-o-pencil-square')->schema([
+                        Select::make('writing.default_category')->label(__('settings.writing.default_category'))->helperText(__('settings.writing.default_category_help'))
+                            ->options(fn () => Category::query()->orderBy('name')->limit(500)->pluck('name', 'id')->all())
+                            ->searchable(),
                     ]),
 
                     Tab::make(__('settings.tabs.languages'))->icon('heroicon-o-language')->schema($this->languageFields()),
@@ -278,6 +321,30 @@ class SiteSettings extends Page
                     Tab::make(__('settings.tabs.seo'))->icon('heroicon-o-magnifying-glass')->schema([
                         Textarea::make('seo.meta_description')->label(__('settings.seo.meta_description'))->rows(3)->maxLength(320),
                         Toggle::make('seo.allow_indexing')->label(__('settings.seo.allow_indexing')),
+                    ]),
+
+                    Tab::make(__('settings.tabs.media'))->icon('heroicon-o-photo')->schema([
+                        TextEntry::make('media_help')->hiddenLabel()->state(__('settings.media.help')),
+                        ...collect(['thumbnail', 'medium', 'large'])->map(fn (string $size) => Section::make(__('settings.media.'.$size))->columns(3)->schema(array_values(array_filter([
+                            TextInput::make('media.'.$size.'_width')->label(__('settings.media.width'))->numeric()->integer()->minValue(16)->maxValue(10000)->required()->suffix('px'),
+                            TextInput::make('media.'.$size.'_height')->label(__('settings.media.height'))->numeric()->integer()->minValue(16)->maxValue(10000)->required()->suffix('px'),
+                            $size === 'thumbnail' ? Toggle::make('media.thumbnail_crop')->label(__('settings.media.crop'))->inline(false) : null,
+                        ]))))->all(),
+                    ]),
+
+                    Tab::make(__('settings.tabs.privacy'))->icon('heroicon-o-shield-check')->schema([
+                        Select::make('privacy.page_id')->label(__('settings.privacy.page_id'))->helperText(__('settings.privacy.page_id_help'))
+                            ->options(fn () => $this->pageOptions())->searchable(),
+                    ]),
+
+                    Tab::make(__('settings.tabs.users'))->icon('heroicon-o-user-plus')->schema([
+                        Toggle::make('users.registration')->label(__('settings.users.registration'))->helperText(__('settings.users.registration_help'))->live(),
+                        Select::make('users.default_role')->label(__('settings.users.default_role'))->helperText(__('settings.users.default_role_help'))
+                            ->options(fn () => Registration::roles())->required()->native(false)
+                            ->visible(fn (Get $get) => (bool) $get('users.registration')),
+                        TextEntry::make('users_link')->label(__('settings.users.link'))
+                            ->state(fn () => filament()->getRegistrationUrl())->url(fn () => filament()->getRegistrationUrl(), shouldOpenInNewTab: true)
+                            ->visible(fn (Get $get) => (bool) $get('users.registration')),
                     ]),
 
                     Tab::make(__('settings.tabs.mail'))->key(self::MAIL_TAB, isInheritable: false)->icon('heroicon-o-envelope')->columns(2)->schema([
@@ -333,6 +400,18 @@ class SiteSettings extends Page
             foreach (array_keys($defaults) as $key) {
                 $values["{$group}.{$key}"] = $state[$group][$key] ?? null;
             }
+        }
+
+        if ($values['writing.default_category'] !== null && ! Category::query()->whereKey($values['writing.default_category'])->exists()) {
+            $values['writing.default_category'] = null;
+        }
+
+        if ($values['privacy.page_id'] !== null && ! array_key_exists((int) $values['privacy.page_id'], $this->pageOptions())) {
+            $values['privacy.page_id'] = null;
+        }
+
+        if (! array_key_exists((string) $values['users.default_role'], Registration::roles())) {
+            $values['users.default_role'] = Registration::DEFAULT_ROLE;
         }
 
         if (filled($state['mail']['password'] ?? null)) {
