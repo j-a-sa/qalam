@@ -2,6 +2,12 @@
 
 All notable changes to Qalam are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Qalam uses [Semantic Versioning](https://semver.org/) as described in `docs/en/versioning.md`.
 
+## [Unreleased]
+
+### Fixed
+
+- The installer, site health and the documentation now ask for PHP 8.4 or newer. Qalam's bundled libraries need PHP 8.4.1, so a host on PHP 8.3 passed the installer check and then failed to start.
+
 ## [1.0.0-rc.4] - 2026-12-18
 
 ### Added
