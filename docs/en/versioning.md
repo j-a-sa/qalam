@@ -71,7 +71,7 @@ Plugins and themes use the same scheme for their own versions.
 Every plugin and theme sets `requires.qalam`:
 
 ```json
-"requires": { "php": ">=8.3", "qalam": ">=1.0.0" }
+"requires": { "php": ">=8.4", "qalam": ">=1.0.0" }
 ```
 
 - Use the **oldest Qalam version you tested** as the lower bound.

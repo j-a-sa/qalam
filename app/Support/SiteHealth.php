@@ -25,8 +25,6 @@ class SiteHealth
 
     public const BACKUP_MAX_AGE_DAYS = 7;
 
-    public const MIN_PHP = '8.3.0';
-
     public const CHECKS = ['version', 'scheduler', 'mail', 'backup', 'two_factor', 'https', 'debug', 'storage', 'php', 'plugins'];
 
     public const WARN_OUTSIDE = ['scheduler', 'mail'];
@@ -194,8 +192,8 @@ class SiteHealth
 
     private function checkPhp(?User $user): array
     {
-        return version_compare(PHP_VERSION, self::MIN_PHP, '>=')
+        return version_compare(PHP_VERSION, (string) config('qalam.requirements.php'), '>=')
             ? [self::OK, __('health.php.ok', ['version' => PHP_VERSION]), null]
-            : [self::DANGER, __('health.php.old', ['version' => PHP_VERSION, 'min' => self::MIN_PHP]), null];
+            : [self::DANGER, __('health.php.old', ['version' => PHP_VERSION, 'min' => (string) config('qalam.requirements.php')]), null];
     }
 }
